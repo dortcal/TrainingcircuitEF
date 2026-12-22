@@ -41,6 +41,8 @@ interface Estacion {
 
 export class Portada implements Dibujable {
   visible = true
+  /** Al pintar el primer fotograma. */
+  alMostrar: (() => void) | null = null
   readonly scene = new THREE.Scene()
   readonly camera = new THREE.PerspectiveCamera(FOV, 1, 1, 90)
   private estudio: Estudio
@@ -401,7 +403,8 @@ export class Portada implements Dibujable {
     if (this.lienzo.width !== W || this.lienzo.height !== H) this.lienzo.width = W, this.lienzo.height = H
     this.estudio.motor.dibuja(this.scene, cam, W, H)
     this.estudio.motor.copia(this.ctx, W, H)
-    if (this.lienzo.style.opacity !== '1') this.lienzo.style.opacity = '1'
+    this.alMostrar?.()
+    this.alMostrar = null
     return !this.quieta
   }
 

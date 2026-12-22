@@ -4,15 +4,18 @@
   display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; isolation: isolate;
   grid-template-rows: calc(var(--barra) * 0.94) minmax(0, 1fr) auto minmax(0, 1.06fr) 16px; padding: 0 clamp(8px, 4vw, 90px);
   background: linear-gradient(#3a6bf0, var(--pista) 62%);
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 0.7s ease-out; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; }
   h1 {
     grid-row: 3; grid-column: 1; justify-self: center; display: flex; gap: 0.28em; white-space: nowrap; pointer-events: none;
     font-size: min(6.4vw, 15svh); line-height: 1.06; letter-spacing: -0.025em; font-weight: 870; padding: 0;
-    transition: opacity 0.5s 0.1s;
   }
   nav { display: contents; }
 }
-.portada-viva h1 { opacity: 0; }
+/* El titular de la página se va antes de que aparezca el pintado en la pista: a la vez se leerían dobles. */
+.portada-viva {
+  h1 { opacity: 0; transition: opacity 0.12s; }
+  canvas { opacity: 1; transition: opacity 0.55s 0.12s ease-out; }
+}
 .portada nav {
   grid-row: 2 / 5; grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: subgrid;
   .acceso:nth-child(-n + 3) { grid-row: 1; }

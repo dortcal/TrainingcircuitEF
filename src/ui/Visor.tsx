@@ -65,5 +65,5 @@ async function carga(v: Vista, o: Opciones) {
 export function Visor({ clip, desde, ajustes, className, style, etiqueta }: Omit<Opciones, 'gestos'> & { className?: string; style?: CSSProperties; etiqueta?: string }) {
   const lienzo = useRef<HTMLCanvasElement>(null)
   const { estado } = useVista(lienzo, { clip, desde, ajustes: { anda: !movimientoReducido(), ...ajustes } })
-  return <canvas ref={lienzo} className={className} style={{ opacity: estado === 'lista' ? 1 : 0, ...style }} role={etiqueta ? 'img' : undefined} aria-label={etiqueta} aria-hidden={etiqueta ? undefined : true} />
+  return <canvas ref={lienzo} className={className} data-lista={estado === 'lista' || undefined} style={{ opacity: estado === 'lista' ? 1 : 0, ...style }} role={etiqueta ? 'img' : undefined} aria-label={etiqueta} aria-hidden={etiqueta ? undefined : true} />
 }

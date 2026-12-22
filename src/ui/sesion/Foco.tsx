@@ -24,7 +24,7 @@ export function Foco({ e, encima, medida, claves, pie }: { e: Ejercicio; encima?
   })
   return (
     <div ref={marco} className="foco" style={{ '--c': CAP[e.capacidad].pintura } as CSSProperties}>
-      {estado !== 'lista' && <img className="foco-cartel" src={cartel(e.id)} alt="" />}
+      <img className="foco-cartel" src={cartel(e.id)} alt="" />
       <canvas ref={lienzo} style={{ opacity: estado === 'lista' ? 1 : 0 }} role="img" aria-label={`${e.nombre}: demostración animada`} />
       <div ref={texto} className="foco-texto" tabIndex={0}>
         <div>

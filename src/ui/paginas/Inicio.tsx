@@ -58,9 +58,9 @@ export function Inicio() {
       }
       await p.prepara()
       if (fuera) return p.libera()
+      p.alMostrar = () => setEstado('viva')
       mide()
       escena.current = p
-      setEstado('viva')
       const ro = new ResizeObserver(mide)
       ro.observe(marco.current!)
       limpia = () => { ro.disconnect(); p.libera(); escena.current = null }

@@ -2,7 +2,8 @@
 .figura {
   position: relative; display: block; aspect-ratio: 1; isolation: isolate;
   img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  &.figura-viva img { opacity: 0; transition: opacity 0s 0.12s; }
+  /* La imagen fija no se retira hasta que la animada está pintada. */
+  canvas[data-lista] + img { opacity: 0; }
 }
 .figura-play {
   position: absolute; right: 4px; bottom: 4px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; color: var(--pista-honda); background: rgb(255 255 255 / 0.86); z-index: 1;

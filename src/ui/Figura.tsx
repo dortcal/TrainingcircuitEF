@@ -35,12 +35,12 @@ export function Figura({ e, clave = e.id, boton = true, perezosa = true, siempre
   }, [clave])
   return (
     <span
-      className={clase('figura', mia && 'figura-viva', className)}
+      className={clase('figura', className)}
       onPointerEnter={(ev) => { if (ev.pointerType === 'mouse') reloj.current = window.setTimeout(() => viva.pon(clave), 110) }}
       onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') { clearTimeout(reloj.current); if (mia) viva.pon(null) } }}
     >
-      <img src={cartel(e.id)} alt="" width={512} height={512} loading={perezosa ? 'lazy' : undefined} decoding="async" draggable={false} />
       {mia && <Visor clip={e.id} desde={TIEMPOS[e.id]} ajustes={{ ...ENCUADRE, fps }} />}
+      <img src={cartel(e.id)} alt="" width={512} height={512} loading={perezosa ? 'lazy' : undefined} decoding="async" draggable={false} />
       {boton && !siempre && (
         <button
           type="button" className="figura-play" aria-pressed={mia} aria-label={mia ? `Parar ${e.nombre}` : `Ver ${e.nombre} en movimiento`}

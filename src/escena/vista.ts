@@ -40,6 +40,7 @@ export class Vista implements Dibujable {
   t = 0
   a: AjustesVista
   alTiempo: ((t: number, dur: number) => void) | null = null
+  /** Al pintar el primer fotograma de una demostración: hasta entonces, la página conserva su imagen fija. */
   alMostrar: ((clip: Clip) => void) | null = null
   /** Tras cada dibujo, para colocar rótulos sobre la figura. */
   alPintar: (() => void) | null = null
@@ -47,6 +48,7 @@ export class Vista implements Dibujable {
   private sucia = true
   private reencuadra = true
   private pedido = 0
+  private estreno = false
   /** 0 vestida, 1 musculatura. */
   private k: number
   private fuerza = 0.9
@@ -117,8 +119,8 @@ export class Vista implements Dibujable {
     this.giro = { az: 0, el: 0, zoom: 1, sube: 0 }
     this.meta = { ...this.giro }
     this.reencuadra = true
+    this.estreno = true
     this.despierta()
-    this.alMostrar?.(clip)
   }
 
   ajusta(cambio: Partial<AjustesVista>) {
@@ -287,6 +289,10 @@ export class Vista implements Dibujable {
     }
     this.escena.colocarCamara(this.escena.azimut + g.az, this.escena.elevacion + g.el, 1 / g.zoom, g.sube)
     this.pinta(W, H, paso)
+    if (this.estreno) {
+      this.estreno = false
+      this.alMostrar?.(c)
+    }
     this.alPintar?.()
     return viva || camara || mueve || !!this.fantasma
   }

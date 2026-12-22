@@ -73,7 +73,7 @@ export function Escenario({ e, resalta, className }: { e: Ejercicio; resalta?: M
 
   return (
     <section className={clase('escenario sobre-azul', musculos && 'escenario-musculos', className)} aria-label={`Demostración de ${e.nombre}`}>
-      {estado !== 'lista' && <img className="escenario-cartel" src={cartel(e.id)} alt="" />}
+      <img className="escenario-cartel" src={cartel(e.id)} alt="" />
       <canvas ref={lienzo} style={{ opacity: estado === 'lista' ? 1 : 0 }} role="img" aria-label={`${e.nombre}: demostración animada. ${e.resumen}`} />
       {estado === 'sin3d' && <p className="escenario-aviso">Este navegador no puede mostrar la animación en 3D. La ficha funciona igual; para ver el movimiento, prueba con una versión actual de Chrome, Edge, Firefox o Safari.</p>}
 
