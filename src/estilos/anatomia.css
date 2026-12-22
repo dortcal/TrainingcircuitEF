@@ -75,9 +75,13 @@
     > ul > li > button[aria-expanded='true'] { background: none; color: var(--cal); }
     > ul > li > ul { display: grid; margin-bottom: 10px; border-left: 4px solid var(--senal); button { width: 100%; min-height: 40px; padding: 5px 12px; background: none; border-radius: 0 8px 8px 0; &:hover { background: rgb(255 255 255 / 0.1); } } }
   }
-  .anatomia-ficha { background: rgb(8 16 46 / 0.62); padding: calc(var(--barra) + 26px) 34px 34px; overflow-y: auto; mask-image: linear-gradient(#0000 calc(var(--barra) - 6px), #000 calc(var(--barra) + 18px)); }
+  .anatomia-ficha { position: relative; z-index: 1; padding: calc(var(--barra) + 26px) 34px 34px; overflow-y: auto; mask-image: linear-gradient(#0000 calc(var(--barra) - 6px), #000 calc(var(--barra) + 18px)); }
+  /* fondo de la ficha: aparte, para que no se desvanezca con su texto */
+  .anatomia::before { content: ''; grid-area: ficha; background: rgb(8 16 46 / 0.62); }
   /* al acercarse, la figura pasa por detrás de la barra */
-  .anatomia-escena::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(18 33 84 / 0.95) 45%, transparent); pointer-events: none; }
+  .anatomia { position: relative; }
+  .anatomia::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(18 33 84 / 0.95) 45%, transparent); pointer-events: none; }
+  .indice { z-index: 1; }
   .anatomia-mandos { bottom: 26px; padding-left: calc(var(--borde) + 11.6rem); }
   .anatomia-demo { bottom: 26px; padding-left: calc(var(--borde) + 11.6rem); }
 }
