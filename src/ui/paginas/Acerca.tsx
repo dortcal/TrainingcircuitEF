@@ -5,9 +5,11 @@ import type { PropsPagina } from '../../App'
 import { ETAPAS, type EtapaId } from '../../dominio/etapas'
 import { NORMA, NORMAS, REFERENCIAS } from '../../dominio/evaluacion/curriculo'
 import { NOMBRE, VERSION } from '../../marca'
+import { useAlmacen } from '../../nucleo/almacen'
 import { fecha } from '../../nucleo/formato'
 import { movimientoReducido } from '../../nucleo/medios'
 import { a } from '../../nucleo/ruta'
+import { completaCopia, copia } from '../../nucleo/sinconexion'
 import { Segmento } from '../controles'
 import { Pie } from '../marco'
 
@@ -16,6 +18,7 @@ const APARTADOS = [
   { id: 'curriculo', titulo: 'Relación con el currículo' },
   { id: 'datos', titulo: 'Qué significan los datos' },
   { id: 'seguridad', titulo: 'Seguridad en clase' },
+  { id: 'conexion', titulo: 'Sin conexión' },
   { id: 'privacidad', titulo: 'Privacidad' },
   { id: 'creditos', titulo: 'Créditos y licencias' },
 ] as const
@@ -43,6 +46,7 @@ export default function Acerca({ ruta }: PropsPagina) {
           <Curriculo />
           <Datos />
           <Seguridad />
+          <SinConexion />
           <Privacidad />
           <Creditos />
         </div>
@@ -156,6 +160,22 @@ const Seguridad = () => (
   </Apartado>
 )
 
+function SinConexion() {
+  const { fase, hechos, total } = useAlmacen(copia)
+  return (
+    <Apartado id="conexion">
+      <p>Basta con abrir la aplicación una vez con conexión: se guarda en el dispositivo y después funciona en la cancha sin wifi, también el PDF. No hay que instalar nada.</p>
+      <p role="status"><b>En este dispositivo:</b> {{
+        no: 'este navegador no permite guardarla, así que hace falta conexión.',
+        guardando: total ? `guardando, ${hechos} de ${total} archivos.` : 'guardando.',
+        parcial: `ya se abre sin conexión, pero faltan ${total ? total - hechos : 'algunas'} miniaturas o plantillas del PDF.`,
+        lista: 'lista para usarse sin conexión.',
+      }[fase]}</p>
+      {fase === 'parcial' && <p><button type="button" className="boton boton-linea" onClick={() => void completaCopia()}>Guardar lo que falta</button></p>}
+    </Apartado>
+  )
+}
+
 const Privacidad = () => (
   <Apartado id="privacidad">
     <ul className="acerca-lista">
@@ -177,7 +197,7 @@ const Creditos = () => (
     <h3>Tipografía</h3>
     <p>Archivo, de The Archivo Project Authors, y Atkinson Hyperlegible Next, de The Atkinson Hyperlegible Next Project Authors, ambas con licencia SIL Open Font License 1.1.</p>
     <h3>Programas</h3>
-    <p>React, three.js, dnd-kit, jsPDF, fflate y uqr, con sus <Fuera href="./licencias.txt">licencias completas</Fuera>.</p>
+    <p>React, three.js, dnd-kit, jsPDF, fflate y uqr, con sus <Fuera href="./licencias-programas.md">licencias completas</Fuera>.</p>
     <p className="suave">{NOMBRE}, versión {VERSION}.</p>
   </Apartado>
 )

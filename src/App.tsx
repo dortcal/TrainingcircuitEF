@@ -1,6 +1,7 @@
 import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react'
 import { NOMBRE } from './marca'
 import { a, CONTINUAS, type Ruta, useRuta } from './nucleo/ruta'
+import { Fallo } from './ui/Fallo'
 import { Marco } from './ui/marco'
 import { Inicio } from './ui/paginas/Inicio'
 
@@ -37,9 +38,11 @@ export function App() {
   const Vista = pagina?.vista ?? NoEncontrada
   return (
     <Marco ruta={ruta}>
-      <Suspense fallback={<div className="cargando" role="status"><div className="vuelta" /><span className="solo-lector">Cargando</span></div>}>
-        <Vista ruta={ruta} />
-      </Suspense>
+      <Fallo key={ruta.pagina}>
+        <Suspense fallback={<div className="cargando" role="status"><div className="vuelta" /><span className="solo-lector">Cargando</span></div>}>
+          <Vista ruta={ruta} />
+        </Suspense>
+      </Fallo>
     </Marco>
   )
 }
