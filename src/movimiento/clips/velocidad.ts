@@ -240,7 +240,7 @@ export const VELOCIDAD: Clip[] = [
     fase(2.1, 'Volved a la posición de alerta', 'excentrica'),
   ], { camara: { azimut: 80, elevacion: 8 }, poses: [0.1, 0.8] }),
   pareja('caida-balon', 2.6, { cuadros: caza }, { cuadros: [k(0, suelto(coge)), k(0.8, suelto(coge)), k(0.92, suelto(abre)), k(1.6, suelto(abre)), k(2.1, suelto({ hombro: [10, 12, 0], codo: 16, prono: 78 })), k(2.6, suelto({ hombro: [10, 12, 0], codo: 16, prono: 78 }))] }, [
-    fase(0, 'Mira el balón, preparado para salir', 'isometrica'),
+    fase(0, 'Mira el balón y prepárate para salir', 'isometrica'),
     fase(0.82, 'Sale en cuanto cae', 'concentrica'),
     fase(1.4, 'Atrapa antes del segundo bote', 'excentrica'),
   ], {
