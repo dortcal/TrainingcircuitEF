@@ -37,7 +37,7 @@
   &:has(:focus-visible) { outline: 3px solid var(--pista); outline-offset: 2px; }
 }
 .selector-activo { background: var(--tinta); color: var(--cal); box-shadow: none; span { color: #b9c8ee; } }
-.explorador-cuenta { display: flex; align-items: center; gap: 18px; min-height: 32px; b { font-family: var(--rotulo); font-stretch: 112%; font-weight: 760; font-size: 1.1rem; } }
+.explorador-cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; min-height: 32px; .enlace { white-space: nowrap; } b { font-family: var(--rotulo); font-stretch: 112%; font-weight: 760; font-size: 1.1rem; } }
 .explorador-vacio { padding: 48px 0 72px; display: grid; gap: 14px; justify-items: start; }
 
 /* Quien levanta los brazos tapa la línea del rótulo: las figuras están delante, en la misma pista. */

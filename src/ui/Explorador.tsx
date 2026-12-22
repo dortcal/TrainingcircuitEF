@@ -3,7 +3,7 @@ import '../estilos/explorador.css'
 import { type CSSProperties, type ReactNode, useDeferredValue, useMemo, useState } from 'react'
 import { CAP, CAPACIDADES, type CapacidadId, type SubId } from '../dominio/capacidades'
 import { type Ejercicio, EJERCICIOS, type Espacio, ESPACIOS, type Filtro, filtra, materialDe, NIVELES } from '../dominio/ejercicios'
-import { ETAPAS, type EtapaId } from '../dominio/etapas'
+import { ETAPA, ETAPAS, type EtapaId } from '../dominio/etapas'
 import { esMaterial, MAT, MATERIALES, type MaterialId } from '../dominio/materiales'
 import { MUSCULOS, type MusculoId, REGIONES } from '../dominio/musculos'
 import { plural } from '../nucleo/formato'
@@ -78,7 +78,7 @@ export function Explorador({ filtro: f, alCambiar, tarjeta, compacto, cabecera }
       </div>
 
       <p className="explorador-cuenta" role="status">
-        <b>{plural(l.length, 'ejercicio')}</b>
+        <span><b>{plural(l.length, 'ejercicio')}</b>{f.etapa && ` para ${ETAPA[f.etapa].corto}`}</span>
         {activos > 0 && <button type="button" className="enlace" onClick={() => alCambiar({})}>Quitar filtros</button>}
       </p>
 

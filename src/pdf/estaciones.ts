@@ -40,9 +40,10 @@ function ficha(h: Hoja, c: Circuito, s: Estacion, i: number, laminas: Lamina[], 
   h.texto(`${cap.nombre}: ${lista(e.sub.slice(0, 2).map((x) => SUB[x].nombre.toLowerCase()))}`, X + 19, y + 9, { cuerpo: 9.5, color: SUAVE, ancho: libre })
   y += 19
 
-  // Sin gráficos 3D solo hay una imagen, cuadrada.
-  const w = laminas.length === 1 ? ALTO_FOTO : (W - HUECO * (laminas.length - 1)) / laminas.length
-  let pie = y
+  // Sin gráficos 3D solo hay una imagen, cuadrada, y el texto va a su lado.
+  const sola = laminas.length === 1
+  const w = sola ? ALTO_FOTO : (W - HUECO * (laminas.length - 1)) / laminas.length
+  let pie = y + ALTO_FOTO
   laminas.forEach((l, k) => {
     const lx = X + k * (w + HUECO)
     if (!l.foto) h.caja(lx, y, w, ALTO_FOTO, CLARO, 2)
@@ -50,29 +51,32 @@ function ficha(h: Hoja, c: Circuito, s: Estacion, i: number, laminas: Lamina[], 
     const n = seguidas(laminas, k)
     if (l.pie) pie = Math.max(pie, h.texto(l.pie, lx, y + ALTO_FOTO + 1.4, { cuerpo: 8.5, color: SUAVE, ancho: w * n + HUECO * (n - 1), inter: 1.25 }))
   })
-  y = pie + 4
+  const abajo = pie
+  if (!sola) y = pie + 4
 
-  const izq = 104
-  const der = X + izq + 8
-  const anchoDer = W - izq - 8
-  let a = h.texto('Cómo se hace', X, y, { fuente: 'negrita', cuerpo: 10 }) + 1
+  const x0 = sola ? X + ALTO_FOTO + 6 : X
+  const izq = sola ? 72 : 104
+  const mitad = (izq - 12) / 2
+  const der = x0 + izq + (sola ? 6 : 8)
+  const anchoDer = X + W - der
+  let a = h.texto('Cómo se hace', x0, y, { fuente: 'negrita', cuerpo: 10 }) + 1
   for (const [n, paso] of [e.inicio, ...e.pasos].entries()) {
-    h.texto(`${n + 1}`, X, a, { fuente: 'negrita', cuerpo: 9.5, color: cap.tinta })
-    a = h.texto(paso, X + 5, a, { cuerpo: 9.5, ancho: izq - 5, inter: 1.3 }) + 0.9
+    h.texto(`${n + 1}`, x0, a, { fuente: 'negrita', cuerpo: 9.5, color: cap.tinta })
+    a = h.texto(paso, x0 + 5, a, { cuerpo: 9.5, ancho: izq - 5, inter: 1.3 }) + 0.9
   }
-  if (s.medida === 'tiempo' && m.nota) a = h.texto(`Se trabaja ${m.nota}.`, X + 5, a, { fuente: 'negrita', cuerpo: 9.5, ancho: izq - 5 }) + 0.9
-  if (reto) a = h.texto(`Reto del equipo: sumar ${reto} repeticiones en total.`, X + 5, a, { fuente: 'negrita', cuerpo: 9.5, ancho: izq - 5 }) + 0.9
+  if (s.medida === 'tiempo' && m.nota) a = h.texto(`Se trabaja ${m.nota}.`, x0 + 5, a, { fuente: 'negrita', cuerpo: 9.5, ancho: izq - 5 }) + 0.9
+  if (reto) a = h.texto(`Reto del equipo: sumar ${reto} repeticiones en total.`, x0 + 5, a, { fuente: 'negrita', cuerpo: 9.5, ancho: izq - 5 }) + 0.9
   const variantes = [['Más fácil', e.facil[0]], ['Más difícil', e.dificil[0]]].filter(([, t]) => t)
   a = Math.max(a, ...variantes.map(([nombre, texto], k) => {
-    const vx = X + 5 + k * 51
-    return h.texto(texto, vx, h.texto(nombre, vx, a + 1.6, { fuente: 'negrita', cuerpo: 9 }) + 0.3, { cuerpo: 9, ancho: 46, inter: 1.27 })
+    const vx = x0 + 5 + k * (mitad + 5)
+    return h.texto(texto, vx, h.texto(nombre, vx, a + 1.6, { fuente: 'negrita', cuerpo: 9 }) + 0.3, { cuerpo: 9, ancho: mitad, inter: 1.27 })
   }))
   if (s.notas.trim()) {
     const alto = h.lineas(s.notas, { cuerpo: 9.5, ancho: izq - 8 }).length * 4.5 + 7.5
     a += 1.5
-    h.caja(X, a + 1, izq, alto, mezcla('#ffffff', '#ffd21f', 0.28), 2)
-    h.texto('Nota del equipo', X + 4, a + 2.6, { fuente: 'negrita', cuerpo: 8.5 })
-    h.texto(s.notas, X + 4, a + 6.6, { cuerpo: 9.5, ancho: izq - 8, inter: 1.3 })
+    h.caja(x0, a + 1, izq, alto, mezcla('#ffffff', '#ffd21f', 0.28), 2)
+    h.texto('Nota del equipo', x0 + 4, a + 2.6, { fuente: 'negrita', cuerpo: 8.5 })
+    h.texto(s.notas, x0 + 4, a + 6.6, { cuerpo: 9.5, ancho: izq - 8, inter: 1.3 })
     a += alto + 2
   }
 
@@ -85,7 +89,7 @@ function ficha(h: Hoja, c: Circuito, s: Estacion, i: number, laminas: Lamina[], 
   apartado('Fíjense en', e.claves.slice(0, 2).join(' '))
   apartado('Seguridad', e.seguridad.join(' '))
   apartado('Material', lista(materialTexto(c, s)))
-  return Math.max(a, b)
+  return Math.max(a, b, abajo)
 }
 
 export const estaciones: Seccion = {
