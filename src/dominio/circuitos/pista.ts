@@ -9,6 +9,34 @@ export const PISTAS = [
   { id: 'aula', nombre: 'Aula o patio pequeño', largo: 12, ancho: 8 },
 ] as const
 
+export type Punto = [number, number]
+/** Arco en grados, como una línea quebrada fina. */
+function arco(cx: number, cy: number, r: number, de: number, a: number): Punto[] {
+  const n = Math.ceil(Math.abs(a - de) / 6)
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const g = ((de + ((a - de) * i) / n) * Math.PI) / 180
+    return [cx + r * Math.cos(g), cy + r * Math.sin(g)]
+  })
+}
+/** Líneas pintadas en el suelo, en metros. Las usan el plano de la pantalla y el del PDF. */
+export function lineasDePista({ largo: L, ancho: A }: Circuito['pista']): Punto[][] {
+  const m = A / 2
+  const l: Punto[][] = [[[0, 0], [L, 0], [L, A], [0, A], [0, 0]], [[L / 2, 0], [L / 2, A]]]
+  const enAmbosLados = (...x: Punto[][]) => l.push(...x, ...x.map((t) => t.map(([a, b]): Punto => [L - a, b])))
+  if (L === 40 && A === 20) { // balonmano y fútbol sala
+    l.push(arco(L / 2, m, 3, 0, 360))
+    enAmbosLados([...arco(0, m - 1.5, 6, -90, 0), ...arco(0, m + 1.5, 6, 0, 90)])
+  } else if (L === 28 && A === 15) { // baloncesto
+    l.push(arco(L / 2, m, 1.8, 0, 360))
+    const g = (Math.acos(1.415 / 6.75) * 180) / Math.PI
+    enAmbosLados(
+      [[0, m - 2.45], [5.8, m - 2.45], [5.8, m + 2.45], [0, m + 2.45]], arco(5.8, m, 1.8, -90, 90),
+      [[0, 0.9], ...arco(1.575, m, 6.75, -g, g), [0, A - 0.9]],
+    )
+  } else l.push(arco(L / 2, m, Math.min(3, A * 0.17), 0, 360))
+  return l
+}
+
 export interface Rect { x: number; y: number; w: number; h: number }
 
 /** Largo y ancho, en metros, que ocupa una estación con todas sus personas. */
@@ -90,6 +118,28 @@ export function plano(c: Circuito): { s: Estacion; p: NonNullable<Estacion['pist
     const p = s.pista ?? auto!.get(s.id)!
     return { s, p, r: rectDe(c, s, p)! }
   })
+}
+
+const PASO = 0.5
+/** Mueve o gira una estación. Al hacerlo se fijan todas: si no, las demás se recolocarían solas. */
+export function colocaEstacion(c: Circuito, id: string, cambio: Partial<NonNullable<Estacion['pista']>>): Circuito {
+  const dentro = (v: number, t: number, max: number) => {
+    const r = Math.round(v / PASO) * PASO
+    return t >= max ? max / 2 : Math.min(max - t / 2, Math.max(t / 2, r))
+  }
+  return {
+    ...c,
+    estaciones: plano(c).map(({ s, p }) => {
+      if (s.id !== id) return { ...s, pista: p }
+      const q = { ...p, ...cambio }
+      const { w, h } = rectDe(c, s, q)!
+      return { ...s, pista: { ...q, x: dentro(q.x, w, c.pista.largo), y: dentro(q.y, h, c.pista.ancho) } }
+    }),
+  }
+}
+export function colocaTodas(c: Circuito): Circuito {
+  const d = distribuye(c)
+  return { ...c, estaciones: c.estaciones.map((s) => ({ ...s, pista: d.get(s.id) })) }
 }
 
 export interface ProblemaPista { tipo: 'solape' | 'fuera'; estaciones: string[] }

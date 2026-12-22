@@ -1,0 +1,56 @@
+.coloca { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 376px; }
+.coloca-pista {
+  position: relative; min-width: 0; min-height: 0; display: grid; place-items: center; padding: 14px; overflow: hidden; background: var(--pista-honda);
+  > svg { display: block; overflow: visible; max-width: 100%; max-height: 100%; }
+}
+.plano-lineas { fill: none; stroke: var(--cal); stroke-opacity: 0.55; stroke-linejoin: round; }
+.plano-camino { stroke: var(--cal); stroke-linecap: round; opacity: 0.85; }
+.plano-carril { stroke: var(--cal); opacity: 0.9; }
+.puesto {
+  cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent;
+  rect { fill: color-mix(in srgb, var(--c) 26%, var(--pista)); stroke: var(--c); transition: stroke-width 0.15s; }
+  image { pointer-events: none; }
+  circle { fill: var(--c); }
+  text { fill: var(--tinta); font-weight: 800; }
+  @media (hover: hover) { &:hover rect { fill: color-mix(in srgb, var(--c) 40%, var(--pista)); } }
+}
+.puesto-elegido { rect { stroke: var(--cal); fill: color-mix(in srgb, var(--c) 46%, var(--pista)); } circle { fill: var(--cal); } }
+.puesto-mal rect { stroke: #ff5a45; fill: color-mix(in srgb, #ff5a45 45%, var(--pista)); stroke-dasharray: 0.5 0.3; }
+.puesto-sale { cursor: grabbing; image { filter: drop-shadow(0 0.25px 0.2px rgb(6 14 44 / 0.5)); } }
+.puesto:focus-visible rect { stroke: var(--senal); }
+.coloca-mando {
+  position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 18px; padding: 8px 8px 8px 18px; width: max-content; max-width: calc(100% - 24px); border-radius: 14px;
+  background: var(--noche); color: #d3dfff; box-shadow: 0 10px 26px rgb(6 14 44 / 0.35); animation: sube-mando 0.26s var(--sale);
+  p { line-height: 1.3; } b { color: var(--cal); display: block; }
+}
+@keyframes sube-mando { from { opacity: 0; transform: translateY(14px); } }
+.coloca-panel {
+  overflow: hidden auto; scrollbar-width: thin; padding: 18px 18px 28px; display: grid; gap: 26px; align-content: start;
+  h2 { font-size: 1.3rem; margin-bottom: 12px; }
+  section { display: grid; justify-items: start; .boton { margin-top: 14px; } }
+  > .boton { justify-self: stretch; justify-content: center; }
+}
+.coloca-aviso { display: flex; gap: 12px; padding: 14px; border-radius: 10px; background: #ffe0da; svg { flex: none; color: var(--rojo); } div { display: grid; gap: 3px; } }
+.coloca-bien { display: flex; gap: 10px; font-weight: 640; svg { color: var(--verde); } }
+.coloca-pistas {
+  width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+  button {
+    width: 100%; height: 100%; min-height: 104px; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.2; border-radius: 10px; background: var(--papel); font-weight: 640; transition: background-color 0.15s;
+    span { margin-bottom: auto; border: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+    small { font-weight: 450; color: var(--tinta-suave); margin-top: 2px; }
+    @media (hover: hover) { &:hover { background: var(--claro-hondo); } }
+    &[aria-pressed='true'] { background: var(--tinta); color: var(--cal); small { color: #b9c8f2; } }
+  }
+}
+.coloca-material {
+  width: 100%; display: grid; gap: 2px;
+  li { display: grid; grid-template-columns: 40px 1fr; align-items: center; padding: 8px 0; line-height: 1.25; border-bottom: 1px solid var(--claro-hondo); &:last-child { border: 0; } }
+  svg { grid-row: span 2; } b { font-size: 1.2rem; } small { color: var(--tinta-suave); }
+}
+.coloca-falta small { color: var(--rojo); }
+@media (max-width: 960px) {
+  .coloca { flex: none; grid-template-columns: minmax(0, 1fr); }
+  .coloca-pista { height: 66dvh; padding: 6px; }
+  .coloca-mando { bottom: 8px; padding-left: 14px; font-size: 0.94rem; }
+}
+@media (max-width: 960px) and (orientation: landscape) { .coloca-pista { height: 78dvh; } }
