@@ -129,16 +129,19 @@ export function Dialogo({ abierto, alCerrar, titulo, children, pie, className }:
 
 // ---------------------------------------------------------------- avisos breves
 
-interface Aviso { n: number; texto: string; accion?: { texto: string; haz: () => void } }
+interface Aviso { n: number; cuando: number; texto: string; accion?: { texto: string; haz: () => void } }
 const avisos = almacen<Aviso[]>([])
 let cuenta = 0
 
 /** Mensaje breve al pie, con una acción opcional («Deshacer»). */
 export function avisa(texto: string, accion?: Aviso['accion']) {
   const n = ++cuenta
-  avisos.pon((l) => [...l.slice(-1), { n, texto, accion }])
+  avisos.pon((l) => [...l.slice(-1), { n, cuando: Date.now(), texto, accion }])
   setTimeout(() => avisos.pon((l) => l.filter((x) => x.n !== n)), accion ? 8000 : 4500)
 }
+
+/** Al cambiar de pantalla sobran los avisos de la anterior, pero no el que acaba de salir por ese mismo gesto. */
+export const olvidaAvisos = () => avisos.pon((l) => l.filter((x) => Date.now() - x.cuando < 1000))
 
 export function Avisos() {
   const l = useAlmacen(avisos)

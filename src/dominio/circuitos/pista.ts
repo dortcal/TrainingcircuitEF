@@ -131,9 +131,9 @@ export function colocaEstacion(c: Circuito, id: string, cambio: Partial<NonNulla
     ...c,
     estaciones: plano(c).map(({ s, p }) => {
       if (s.id !== id) return { ...s, pista: p }
-      const q = { ...p, ...cambio }
-      const { w, h } = rectDe(c, s, q)!
-      return { ...s, pista: { ...q, x: dentro(q.x, w, c.pista.largo), y: dentro(q.y, h, c.pista.ancho) } }
+      const { x = p.x, y = p.y, giro = p.giro } = cambio
+      const { w, h } = rectDe(c, s, { x, y, giro })!
+      return { ...s, pista: { x: dentro(x, w, c.pista.largo), y: dentro(y, h, c.pista.ancho), giro } }
     }),
   }
 }

@@ -1,6 +1,7 @@
 import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react'
 import { NOMBRE } from './marca'
 import { a, CONTINUAS, type Ruta, useRuta } from './nucleo/ruta'
+import { olvidaAvisos } from './ui/controles'
 import { Fallo } from './ui/Fallo'
 import { Marco } from './ui/marco'
 import { Inicio } from './ui/paginas/Inicio'
@@ -32,6 +33,7 @@ export function App() {
     if (primera.current) return void (primera.current = false)
     // Quien usa lector de pantalla o teclado empieza la pantalla nueva por su principio.
     scrollTo(0, 0)
+    olvidaAvisos()
     document.getElementById('contenido')?.focus({ preventScroll: true })
   }, [CONTINUAS.has(ruta.pagina) ? ruta.pagina : ruta.clave])
 
