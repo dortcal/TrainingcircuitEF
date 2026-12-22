@@ -1,6 +1,6 @@
 /** Plano de la pista a escala: cada estación ocupa el sitio que necesita y se mueve con el dedo, el ratón o las flechas. */
 import '../../estilos/coloca.css'
-import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useMemo, useRef, useState } from 'react'
 import { CAP } from '../../dominio/capacidades'
 import { carrilesDe, ejercicioDe, esRecorrido, materialTotal } from '../../dominio/circuitos/calculo'
 import { colocaEstacion, colocaTodas, lineasDePista, PISTAS, plano, type Rect, revisaPista } from '../../dominio/circuitos/pista'
@@ -14,6 +14,8 @@ import { a } from '../../nucleo/ruta'
 import { avisa, clase, Contador } from '../controles'
 import { cartel } from '../Figura'
 import { Icono, IconoMaterial } from '../iconos'
+import { useMedida } from '../medida'
+import { SinEstaciones } from './SinEstaciones'
 
 const metros = (v: number) => `${String(Math.round(v * 10) / 10).replace('.', ',')}\u00a0m`
 
@@ -33,13 +35,7 @@ export default function Coloca({ c }: { c: Circuito }) {
     avisa('Estaciones repartidas por la pista.', { texto: 'Deshacer', haz: () => deshace(c.id) })
   }
 
-  if (!c.estaciones.length) return (
-    <div className="pagina">
-      <h1>Todavía no hay estaciones que colocar</h1>
-      <p style={{ margin: '14px 0 24px' }}>Elijan primero los ejercicios del circuito. Después verán aquí cuánto sitio ocupa cada uno.</p>
-      <p><a className="boton boton-principal" href={a('laboratorio', c.id)}>Elegir ejercicios</a></p>
-    </div>
-  )
+  if (!c.estaciones.length) return <SinEstaciones id={c.id} titulo="Todavía no hay estaciones que colocar">Elijan primero los ejercicios del circuito. Después verán aquí cuánto sitio ocupa cada uno.</SinEstaciones>
 
   return (
     <div className="coloca">
@@ -130,13 +126,8 @@ interface PropsPlano {
 
 function Plano({ c, puestos, mal, elegida, arrastrando, alElegir, alArrastrar, alSoltar, alGirar, children }: PropsPlano) {
   const caja = useRef<HTMLDivElement>(null)
-  const [util, setUtil] = useState({ w: 900, h: 560 })
+  const util = useMedida(caja)
   const gesto = useRef<{ id: string; x0: number; y0: number; cx: number; cy: number; movido: boolean; x: number; y: number } | null>(null)
-  useEffect(() => {
-    const o = new ResizeObserver(([e]) => setUtil({ w: e.contentRect.width, h: e.contentRect.height }))
-    o.observe(caja.current!)
-    return () => o.disconnect()
-  }, [])
 
   const { largo: L, ancho: A } = c.pista
   // En pantallas altas la pista se dibuja de pie: así cada estación sale casi el doble de grande.
