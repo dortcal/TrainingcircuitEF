@@ -41,8 +41,10 @@ export function Inicio() {
         const r = m.getBoundingClientRect()
         const marcas = [...m.querySelectorAll<HTMLElement>('.acceso-sitio')].map((s) => {
           const b = s.getBoundingClientRect()
-          const alto = Math.min(b.height * 0.75, b.width * 0.98)
-          return { x: b.left + b.width / 2 - r.left, y: b.bottom - r.top - alto * (s.parentElement!.matches('.acceso-crear') ? 0.36 : 0.28), alto }
+          const alto = Math.min(b.height * 0.73, b.width * 0.98)
+          // cuanto más abajo, más cerca de la cámara: el círculo se abre y necesita más hueco antes del rótulo
+          const cerca = (b.bottom - r.top) / r.height
+          return { x: b.left + b.width / 2 - r.left, y: b.bottom - r.top - alto * (s.parentElement!.matches('.acceso-crear') ? 0.37 : 0.24 + 0.1 * cerca), alto }
         })
         const trozos = [...titulo.current!.querySelectorAll('span')]
         const c = trozos.map((l) => l.getBoundingClientRect())
