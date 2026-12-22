@@ -10,7 +10,7 @@ import { anade, LIMITES, mueve, sustituye } from '../../dominio/circuitos/operac
 import type { Circuito } from '../../dominio/circuitos/tipos'
 import { EJ, type Ejercicio, type Filtro } from '../../dominio/ejercicios'
 import { deshace, edita } from '../../estado/circuitos'
-import { duracion, minuscula, minutos, plural } from '../../nucleo/formato'
+import { duracion, minuscula, minutos } from '../../nucleo/formato'
 import { useMedia } from '../../nucleo/medios'
 import { a } from '../../nucleo/ruta'
 import { avisa, BotonIcono, Dialogo, Segmento } from '../controles'
@@ -18,13 +18,12 @@ import { cartel, despierta } from '../Figura'
 import { Icono } from '../iconos'
 import { Cinta } from './Cinta'
 import { PanelAjustes } from './PanelAjustes'
-import { PanelEjercicios } from './PanelEjercicios'
+import { DE_BIBLIOTECA, PanelEjercicios } from './PanelEjercicios'
 import { PanelEstacion } from './PanelEstacion'
 import { Recorrido } from './Recorrido'
 import { VistaRapida } from './VistaRapida'
 
 type Panel = 'ejercicios' | 'estacion' | 'ajustes'
-export const DE_BIBLIOTECA = 'bib:'
 const deBiblioteca = (id: string | number) => (String(id).startsWith(DE_BIBLIOTECA) ? String(id).slice(DE_BIBLIOTECA.length) : null)
 
 /** Un ejercicio de la biblioteca cuenta solo si se suelta sobre el recorrido; una estación busca siempre la más cercana. */
@@ -156,7 +155,7 @@ export function Disena({ c }: { c: Circuito }) {
             {!ancha && <BotonIcono icono="filtro" texto="Ajustes del circuito" onClick={() => setPanel('ajustes')} />}
             {c.estaciones.length > 0
               ? <a className="boton boton-principal boton-pequeno" href={a('laboratorio', c.id, 'pista')}>Colocar en la pista<Icono nombre="derecha" tamano={20} /></a>
-              : <p className="menor lab-ayuda">{plural(LIMITES.estaciones[1], 'estación', 'estaciones')} como máximo. Para una clase, lo habitual es entre 6 y 10.</p>}
+              : <p className="menor lab-ayuda">Para una clase, lo habitual es entre 6 y 10 estaciones.</p>}
           </footer>
         </div>
       </div>

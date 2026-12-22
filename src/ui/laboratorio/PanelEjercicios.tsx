@@ -8,7 +8,9 @@ import { clase } from '../controles'
 import { Explorador, PieFigura } from '../Explorador'
 import { Figura } from '../Figura'
 import { Icono } from '../iconos'
-import { DE_BIBLIOTECA } from './Disena'
+
+/** Distingue, al arrastrar, un ejercicio que llega de la biblioteca de una estación que cambia de sitio. */
+export const DE_BIBLIOTECA = 'bib:'
 
 interface Props {
   c: Circuito

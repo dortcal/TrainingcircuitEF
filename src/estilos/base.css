@@ -234,6 +234,9 @@ dialog {
   .boton { color: var(--tinta); }
 }
 
+/* En una pantalla pequeña dos avisos taparían lo que se está haciendo: queda el último. */
+@media (max-width: 960px) { .aviso:not(:last-child) { display: none; } }
+
 @keyframes entra { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
 @keyframes sube { from { opacity: 0; transform: translateY(40px); } }
 @keyframes aparece { from { opacity: 0; } }
