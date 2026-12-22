@@ -91,7 +91,7 @@ export function Escenario({ e, resalta, className }: { e: Ejercicio; resalta?: M
           <div ref={carril} className="carril" onPointerDown={arrastra} onPointerMove={arrastra}>
             {clip?.fases.map((x, i) => (
               <button
-                key={i} type="button" className={i === fase ? 'carril-aqui' : undefined} aria-current={i === fase || undefined}
+                key={i} type="button" aria-label={x.nombre} className={i === fase ? 'carril-aqui' : undefined} aria-current={i === fase || undefined}
                 style={{ flexGrow: Math.max(0.04, (finDe(clip, i) - x.t) / clip.dur) }}
                 onClick={(ev) => { if (!ev.detail) va(x.t + 1e-4) }}
               ><span>{x.nombre}</span></button>
@@ -105,7 +105,7 @@ export function Escenario({ e, resalta, className }: { e: Ejercicio; resalta?: M
             <button type="button" className="boton-icono mandos-velocidad" aria-label={`Velocidad ${velocidad}. Cambiar`} onClick={() => setVelocidad(VELOCIDADES[(VELOCIDADES.indexOf(velocidad) + 1) % 3])}>
               <span className="cifra">{velocidad === 1 ? '1×' : velocidad === 0.5 ? '½×' : '¼×'}</span>
             </button>
-            <button type="button" className="boton-icono mandos-mirada" aria-label={`Punto de vista: ${mirada < 0 ? 'propuesto' : MIRADAS[mirada][0]}. Cambiar`} title="Cambiar el punto de vista"
+            <button type="button" className="boton-icono mandos-mirada" aria-label={`Punto de vista: ${mirada < 0 ? '3D' : MIRADAS[mirada][0]}. Cambiar`} title="Cambiar el punto de vista"
               onClick={() => {
                 const n = mirada + 1 > 2 ? -1 : mirada + 1
                 setMirada(n)

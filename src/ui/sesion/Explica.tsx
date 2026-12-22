@@ -43,7 +43,7 @@ export function Explica({ c }: { c: Circuito }) {
     <div className="sesion explica sobre-azul">
       <header className="sesion-barra">
         <a className="boton-icono" href={a('sesion', c.id)} aria-label="Volver a la sesión" title="Volver a la sesión"><Icono nombre="cerrar" /></a>
-        <p>{nombreDe(c)}</p>
+        <p className="sesion-titulo">{nombreDe(c)}</p>
         {completa && <BotonIcono icono="completa" texto={completa.completa ? 'Salir de pantalla completa' : 'Pantalla completa'} aria-pressed={completa.completa} onClick={completa.cambia} />}
       </header>
       <main className="explica-cuerpo">

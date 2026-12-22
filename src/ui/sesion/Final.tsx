@@ -18,7 +18,7 @@ const PREGUNTAS = [
 export function Final({ c, trabajado, alRepetir }: { c: Circuito; trabajado: number; alRepetir: () => void }) {
   const ejemplo = deEjemplo(c.id)
   return (
-    <section className="final">
+    <main id="contenido" tabIndex={-1} className="final">
       <div>
         <h1>¡Sesión completada!</h1>
         <p className="final-dato">{trabajado > 20 ? <>Han dirigido «{nombreDe(c)}» con <b>{duracion(trabajado)}</b> de trabajo marcados por el reloj.</> : <>Han llegado al final de «{nombreDe(c)}».</>}</p>
@@ -35,6 +35,6 @@ export function Final({ c, trabajado, alRepetir }: { c: Circuito; trabajado: num
         <ol>{PREGUNTAS.map((p) => <li key={p}>{p}</li>)}</ol>
         {!ejemplo && <Escribe c={c} campo="observaciones" etiqueta="¿Qué cambiarían la próxima vez?" ejemplo="Escríbanlo aquí y se guardará con el circuito" max={600} />}
       </div>
-    </section>
+    </main>
   )
 }

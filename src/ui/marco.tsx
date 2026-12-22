@@ -38,9 +38,9 @@ export function Marco({ ruta, children }: { ruta: Ruta; children: ReactNode }) {
     <div className={clase('marco', azul && 'marco-azul sobre-azul')}>
       <a className="salta" href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Ir al contenido</a>
       <header className="barra">
-        <a className="marca" href="#/" aria-label={`${NOMBRE}, inicio`}>
+        <a className="marca" href="#/" aria-label={`${NOMBRE}, ${LEMA}: inicio`}>
           <Marca />
-          <span><b>{NOMBRE}</b><small>{LEMA}</small></span>
+          <span><b>{NOMBRE}</b> <small>{LEMA}</small></span>
         </a>
         <nav className="barra-nav" aria-label="Principal">{DESTINOS.map((d) => enlace(d))}</nav>
         <a className="boton boton-principal boton-pequeno barra-crear" href={CREAR}><Icono nombre="crear" tamano={20} />Crear circuito</a>

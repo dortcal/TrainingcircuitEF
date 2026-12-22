@@ -5,13 +5,11 @@
  *   node herramientas/taller/fotos.mjs revisar [id ...]
  *   node herramientas/taller/fotos.mjs medir id [t] [actor]
  */
-import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
-const require = createRequire(import.meta.url)
-let pw
-try { pw = require('playwright') } catch { pw = require('/opt/node22/lib/node_modules/playwright') }
+import { abreNavegador } from './navegador.mjs'
+
 const [, , salida, ...a] = process.argv
-const nav = await pw.chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const nav = await abreNavegador()
 const p = await nav.newPage()
 const err = []
 p.on('console', (m) => m.type() === 'error' && err.push(m.text().slice(0, 1500)))

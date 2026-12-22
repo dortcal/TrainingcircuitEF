@@ -44,14 +44,14 @@ export function Comienzo({ consulta }: { consulta: URLSearchParams }) {
   }
 
   return (
-    <div className="comienzo">
+    <main id="contenido" tabIndex={-1} className="comienzo">
       <header className="lab-barra sobre-azul">
         <a className="lab-inicio" href="#/" aria-label="Ir al inicio" title="Ir al inicio"><Marca /></a>
         <h1>Nuevo circuito</h1>
         <a className="boton boton-linea boton-pequeno" href={a('ejemplos')}>Partir de un ejemplo</a>
       </header>
 
-      <aside className="comienzo-pista sobre-azul" aria-label="Así funciona el formato elegido">
+      <section className="comienzo-pista sobre-azul" aria-label="Así funciona el formato elegido">
         <Visor clip={muestra} ajustes={{ modo: 'pista', margen: 1.12, linea: CAP[EJ.get(muestra)!.capacidad].pintura, tapado: [70, 0, 214, 0] }} />
         <div>
           <h2>{f.nombre}</h2>
@@ -59,7 +59,7 @@ export function Comienzo({ consulta }: { consulta: URLSearchParams }) {
           <Patron f={f} etapa={etapa} />
           <p className="menor">{f.cuando}</p>
         </div>
-      </aside>
+      </section>
 
       <form className="comienzo-datos" onSubmit={(e) => { e.preventDefault(); empieza() }}>
         <fieldset>
@@ -106,6 +106,6 @@ export function Comienzo({ consulta }: { consulta: URLSearchParams }) {
           <button type="submit" className="boton boton-principal"><Icono nombre="crear" tamano={22} />Elegir los ejercicios</button>
         </div>
       </form>
-    </div>
+    </main>
   )
 }

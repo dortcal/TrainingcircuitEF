@@ -42,7 +42,7 @@ export default function Laboratorio({ ruta }: PropsPagina) {
 
 function Taller({ c, paso }: { c: Circuito; paso: string }) {
   const { guardado, permanente } = useCircuitos()
-  const contenido = useRef<HTMLDivElement>(null)
+  const contenido = useRef<HTMLElement>(null)
   const tardio = useDeferredValue(c)
   const pendientes = useMemo(() => analiza(tardio).filter((o) => (o.tono === 'seguridad' || o.tono === 'revisa') && !tardio.razones[o.id]?.trim()).length, [tardio])
   const { deshacer, rehacer } = puede(c.id)
@@ -93,9 +93,9 @@ function Taller({ c, paso }: { c: Circuito; paso: string }) {
             : <><Icono nombre={guardado === 'guardado' ? 'hecho' : 'reloj'} tamano={18} /><span>{guardado === 'guardado' ? 'Guardado' : 'Guardando'}</span></>}
         </p>
       </header>
-      <div ref={contenido} className="lab-contenido">
+      <main ref={contenido} id="contenido" tabIndex={-1} className="lab-contenido">
         <Suspense fallback={<div className="cargando"><div className="vuelta" /></div>}><Paso c={c} /></Suspense>
-      </div>
+      </main>
     </div>
   )
 }

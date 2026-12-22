@@ -132,6 +132,7 @@ export function Disena({ c }: { c: Circuito }) {
       onDragCancel={() => { setVuela(null); setHueco(null) }} autoScroll={{ canScroll: (x) => !x.closest('.lab-panel') }}
       accessibility={{ announcements: lee, screenReaderInstructions: { draggable: 'Pulsa espacio para coger la estación, muévela con las flechas y pulsa espacio otra vez para dejarla. Con escape vuelve a su sitio.' } }}
     >
+      <h1 className="solo-lector">Elegir ejercicios y tiempos</h1>
       <div className="disena">
         {ancha && (
           <section className="lab-panel" aria-label="Panel de diseño">

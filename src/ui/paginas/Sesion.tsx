@@ -101,14 +101,14 @@ function Dirige({ c }: { c: Circuito }) {
     <div ref={marco} className={clase('sesion sobre-azul', !empezada && 'sesion-previa', x.fin && 'sesion-fin')}>
       <header className="sesion-barra">
         <a className="boton-icono" href={salidaDe(c)} aria-label="Salir de la sesión" title="Salir de la sesión"><Icono nombre="cerrar" /></a>
-        <p>{empezada ? nombreDe(c) : 'Dirigir la sesión'}</p>
+        {empezada && !x.fin ? <h1 className="sesion-titulo">{nombreDe(c)}</h1> : <p className="sesion-titulo">{empezada ? nombreDe(c) : 'Dirigir la sesión'}</p>}
         {empezada && !x.fin && <p className="sesion-queda">Quedan <b className="cifra">{minutos(x.total)}</b></p>}
         <BotonIcono icono={mudo ? 'mudo' : 'sonido'} texto={mudo ? 'Activar los avisos' : 'Quitar los avisos'} aria-pressed={mudo} onClick={() => cambiaAviso(mudo ? ultimoAviso.current : 'nada')} />
         {completa && <BotonIcono icono="completa" texto={completa.completa ? 'Salir de pantalla completa' : 'Pantalla completa'} aria-pressed={completa.completa} onClick={completa.cambia} />}
       </header>
 
       {x.fin ? <Final c={c} trabajado={trabajado.current} alRepetir={() => { trabajado.current = 0; r.vuelve() }} /> : (
-        <main className="sesion-cuerpo">
+        <main id="contenido" tabIndex={-1} className="sesion-cuerpo">
           {empezada
             ? <Marcador c={c} x={x} />
             : <Listos c={c} avisa={avisa} alAvisar={cambiaAviso} pendiente={quedaba} alEmpezar={(retoma) => r.empieza(retoma && pendiente ? pendiente : undefined)} />}

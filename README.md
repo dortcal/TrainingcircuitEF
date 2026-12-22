@@ -1,0 +1,64 @@
+# TRAINING EF
+
+Laboratorio de entrenamiento para Educación Física. El alumnado de 2.º y 3.er ciclo de Primaria y de ESO aprende qué son las capacidades físicas, estudia ejercicios en movimiento, diseña su propio circuito, lo revisa con datos y dirige la sesión con toda la clase.
+
+Funciona en el navegador, sin instalar nada, sin cuentas y sin conexión después de la primera visita.
+
+![Portada con seis accesos: cada uno es una figura en movimiento sobre una pista azul](docs/imagenes/portada.webp)
+
+## Qué incluye
+
+| Zona | Qué se hace en ella |
+| --- | --- |
+| **Biblioteca** | 110 ejercicios animados en 3D, con filtros por capacidad, músculo, material, espacio, etapa y dificultad. |
+| **Ficha de ejercicio** | Animación con control de velocidad, fases y giro; músculos que trabajan más, que ayudan y que se estiran; técnica, errores, seguridad, variantes y adaptaciones. |
+| **Capacidades físicas** | Ocho capacidades explicadas para el alumnado, con sus tipos y ejemplos. |
+| **Anatomía muscular** | Figura en 3D que se gira y se toca. Cada músculo enseña dónde está, qué hace y en qué ejercicios trabaja. |
+| **Laboratorio** | Diseñar el circuito arrastrando ejercicios, colocarlo en la pista, revisarlo y presentarlo. Siete formatos de organización. |
+| **Circuitos de ejemplo** | 14 circuitos listos para usar o copiar, con las razones de su diseño y retos para cambiarlos. |
+| **Dirigir la sesión** | Reloj a pantalla completa con avisos, grupos, rotaciones y demostración de cada estación. |
+| **PDF y compartir** | Dossier del circuito, carteles para la pista, enlace, código QR y archivo. |
+
+| Músculos | Laboratorio | Sesión |
+| --- | --- | --- |
+| ![Sentadilla con los músculos que trabajan en rojo](docs/imagenes/musculos.webp) | ![Circuito de seis estaciones en el laboratorio](docs/imagenes/laboratorio.webp) | ![Reloj de la sesión con ocho estaciones](docs/imagenes/sesion.webp) |
+
+## Ponerla en marcha
+
+Hace falta [Node.js](https://nodejs.org), versión 22.12 o una LTS posterior.
+
+```bash
+npm ci            # instala las dependencias
+npm run dev       # abre la aplicación en http://localhost:5173
+npm test          # pruebas automáticas
+npm run build     # comprueba los tipos y genera la carpeta dist
+npm run preview   # sirve dist tal como se publicará
+```
+
+El modo sin conexión solo existe en la versión compilada: se prueba con `npm run build` y `npm run preview`.
+
+## Publicarla
+
+`dist` es un sitio estático con rutas relativas. Sirve en GitHub Pages, en la web de un centro, en un subdirectorio o en cualquier alojamiento con HTTPS.
+
+Con GitHub Pages:
+
+1. En **Settings > Pages > Build and deployment > Source**, elegir **GitHub Actions**.
+2. En **Actions > Publicar**, pulsar **Run workflow**. A partir de ahí, cada cambio en `main` se comprueba y se publica solo.
+
+Quien ya la tenga abierta verá el aviso «Hay una versión nueva» y decidirá cuándo actualizar. Los circuitos guardados se conservan.
+
+## Documentación
+
+- [Decisiones técnicas](docs/decisiones-tecnicas.md): por qué está hecha así.
+- [Ampliar los contenidos](docs/ampliar.md): añadir ejercicios, animaciones, ejemplos o rúbricas.
+- [Estado del proyecto](docs/estado.md): qué está terminado, qué falta y qué límites tiene.
+- [Créditos y licencias](docs/creditos.md): modelos, tipografías, programas y fuentes consultadas.
+
+## Privacidad
+
+Los circuitos se guardan en el propio navegador. No hay servidor, cuentas, publicidad ni seguimiento, y la versión publicada bloquea por diseño cualquier petición a otros sitios. En los equipos compartidos conviene usar nombres de equipo, no de personas.
+
+## Uso educativo
+
+Las dosis, las explicaciones y las sugerencias son orientaciones para la clase, no un plan de entrenamiento individual. No sustituyen el criterio del profesorado ni el consejo sanitario.

@@ -78,6 +78,7 @@ h3 { font-size: 1.16rem; font-stretch: 112%; font-weight: 750; letter-spacing: -
 .suave { color: var(--tinta-suave); }
 
 :focus-visible { outline: 3px solid var(--foco, var(--pista)); outline-offset: 3px; border-radius: 6px; }
+#contenido { outline: none; }
 .sobre-azul { --foco: var(--senal); }
 
 .solo-lector {

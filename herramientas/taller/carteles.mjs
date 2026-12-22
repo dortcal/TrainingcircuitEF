@@ -4,12 +4,10 @@
  *   npx vite --config herramientas/taller/vite.config.ts
  *   node herramientas/taller/carteles.mjs [id ...]
  */
-import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-const require = createRequire(import.meta.url)
-let pw
-try { pw = require('playwright') } catch { pw = require('/opt/node22/lib/node_modules/playwright') }
+import { abreNavegador } from './navegador.mjs'
+
 const destino = fileURLToPath(new URL('../../public/carteles/', import.meta.url))
 mkdirSync(destino, { recursive: true })
 const indice = fileURLToPath(new URL('../../src/movimiento/carteles.json', import.meta.url))
@@ -26,7 +24,7 @@ const ELEGIDOS = {
   'salto-recepcion': 1.74,
   'vallas-rodilla-alta': 1.24,
 }
-const nav = await pw.chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+const nav = await abreNavegador()
 const p = await nav.newPage()
 p.on('pageerror', (e) => console.error(String(e)))
 await p.goto('http://localhost:5199/herramientas/taller/index.html')

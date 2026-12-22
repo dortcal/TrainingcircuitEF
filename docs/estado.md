@@ -1,0 +1,46 @@
+# Estado del proyecto
+
+Versión 1.0.0, 22 de diciembre de 2026.
+
+## Terminado
+
+- [x] Investigación, elección de tecnologías y arquitectura modular.
+- [x] Identidad visual propia, portada animada y navegación para ratón, dedo y teclado.
+- [x] Biblioteca: 110 ejercicios en 8 capacidades, todos con ficha completa y animación en 3D.
+- [x] Anatomía: figura que se gira, se toca y enlaza cada músculo con sus ejercicios.
+- [x] Laboratorio: arrastrar estaciones, siete formatos, tiempos, material, plano de la pista y deshacer.
+- [x] Análisis razonado, con propuestas que se aplican con un toque y espacio para justificar decisiones.
+- [x] 14 circuitos de ejemplo, que se usan tal cual o se copian.
+- [x] Guardado automático, papelera, archivo, enlace y código QR.
+- [x] Presentación y dirección de la sesión con reloj, avisos y rotaciones.
+- [x] PDF del circuito y carteles para la pista.
+- [x] Funcionamiento sin conexión y actualización voluntaria.
+- [x] Pruebas automáticas y revisión en móvil, tableta, portátil y pizarra de 1920 × 1080.
+- [x] Revisión automática de accesibilidad (axe, WCAG 2.2 AA) sin avisos en ninguna pantalla.
+
+## Pendiente
+
+Por orden de importancia.
+
+- [ ] **Revisión docente de las fichas.** Los contenidos están redactados con criterio técnico y fuentes generales, pero nadie de Educación Física los ha revisado uno a uno. Conviene hacerlo antes de usarlos con alumnado, empezando por seguridad, etapa recomendada y dosis.
+- [ ] **Prueba en equipos reales del centro.** El 3D solo se ha probado con un procesador sin tarjeta gráfica. Falta ver la fluidez en una pizarra, una tableta y un portátil del aula.
+- [ ] **Criterios de Educación Física de Canarias.** No se pudo leer el anexo de los Decretos 211/2022 y 30/2023. La aplicación cita solo las enseñanzas mínimas estatales de Primaria y dice qué falta.
+- [ ] **Criterios de ESO.** Tampoco se pudo leer el texto del Real Decreto 217/2022.
+- [ ] **Rúbricas** de autoevaluación, coevaluación y evaluación docente. La estructura y su sección en el PDF están preparadas; el contenido debe validarlo el profesorado.
+- [ ] **Licencia del código.** El repositorio es público y no tiene licencia. Si se quiere que otros centros la adapten, hay que elegir una.
+- [ ] **Nombre definitivo.** Se cambia en tres archivos, indicados en [Ampliar los contenidos](ampliar.md).
+
+## Ideas para más adelante
+
+- Prueba de tiempo de reacción y juego de ritmo dentro de la biblioteca.
+- Más ejercicios con alternativas en silla de ruedas, con animación propia.
+- Compartir circuitos dentro de un centro, con un espacio común. Exige servidor, cuentas y una decisión sobre protección de datos.
+- Traducción a otros idiomas para programas bilingües.
+
+## Límites conocidos
+
+- Los circuitos viven en el navegador de cada equipo. Si se borran los datos del navegador se pierden, salvo que se haya guardado una copia.
+- El mapa muscular y los porcentajes son estimaciones didácticas, no mediciones.
+- Tres modelos de músculos (dorsal ancho, recto abdominal y transverso) son didácticos y no proceden de un atlas anatómico.
+- Las adaptaciones para otras necesidades están escritas, pero no animadas.
+- Hace falta un navegador de finales de 2022 o posterior.
