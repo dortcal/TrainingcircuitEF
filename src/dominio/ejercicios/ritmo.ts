@@ -1,0 +1,30 @@
+import type { Ejercicio } from './tipos'
+
+/**
+ * Segundos que ocupa una repetición completa, por cada lado si el ejercicio va por lados. En las carreras y
+ * recorridos incluye la vuelta caminando, que es parte del descanso.
+ */
+const SEGUNDOS: Record<string, number> = {
+  sentadilla: 3.5, 'sentadilla-balon': 3.5, 'sentadilla-salto': 3.5, 'zancada-atras': 3.2, 'zancada-lateral': 3.2, 'elevacion-gemelos': 3,
+  'puente-gluteos': 4, 'puente-una-pierna': 4, flexiones: 3, 'flexiones-rodillas': 3, 'flexiones-inclinadas': 3, superman: 4.2,
+  'perro-pajaro': 3.5, 'bicho-muerto': 3, encogimiento: 3.4, 'traccion-espaldera': 3.4, 'salto-horizontal': 8, 'pase-pecho-medicinal': 3,
+  'lanzamiento-cenital': 12, 'giro-balon': 1.8, 'bisagra-balon': 3.6, 'press-balon': 3, 'sentadilla-pareja': 3.8, 'burpee-adaptado': 5.4,
+  'salida-aceleracion': 18, 'salida-espaldas': 18, 'carrera-lanzada': 45, 'reaccion-colores': 4, 'ida-vuelta': 18, 'zigzag-conos': 15,
+  'escalera-dos-apoyos': 12, 'caida-balon': 7, 'rayuela-aros': 12, 'escalera-dentro-fuera': 15, 'escalera-lateral': 15, 'paso-cruzado': 12,
+  'lanza-palmada': 2.8, 'cuadrado-esquinas': 20, 'vallas-frontal': 14, 'vallas-rodilla-alta': 12, patinador: 1.5, 'carrera-aros': 12,
+  avion: 4.1, estrella: 5, 'banco-invertido': 15, 'linea-talon-punta': 14, 'salto-recepcion': 6, 'avion-pareja': 4.4,
+  'gato-vaca': 4.8, 'rotacion-toracica': 4.7, 'rotaciones-tronco': 1.6, 'circulos-brazos': 5.2, 'pica-hombros': 3.9, 'bisagra-pica': 4,
+  'balanceo-pierna': 2.9, 'circulos-cadera': 5.2, 'circulos-tobillo': 4.8, 'sentadilla-profunda': 5.8, 'elevacion-activa': 4.2,
+  gusano: 6.8, 'zancada-giro': 4.2,
+}
+
+export const segundosPorRepeticion = (e: Ejercicio) => (SEGUNDOS[e.id] ?? 3.5) * (e.dosis.porLado ? 2 : 1)
+
+/** Dosis orientativa en segundos, para comparar cualquier ejercicio en un circuito por tiempo. */
+export function dosisEnSegundos(e: Ejercicio, etapa: 'primaria' | 'eso'): [number, number] {
+  const [a, b] = e.dosis[etapa]
+  const f = e.dosis.por === 'repeticiones' ? segundosPorRepeticion(e) : e.dosis.porLado ? 2 : 1
+  return [Math.round(a * f), Math.round(b * f)]
+}
+/** Repeticiones que caben en un tiempo dado. */
+export const repeticionesEn = (e: Ejercicio, segundos: number) => Math.max(1, Math.round(segundos / segundosPorRepeticion(e)))

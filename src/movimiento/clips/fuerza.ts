@@ -331,19 +331,19 @@ export const FUERZA: Clip[] = [
   ], { utileria: [{ tipo: 'balon', radio: RM, medicinal: true, vida: [{ t: 0, en: 'manos' }] }], camara: { azimut: 40, elevacion: 5 }, poses: [0, 1.15] }),
 
   pareja('sentadilla-pareja', 3.8, { cuadros: [k(0, spA(6, 1.13, 0)), k(1.5, spA(92, 0.92, 16)), k(2.1, spA(92, 0.92, 16)), k(3.3, spA(6, 1.13, 0))] }, { cuadros: [k(0, spB(spA(6, 1.13, 0))), k(1.5, spB(spA(92, 0.92, 16))), k(2.1, spB(spA(92, 0.92, 16))), k(3.3, spB(spA(6, 1.13, 0)))] }, [
-    fase(0, 'Bajad a la vez, equilibrándoos', 'excentrica'),
-    fase(1.5, 'Mantened mirándoos', 'isometrica'),
-    fase(2.1, 'Subid a la vez', 'concentrica'),
+    fase(0, 'Bajen a la vez, equilibrándose', 'excentrica'),
+    fase(1.5, 'Mantengan mirándose', 'isometrica'),
+    fase(2.1, 'Suban a la vez', 'concentrica'),
   ], { camara: { azimut: 74, elevacion: 8 }, poses: [0, 1.8] }),
   pareja('plancha-choque', 4.0, { cuadros: [k(0, pcA(false, false)), k(0.65, pcA(true, false)), k(0.95, pcA(true, false)), k(1.6, pcA(false, false)), k(2.0, pcA(false, false)), k(2.65, pcA(false, true)), k(2.95, pcA(false, true)), k(3.6, pcA(false, false))] }, {
     cuadros: [k(0, pcB(pcA(false, false))), k(0.65, pcB(pcA(true, false))), k(0.95, pcB(pcA(true, false))), k(1.6, pcB(pcA(false, false))), k(2.0, pcB(pcA(false, false))), k(2.65, pcB(pcA(false, true))), k(2.95, pcB(pcA(false, true))), k(3.6, pcB(pcA(false, false)))],
   }, [
-    fase(0, 'Chocad la mano derecha sin girar la cadera', 'isometrica'),
-    fase(1.0, 'Volved a la plancha', 'isometrica'),
-    fase(2.0, 'Chocad la mano izquierda', 'isometrica'),
-    fase(3.0, 'Volved a la plancha', 'isometrica'),
+    fase(0, 'Choquen la mano derecha sin girar la cadera', 'isometrica'),
+    fase(1.0, 'Vuelvan a la plancha', 'isometrica'),
+    fase(2.0, 'Choquen la mano izquierda', 'isometrica'),
+    fase(3.0, 'Vuelvan a la plancha', 'isometrica'),
   ], { camara: { azimut: 72, elevacion: 12 }, poses: [0, 0.8] }),
   pareja('tira-afloja', 2.4, { cuadros: [k(0, tir(0, 0)), k(0.6, tir(2, -0.035)), k(1.2, tir(0, 0)), k(1.8, tir(1, 0.03))] }, { cuadros: [k(0, { ...tir(0, 0), sitio: { z: TS, rumbo: 180 } }), k(0.6, { ...tir(1, 0.03), sitio: { z: TS, rumbo: 180 } }), k(1.2, { ...tir(0, 0), sitio: { z: TS, rumbo: 180 } }), k(1.8, { ...tir(2, -0.035), sitio: { z: TS, rumbo: 180 } })] }, [
-    fase(0, 'Tirad con todo el cuerpo, brazos firmes', 'isometrica'),
+    fase(0, 'Tiren con todo el cuerpo, brazos firmes', 'isometrica'),
   ], { utileria: [{ tipo: 'cuerda', puntos: [[0.05, 0.016, -1.75], [0, 0.4, -1.4], 'manoD', 'manoI', 'manoI2', 'manoD2', [0, 0.4, 1.4], [-0.05, 0.016, 1.75]], radio: 0.014 }, { tipo: 'linea', de: [-0.6, 0, 0], a: [0.6, 0, 0], color: 'blanco' }], camara: { azimut: 80, elevacion: 8 }, poses: [0, 0.6] }),
 ]

@@ -264,3 +264,5 @@ export const CAPACIDADES: Capacidad[] = [
 export const CAP = Object.fromEntries(CAPACIDADES.map((c) => [c.id, c])) as Record<CapacidadId, Capacidad>
 export const SUB = Object.fromEntries(CAPACIDADES.flatMap((c) => c.sub.map((s) => [s.id, { ...s, capacidad: c.id }]))) as Record<SubId, Subcategoria & { capacidad: CapacidadId }>
 export const ORDEN_CAPACIDADES = CAPACIDADES.map((c) => c.id)
+/** Nombre en minúscula, con su artículo: «la fuerza», «el equilibrio». */
+export const conArticulo = (id: CapacidadId) => `${id === 'equilibrio' ? 'el' : 'la'} ${CAP[id].nombre.toLowerCase()}`

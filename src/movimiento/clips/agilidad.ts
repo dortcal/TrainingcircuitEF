@@ -116,6 +116,6 @@ export const AGILIDAD: Clip[] = [
   }, {
     cuadros: [k(0, alerta2), k(0.22, alerta), k(0.44, alerta2), k(0.76, seVa), k(0.9, seVa), k(1.4, pilla), k(2.2, pilla)].map((c) => k(c.t, en(c.p, G0, 180))),
   }, [
-    fase(0, 'Protege tu peto y busca el de la otra persona', 'isometrica'), fase(0.45, 'Entra con un paso rápido y coge solo el peto', 'concentrica'), fase(0.95, 'Vuelve al sitio y empezad de nuevo', 'excentrica'),
+    fase(0, 'Protege tu peto y busca el de la otra persona', 'isometrica'), fase(0.45, 'Entra con un paso rápido y coge solo el peto', 'concentrica'), fase(0.95, 'Vuelve al sitio y empiecen de nuevo', 'excentrica'),
   ], { corte: true, utileria: [{ tipo: 'peto-cola', actor: 1, color: 'verde', roba: { t: 0.8, actor: 0, mano: 'I' } }, { tipo: 'peto-cola', actor: 0, color: 'amarillo' }], camara: { azimut: 66, elevacion: 9 }, poses: [0.2, 0.8, 1.6] }),
 ]

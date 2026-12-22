@@ -179,7 +179,7 @@ export const COORDINACION: Clip[] = [
   solo('balon-cintura', 'airam', TV, cintura, [fase(0, 'Pasa el balón alrededor de la cintura cambiando de mano', 'ciclica')], {
     utileria: [{ tipo: 'balon', radio: RB, vida: [{ t: 0, en: 'manos' }, { t: 0.1, en: 'manoD' }, { t: 0.92, en: 'manos' }, { t: 1.08, en: 'manoI' }, { t: 1.9, en: 'manos' }] }], camara: { azimut: 34, elevacion: 8 }, poses: [0, 0.5, 1.5],
   }),
-  pareja('pases-movimiento', TP, { cuadros: mueve(1, 0.25) }, { cuadros: mueve(-1, 1.1) }, [fase(0, 'Desplazaos de lado a la vez y pasad al pecho de la otra persona', 'ciclica')], {
+  pareja('pases-movimiento', TP, { cuadros: mueve(1, 0.25) }, { cuadros: mueve(-1, 1.1) }, [fase(0, 'Desplácense de lado a la vez y pasen al pecho de la otra persona', 'ciclica')], {
     utileria: [{ tipo: 'balon', radio: RB, vida: [{ t: 0, en: 'manos' }, ...pase(0.25, 1, 'manos2'), ...pase(1.1, -1, 'manos'), ...pase(1.95, 1, 'manos2'), ...pase(2.8, -1, 'manos')] }], camara: { azimut: 66, elevacion: 9 }, poses: [0.2, 0.45],
   }),
 ]

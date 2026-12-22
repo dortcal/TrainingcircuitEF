@@ -198,7 +198,7 @@ export const VELOCIDAD: Ejercicio[] = [
     resumen: 'Duelo en pareja: una persona intenta tocar la rodilla y la otra se aparta.',
     objetivo: 'Anticiparse y reaccionar a los movimientos de otra persona.',
     inicio: 'Frente a frente, a un brazo de distancia, rodillas flexionadas.',
-    pasos: ['Quien ataca intenta tocar la rodilla con la palma abierta.', 'Quien defiende mueve los pies y se aparta.', 'Volved a la posición y cambiad de papel.'],
+    pasos: ['Quien ataca intenta tocar la rodilla con la palma abierta.', 'Quien defiende mueve los pies y se aparta.', 'Vuelvan a la posición y cambien de papel.'],
     final: 'Frente a frente, a un brazo de distancia.',
     claves: ['Toques suaves con la mano abierta.', 'Muévete con los pies, no solo con el tronco.', 'Espalda larga al agacharse.'],
     errores: [['Agacharse doblando la espalda.', 'Flexiona las piernas.'], ['Retroceder siempre.', 'Prueba a salir hacia un lado.']],
@@ -207,7 +207,7 @@ export const VELOCIDAD: Ejercicio[] = [
     dosis: { por: 'tiempo', primaria: [10, 20], eso: [15, 25] },
     facil: ['Marca un aro del que no se sale.', 'Primero despacio, como en cámara lenta.'], dificil: ['Se puede tocar cualquiera de las dos rodillas.', 'Las dos personas atacan y defienden.'],
     adapta: ['Tocar la mano o un peto en lugar de la rodilla.', 'En silla de ruedas: tocar el apoyabrazos.'],
-    seguridad: ['Atención a las cabezas: no os agachéis a la vez.', 'Toque suave, sin agarrar.'],
+    seguridad: ['Atención a las cabezas: no se agachen a la vez.', 'Toque suave, sin agarrar.'],
   }),
   ficha('caida-balon', {
     nombre: 'Atrapa el balón que cae', capacidad: 'velocidad', tambien: ['coordinacion'], sub: ['reaccion', 'aceleracion', 'con-otros'], patron: 'reaccion',

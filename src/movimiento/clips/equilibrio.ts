@@ -108,6 +108,6 @@ export const EQUILIBRIO: Clip[] = [
     fase(0, 'Pasa el balón sin apoyar el otro pie', 'concentrica'), fase(0.7, 'Recibe flexionando un poco la rodilla', 'excentrica'), fase(1.2, 'Devuelve el pase', 'concentrica'), fase(1.86, 'Recibe y estabiliza', 'excentrica'),
   ], { utileria: [{ tipo: 'balon', radio: RB, vida: [{ t: 0, en: 'manos' }, { t: 0.34, en: 'libre', p: [0, 1.18, -SQ + 0.46] as V3 }, { t: 0.78, en: 'manos2' }, { t: 1.5, en: 'libre', p: [0, 1.18, SQ - 0.46] as V3 }, { t: 1.94, en: 'manos' }] }], camara: { azimut: 70, elevacion: 7 }, poses: [0.2, 0.8] }),
   pareja('avion-pareja', 4.4, { cuadros: p2(true).map((c) => k(c.t, en(c.p, -SA))) }, { cuadros: p2(false).map((c) => k(c.t, en(c.p, SA, 180))) }, [
-    fase(0, 'Cogeos de las manos e inclinaos a la vez', 'excentrica'), fase(1.5, 'Mantened la postura ayudándoos', 'isometrica'), fase(3.0, 'Volved juntos al inicio', 'concentrica'),
+    fase(0, 'Dense las manos e inclínense a la vez', 'excentrica'), fase(1.5, 'Mantengan la postura ayudándose', 'isometrica'), fase(3.0, 'Vuelvan juntos al inicio', 'concentrica'),
   ], { camara: { azimut: 78, elevacion: 7 }, poses: [0.4, 2.2] }),
 ]

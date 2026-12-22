@@ -235,9 +235,9 @@ export const VELOCIDAD: Clip[] = [
   pareja('toca-esquiva', DL, { cuadros: lanceA.map((c) => k(c.t, en(c.p, -G0))) }, { cuadros: lanceB.map((c) => k(c.t, en(c.p, G0, 180))) }, [
     fase(0, 'Posición de alerta, pies activos', 'isometrica'),
     fase(0.45, 'Quien ataca busca tocar la rodilla', 'concentrica'),
-    fase(0.9, 'Volved a la posición de alerta', 'excentrica'),
+    fase(0.9, 'Vuelvan a la posición de alerta', 'excentrica'),
     fase(1.68, 'Cambio de papeles', 'concentrica'),
-    fase(2.1, 'Volved a la posición de alerta', 'excentrica'),
+    fase(2.1, 'Vuelvan a la posición de alerta', 'excentrica'),
   ], { camara: { azimut: 80, elevacion: 8 }, poses: [0.1, 0.8] }),
   pareja('caida-balon', 2.6, { cuadros: caza }, { cuadros: [k(0, suelto(coge)), k(0.8, suelto(coge)), k(0.92, suelto(abre)), k(1.6, suelto(abre)), k(2.1, suelto({ hombro: [10, 12, 0], codo: 16, prono: 78 })), k(2.6, suelto({ hombro: [10, 12, 0], codo: 16, prono: 78 }))] }, [
     fase(0, 'Mira el balón y prepárate para salir', 'isometrica'),
