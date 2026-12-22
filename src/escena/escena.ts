@@ -332,10 +332,12 @@ export class Escena {
     this.colocarCamara()
   }
 
-  /** Aleja hasta la escala común y baja los pies a la línea común, siempre que toda la acción siga dentro. */
+  /**
+   * Aleja hasta la escala común y baja los pies a la línea común. Si la acción es más ancha que el encuadre
+   * común conserva su propia distancia, pero sigue apoyada en la misma línea que las demás.
+   */
   private igualarEscala(comun: Comun, P: [THREE.Vector3, number][], o: THREE.Vector3, d: THREE.Vector3, y: THREE.Vector3, el: number) {
-    const tan = Math.tan((FOV * Math.PI) / 360), D = comun.alto / 2 / tan
-    if (D < this.distancia) return
+    const tan = Math.tan((FOV * Math.PI) / 360), D = Math.max(comun.alto / 2 / tan, this.distancia)
     const s = (1 - 2 * comun.suelo) * tan
     let alto = (s * D) / (Math.cos(el) - s * Math.sin(el))
     const w = new THREE.Vector3()
@@ -399,9 +401,12 @@ export class Escena {
   }
 
   /** Dibuja a tamaño real de píxel. El resultado queda en el lienzo del motor hasta el siguiente dibujo. */
-  dibuja(w: number, h: number, util?: Util) {
+  dibuja(w: number, h: number, util?: Util, sombra = true) {
     this.proporcion(w, h, util)
+    const antes = this.sombra.visible
+    this.sombra.visible = antes && sombra
     this.motor.dibuja(this.scene, this.camera, w, h)
+    this.sombra.visible = antes
   }
 
   liberar() {

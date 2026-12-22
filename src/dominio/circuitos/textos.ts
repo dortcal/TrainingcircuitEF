@@ -38,4 +38,6 @@ export const materialTexto = (c: Circuito, s: Estacion): string[] =>
     const nombre = (m.n === 1 ? x.nombre : x.plural).toLowerCase()
     return `${m.n}${NB}${nombre}${m.opcional ? ' (opcional)' : ''}`
   })
+export const INTENSIDAD = ['', 'suave', 'media', 'alta']
+export const TECNICA = ['', 'sencilla', 'media', 'exigente']
 export const nombreDe = (c: Circuito) => c.nombre.trim() || 'Circuito sin nombre'

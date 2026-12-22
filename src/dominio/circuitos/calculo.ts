@@ -59,6 +59,19 @@ export function guion(c: Circuito): Tramo[] {
   return l
 }
 
+/** El guion agrupado en partes con nombre: calentamiento, cada ronda y vuelta a la calma. */
+export interface Bloque { nombre: string; tramos: Tramo[]; segundos: number }
+export function bloquesDe(c: Circuito): Bloque[] {
+  const l: Bloque[] = []
+  for (const t of guion(c)) {
+    const nombre = t.tipo === 'calentamiento' ? 'Calentamiento' : t.tipo === 'calma' ? 'Calma' : t.tipo === 'ronda' ? '' : c.rondas > 1 ? `Ronda ${t.ronda + 1}` : 'Circuito'
+    const ultimo = l.at(-1)
+    if (ultimo?.nombre === nombre) ultimo.tramos.push(t), (ultimo.segundos += t.segundos)
+    else l.push({ nombre, tramos: [t], segundos: t.segundos })
+  }
+  return l
+}
+
 export interface Tiempos {
   total: number
   /** Solo el circuito, sin calentamiento ni vuelta a la calma. */

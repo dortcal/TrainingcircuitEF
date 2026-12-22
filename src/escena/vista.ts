@@ -324,14 +324,14 @@ export class Vista implements Dibujable {
   }
 
   /** Una imagen fija del instante pedido, sin alterar la reproducción. */
-  imagen(t: number, w: number, h: number, destino: CanvasRenderingContext2D, opciones: { margen?: number; az?: number; el?: number } = {}) {
+  imagen(t: number, w: number, h: number, destino: CanvasRenderingContext2D, opciones: { margen?: number; az?: number; el?: number; sombra?: boolean } = {}) {
     const c = this.clip
     if (!c) return
     this.escena.encuadrar(w / h, opciones.margen ?? this.a.margen, opciones.az ?? this.a.az ?? c.camara?.azimut ?? 35, opciones.el ?? this.a.el ?? c.camara?.elevacion ?? 9, this.a.comun)
     this.escena.poner(t)
     this.escena.actores.forEach((x) => x.parpadeo(0))
     this.escena.colocarCamara()
-    this.escena.dibuja(w, h)
+    this.escena.dibuja(w, h, undefined, opciones.sombra)
     this.estudio.motor.copia(destino, w, h)
     this.reencuadra = true
     this.sucia = true
