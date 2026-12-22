@@ -1,10 +1,10 @@
 /** Escena de una demostración: pista, luces, demostradores, material y cámara. */
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { type Clip, type Horneado, leer } from '../movimiento/clip'
 import { Actor } from './actor'
 import type { Horno } from './horno'
 import { type Pieza, crear, liberar } from './material3d'
+import type { Motor } from './motor'
 
 export interface Ambiente {
   suelo: string
@@ -13,21 +13,34 @@ export interface Ambiente {
 }
 export const PISTA: Ambiente = { suelo: '#1f49c8', fondo: '#3a6bf0', linea: '#ffffff' }
 export const LABORATORIO: Ambiente = { suelo: '#0d1a44', fondo: '#1a2c66', linea: '#8fb0ff' }
+/** Sin fondo: la figura se apoya directamente en la página y solo deja su sombra. */
+export const AIRE = null
 
-const FOV = 27
+export const FOV = 27
+/** Zona del lienzo, en píxeles, en la que debe quedar la acción (el resto lo tapan paneles o rótulos). */
+export interface Util { x: number; y: number; w: number; h: number }
+/** Escala común para que varias figuras se vean al mismo tamaño y con los pies a la misma altura. */
+export interface Comun { alto: number; suelo: number }
+const mezclaColor = (a: string, b: string, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), k)
+export type Papeles = { principales: readonly string[]; secundarios: readonly string[]; estira: readonly string[] }
+const incluye = (refs: readonly string[], pieza: string) => refs.some((r) => pieza === r || pieza.startsWith(r + '.'))
 
 export class Escena {
-  readonly renderer: THREE.WebGLRenderer
+  readonly motor: Motor
   readonly scene = new THREE.Scene()
   readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60)
   readonly horno: Horno
   actores: Actor[] = []
   private piezas: Pieza[] = []
   private suelo: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>
+  private sombra: THREE.Mesh<THREE.BufferGeometry, THREE.ShadowMaterial>
   private lineas = new THREE.Group()
   private marcas = new THREE.Group()
   private lineaMat: THREE.MeshStandardMaterial
   private calMat: THREE.MeshStandardMaterial
+  private marcaMat: THREE.MeshStandardMaterial
+  /** Centro y radios en los que se desvanecen las marcas del suelo. */
+  private funde = { value: new THREE.Vector4(0, 0, 90, 99) }
   private luz: THREE.DirectionalLight
   private contra: THREE.DirectionalLight
   private reserva = new Map<string, Actor>()
@@ -42,18 +55,11 @@ export class Escena {
   azimut = 35
   elevacion = 9
 
-  constructor(horno: Horno, canvas: HTMLCanvasElement | OffscreenCanvas, opciones: { sombra?: number; conservar?: boolean } = {}) {
+  constructor(motor: Motor, horno: Horno, opciones: { sombra?: number } = {}) {
+    this.motor = motor
     this.horno = horno
-    this.renderer = new THREE.WebGLRenderer({ canvas: canvas as HTMLCanvasElement, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: opciones.conservar })
-    const r = this.renderer
-    r.toneMapping = THREE.NeutralToneMapping
-    r.toneMappingExposure = 1.0
-    r.shadowMap.enabled = true
-    r.shadowMap.type = THREE.PCFSoftShadowMap
-    const pm = new THREE.PMREMGenerator(r)
-    this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.05).texture
+    this.scene.environment = motor.entorno
     this.scene.environmentIntensity = 0.62
-    pm.dispose()
 
     this.luz = new THREE.DirectionalLight('#fff4e2', 2.7)
     this.luz.castShadow = true
@@ -67,10 +73,19 @@ export class Escena {
     const g = new THREE.CircleGeometry(40, 64).rotateX(-Math.PI / 2)
     this.suelo = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ roughness: 0.78, metalness: 0 }))
     this.suelo.receiveShadow = true
+    this.sombra = new THREE.Mesh(g, new THREE.ShadowMaterial({ color: '#0b1b4d', opacity: 0.3 }))
+    this.sombra.receiveShadow = true
     const plano = { roughness: 0.6, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }
     this.lineaMat = new THREE.MeshStandardMaterial({ ...plano, color: '#fff' })
     this.calMat = new THREE.MeshStandardMaterial({ ...plano, color: '#fff' })
-    this.scene.add(this.suelo, this.lineas, this.marcas)
+    this.marcaMat = new THREE.MeshStandardMaterial({ ...plano, color: '#fff', transparent: true })
+    this.marcaMat.onBeforeCompile = (s) => {
+      s.uniforms.uFunde = this.funde
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nout vec3 vSuelo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSuelo = (modelMatrix * vec4(position, 1.)).xyz;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nin vec3 vSuelo; uniform vec4 uFunde;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1. - smoothstep(uFunde.z, uFunde.w, length(vSuelo.xz - uFunde.xy));')
+    }
+    this.scene.add(this.suelo, this.sombra, this.lineas, this.marcas)
     this.trazarPista()
     this.ambiente(PISTA)
   }
@@ -88,18 +103,68 @@ export class Escena {
     arco.position.set(0.95, 0.0011, -1.4)
     arco.receiveShadow = true
     this.lineas.add(arco)
-    for (let i = -8; i <= 8; i++) this.marcas.add(tira(0, i * 1.2, 1.15, 0.035, this.calMat))
+    for (let i = -8; i <= 8; i++) this.marcas.add(tira(0, i * 1.2, 1.15, 0.035, this.marcaMat))
     this.marcas.visible = false
   }
 
-  ambiente(a: Ambiente) {
+  ambiente(a: Ambiente | null) {
+    this.suelo.visible = this.lineas.visible = !!a
+    this.sombra.visible = !a
+    if (!a) {
+      this.scene.background = this.scene.fog = null
+      this.marcaMat.color.set('#8ea6df')
+      this.funde.value.set(0, 0, 0.35, 1.25)
+      return
+    }
+    this.funde.value.set(0, 0, 90, 99)
+    this.marcaMat.color.set(a.linea)
     this.scene.background = new THREE.Color(a.fondo)
-    this.scene.fog = new THREE.Fog(a.fondo, 5.5, 17)
+    this.scene.fog = new THREE.Fog(a.fondo, this.distancia + 1.6, this.distancia + 12)
     this.suelo.material.color.set(a.suelo)
     this.calMat.color.set(a.linea)
   }
+  /** De la pista (0) al laboratorio (1). */
+  mezclaAmbiente(k: number) {
+    if (!this.scene.fog) return
+    const f = mezclaColor(PISTA.fondo, LABORATORIO.fondo, k)
+    ;(this.scene.background as THREE.Color).copy(f)
+    this.scene.fog.color.copy(f)
+    this.suelo.material.color.copy(mezclaColor(PISTA.suelo, LABORATORIO.suelo, k))
+    this.calMat.color.copy(mezclaColor(PISTA.linea, LABORATORIO.linea, k))
+    this.marcaMat.color.copy(this.calMat.color)
+  }
   colorLinea(c: string) {
     this.lineaMat.color.set(c)
+  }
+
+  // ---------------------------------------------------------------- músculos
+
+  private get partes() {
+    return this.horno.rec.archivo.cab.partes
+  }
+  /** Colorea cada pieza según su papel en el ejercicio. */
+  papeles(p: Papeles) {
+    for (const a of this.actores) this.partes.forEach((x, i) => {
+      const v = a.musculo.uParte.value[i]
+      v.x = x.neutra ? 0 : incluye(p.principales, x.id) ? 1 : incluye(p.estira, x.id) ? 3 : incluye(p.secundarios, x.id) ? 2 : 0
+      v.y = 0.85
+    })
+  }
+  /** Mapa de carga de un circuito: intensidad de 0 a 1 por pieza. */
+  carga(m: { ref: string; carga: number }[]) {
+    const max = Math.max(1e-6, ...m.map((x) => x.carga))
+    for (const a of this.actores) this.partes.forEach((x, i) => {
+      const v = a.musculo.uParte.value[i]
+      v.x = x.neutra ? 0 : 4
+      v.y = x.neutra ? 0 : Math.min(1, m.reduce((s, k) => s + (incluye([k.ref], x.id) ? k.carga : 0), 0) / max)
+    })
+  }
+  /** Intensidad común del trabajo, para acompañar las fases del movimiento. */
+  intensidad(y: number) {
+    for (const a of this.actores) for (const v of a.musculo.uParte.value) if (v.x > 0 && v.x < 3.5) v.y = v.x > 2.5 ? 0.6 + 0.4 * y : y
+  }
+  resalta(ref: string | null) {
+    for (const a of this.actores) this.partes.forEach((x, i) => (a.musculo.uParte.value[i].z = ref && !x.neutra && incluye([ref], x.id) ? 1 : 0))
   }
 
   cargar(clip: Clip) {
@@ -121,7 +186,7 @@ export class Escena {
     // con colchoneta, el cuerpo descansa sobre ella y la pista queda tres centímetros más abajo
     const U = clip.utileria ?? []
     const bajo = U.length > 0 && U.every((u) => u.tipo === 'colchoneta') ? -0.03 : 0
-    this.suelo.position.y = this.lineas.position.y = this.marcas.position.y = bajo
+    this.suelo.position.y = this.sombra.position.y = this.lineas.position.y = this.marcas.position.y = bajo
     this.azimut = clip.camara?.azimut ?? 35
     this.elevacion = clip.camara?.elevacion ?? 9
     this.sigo.set(0, 0, 0)
@@ -141,6 +206,9 @@ export class Escena {
     if (c.cinta) {
       const p = 1.2, z = c.cinta[1] * t
       this.marcas.position.z = ((z % p) + p) % p
+      const cen = this.centro(new THREE.Vector3())
+      this.funde.value.x = cen.x
+      this.funde.value.y = cen.z
     }
   }
 
@@ -161,7 +229,7 @@ export class Escena {
   }
 
   /** Distancia y punto de mira para que toda la acción quepa en un encuadre de proporción dada. */
-  encuadrar(aspecto: number, margen = 1.1, azimut = this.azimut, elevacion = this.elevacion) {
+  encuadrar(aspecto: number, margen = 1.1, azimut = this.azimut, elevacion = this.elevacion, comun?: Comun) {
     const c = this.clip
     if (!c) return
     this.azimut = azimut
@@ -218,10 +286,34 @@ export class Escena {
       o.addScaledVector(x, ((a0 + a1) / 2) * D).addScaledVector(y, ((b0 + b1) / 2) * D)
     }
     this.objetivo.copy(o)
-    this.distancia = D / (c.camara?.zoom ?? 1)
-    if (c.camara?.mira) this.objetivo.set(...c.camara.mira)
+    this.distancia = comun ? D : D / (c.camara?.zoom ?? 1)
+    if (c.camara?.mira && !comun) this.objetivo.set(...c.camara.mira)
+    if (comun) this.igualarEscala(comun, P, o, d, y, el)
     if (sigue) this.objetivo.add(this.sigo.copy(this.centro(cen)))
     this.colocarCamara()
+  }
+
+  /** Aleja hasta la escala común y baja los pies a la línea común, siempre que toda la acción siga dentro. */
+  private igualarEscala(comun: Comun, P: [THREE.Vector3, number][], o: THREE.Vector3, d: THREE.Vector3, y: THREE.Vector3, el: number) {
+    const tan = Math.tan((FOV * Math.PI) / 360), D = comun.alto / 2 / tan
+    if (D < this.distancia) return
+    const s = (1 - 2 * comun.suelo) * tan
+    let alto = (s * D) / (Math.cos(el) - s * Math.sin(el))
+    const w = new THREE.Vector3()
+    for (let i = 0; i < 3; i++) {
+      let abajo = Infinity, arriba = -Infinity
+      for (const [p, q] of P) {
+        w.copy(p).sub(o).setY(p.y - alto)
+        const z = (D - w.dot(d)) * tan, v = w.dot(y)
+        abajo = Math.min(abajo, (v - q) / z), arriba = Math.max(arriba, (v + q) / z)
+      }
+      if (arriba - abajo > 1.96) return
+      const sobra = Math.min(0, abajo + 0.98) + Math.max(0, arriba - 0.98)
+      if (!sobra) break
+      alto += (sobra * D * tan) / Math.cos(el)
+    }
+    this.distancia = D
+    this.objetivo.y = alto
   }
 
   colocarCamara(azimut = this.azimut, elevacion = this.elevacion, factor = 1) {
@@ -230,9 +322,11 @@ export class Escena {
     this.camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(D).add(this.objetivo)
     this.camera.position.y = Math.max(0.08, this.camera.position.y)
     this.camera.lookAt(this.objetivo)
-    const f = this.scene.fog as THREE.Fog
-    f.near = D + 1.6
-    f.far = D + 12
+    const f = this.scene.fog as THREE.Fog | null
+    if (f) {
+      f.near = D + 1.6
+      f.far = D + 12
+    }
     this.iluminar(azimut)
   }
 
@@ -252,20 +346,26 @@ export class Escena {
     this.contra.position.set(Math.sin(b) * 4, 3, Math.cos(b) * 4)
   }
 
-  tamano(w: number, h: number, dpr: number) {
-    this.renderer.setPixelRatio(dpr)
-    this.renderer.setSize(w, h, false)
-    this.camera.aspect = w / h
+  proporcion(w: number, h: number, util?: Util) {
+    if (util) {
+      this.camera.aspect = util.w / util.h
+      this.camera.setViewOffset(util.w, util.h, -util.x, -util.y, w, h)
+    } else {
+      this.camera.clearViewOffset()
+      this.camera.aspect = w / h
+    }
     this.camera.updateProjectionMatrix()
   }
 
-  render() {
-    this.renderer.render(this.scene, this.camera)
+  /** Dibuja a tamaño real de píxel. El resultado queda en el lienzo del motor hasta el siguiente dibujo. */
+  dibuja(w: number, h: number, util?: Util) {
+    this.proporcion(w, h, util)
+    this.motor.dibuja(this.scene, this.camera, w, h)
   }
 
   liberar() {
     for (const p of this.piezas) liberar(p.obj)
     for (const a of this.reserva.values()) a.liberar()
-    this.renderer.dispose()
+    this.luz.shadow.map?.dispose()
   }
 }

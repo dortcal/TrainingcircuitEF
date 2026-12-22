@@ -231,17 +231,20 @@ totalEmissiveRadiance += uBase * fr * .9;`,
 }
 
 export interface UniformesMusculo {
-  /** x: 0 reposo, 1 principal, 2 secundario · y: intensidad del trabajo 0-1 · z: resaltado de la interfaz */
+  /** x: 0 reposo, 1 principal, 2 secundario, 3 se estira, 4 mapa de carga · y: intensidad 0-1 · z: resaltado de la interfaz */
   uParte: { value: THREE.Vector4[] }
   uPrincipal: { value: THREE.Color }
   uSecundario: { value: THREE.Color }
+  uEstira: { value: THREE.Color }
   uReposo: { value: THREE.Color }
 }
+export const COLOR_PAPEL = { principal: '#ff3a21', secundario: '#ffab2e', estira: '#17cfe3', reposo: '#8d97a8' } as const
 export const uniformesMusculo = (n: number): UniformesMusculo => ({
   uParte: { value: Array.from({ length: n }, () => new THREE.Vector4(0, 0, 0, 0)) },
-  uPrincipal: { value: lineal('#ff3a21') },
-  uSecundario: { value: lineal('#ffab2e') },
-  uReposo: { value: lineal('#8d97a8') },
+  uPrincipal: { value: lineal(COLOR_PAPEL.principal) },
+  uSecundario: { value: lineal(COLOR_PAPEL.secundario) },
+  uEstira: { value: lineal(COLOR_PAPEL.estira) },
+  uReposo: { value: lineal(COLOR_PAPEL.reposo) },
 })
 
 const COLOR_MUSCULO = /* glsl */ `
@@ -253,11 +256,14 @@ float hebra = ruido(vec2(pp * 26. + qq * 9., u * 5.)) * .6 + ruido(vec2(pp * 58.
 float neutra = step(.5, est.w);
 vec3 rep = uReposo * mix(.80, 1.12, hebra);
 rep = mix(rep, vec3(.80, .83, .88), max(tend * .75, neutra * .55));
-vec3 act = est.x > 1.5 ? uSecundario : uPrincipal;
+bool estira = est.x > 2.5 && est.x < 3.5, carga = est.x > 3.5;
+vec3 act = estira ? uEstira : est.x > 1.5 && !carga ? uSecundario : uPrincipal;
 vec3 vivo = act * mix(.62, 1.14, hebra);
+// franjas a lo ancho de la fibra: el estiramiento se reconoce también sin distinguir los colores
+if (estira) vivo = mix(vivo, vec3(.93, .99, 1.), .62 * smoothstep(.30, .40, abs(fract(u * 4.5) - .5)));
 vivo = mix(vivo, mix(vec3(.96, .90, .86), act, .25), tend * .72);
-float si = step(.5, est.x);
-vec3 col = mix(rep, vivo, si * mix(.72, 1., est.y));
+float si = carga ? est.y : step(.5, est.x);
+vec3 col = mix(rep, vivo, carga ? smoothstep(.02, .85, est.y) : si * mix(.72, 1., est.y));
 col = mix(col, vec3(1., .82, .12), est.z * .75);
 col *= mix(.4, 1., smoothstep(0., .85, luzz));
 `
@@ -270,12 +276,12 @@ export function materialMusculos(u: UniformesMusculo, esc: Escaner, n: number) {
     {
       vc: 'attribute vec4 aExtra; out vec2 vExt;',
       v: 'vExt = aExtra.xy;',
-      fc: `in vec2 vExt; uniform vec4 uParte[${n}]; uniform vec3 uPrincipal, uSecundario, uReposo;`,
+      fc: `in vec2 vExt; uniform vec4 uParte[${n}]; uniform vec3 uPrincipal, uSecundario, uEstira, uReposo;`,
       color: COLOR_MUSCULO + 'diffuseColor.rgb = col;',
       rug: 'roughnessFactor = mix(.36, .56, hebra);',
       luz: /* glsl */ `
 float fr = pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.4);
-totalEmissiveRadiance += act * si * (1. - tend) * (.10 + .5 * est.y * est.y) * mix(.75, 1.1, hebra) * (est.x > 1.5 ? .55 : .8);
+totalEmissiveRadiance += act * si * (1. - tend) * (.10 + .5 * est.y * est.y) * mix(.75, 1.1, hebra) * (est.x > 1.5 && !carga ? .55 : .8);
 totalEmissiveRadiance += mix(uReposo * .35, act, si) * fr * .55 + vec3(1., .82, .12) * est.z * .22;`,
     },
     'musculos',
@@ -291,14 +297,14 @@ export function materialProfundos(u: UniformesMusculo, esc: Escaner, n: number) 
     {
       vc: 'attribute vec4 aExtra; out vec2 vExt;',
       v: 'vExt = aExtra.xy;',
-      fc: `in vec2 vExt; uniform vec4 uParte[${n}]; uniform vec3 uPrincipal, uSecundario, uReposo;`,
+      fc: `in vec2 vExt; uniform vec4 uParte[${n}]; uniform vec3 uPrincipal, uSecundario, uEstira, uReposo;`,
       color: COLOR_MUSCULO + /* glsl */ `
-if (est.x < .5 && est.z < .05) discard;
+if ((est.x < .5 || (carga && est.y < .2)) && est.z < .05) discard;
 diffuseColor.rgb = col;`,
       luz: /* glsl */ `
 float fr = pow(1. - clamp(abs(dot(normal, normalize(vViewPosition))), 0., 1.), 1.6);
 totalEmissiveRadiance += mix(act, vec3(1., .82, .12), est.z) * (.25 + fr * .9);
-diffuseColor.a = clamp(.26 + fr * .5 + hebra * .16, 0., .92);`,
+diffuseColor.a = clamp(.26 + fr * .5 + hebra * .16, 0., .92) * (carga ? max(est.y, est.z) : 1.);`,
     },
     'profundos',
   )
