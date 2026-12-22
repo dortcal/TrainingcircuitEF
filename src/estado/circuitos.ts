@@ -3,7 +3,7 @@ import { copiaDe, nuevoCircuito } from '../dominio/circuitos/operaciones'
 import type { Circuito } from '../dominio/circuitos/tipos'
 import { almacen, useAlmacen } from '../nucleo/almacen'
 import { lee } from '../persistencia/migraciones'
-import { abreRepositorio, type Repositorio } from '../persistencia/repositorio'
+import { abreRepositorio, type Guardado, type Repositorio } from '../persistencia/repositorio'
 
 export interface Estado {
   listo: boolean
@@ -12,17 +12,33 @@ export interface Estado {
   guardado: 'guardado' | 'guardando' | 'error'
   /** Del más reciente al más antiguo. */
   lista: Circuito[]
+  /** Borrados hace menos de `DIAS_PAPELERA` días, que aún se pueden recuperar. */
+  papelera: Borrado[]
 }
-export const estado = almacen<Estado>({ listo: false, permanente: true, guardado: 'guardado', lista: [] })
+export interface Borrado { circuito: Circuito; cuando: string }
+export const DIAS_PAPELERA = 30
+
+export const estado = almacen<Estado>({ listo: false, permanente: true, guardado: 'guardado', lista: [], papelera: [] })
 const orden = (l: Circuito[]) => [...l].sort((a, b) => b.modificado.localeCompare(a.modificado))
 
 let repo: Promise<Repositorio> | null = null
 export function abre() {
   repo ??= abreRepositorio()
   return repo.then(async (r) => {
-    const l = (await r.lista().catch(() => [])).map(lee).flatMap((x) => (x ? [x.circuito] : []))
+    const lista: Circuito[] = []
+    const papelera: Borrado[] = []
+    const limite = Date.now() - DIAS_PAPELERA * 86_400_000
+    for (const dato of await r.lista().catch(() => [])) {
+      const circuito = lee(dato)?.circuito
+      if (!circuito) continue
+      const cuando = (dato as Partial<Guardado>).borrado
+      if (!cuando) lista.push(circuito)
+      else if (Date.parse(cuando) > limite) papelera.push({ circuito, cuando })
+      else void r.borra(circuito.id).catch(() => {})
+    }
+    papelera.sort((a, b) => b.cuando.localeCompare(a.cuando))
     // lo creado mientras se abría el almacenamiento también cuenta
-    estado.pon((e) => ({ ...e, listo: true, permanente: r.permanente, lista: orden([...e.lista, ...l.filter((x) => !e.lista.some((y) => y.id === x.id))]) }))
+    estado.pon((e) => ({ ...e, listo: true, permanente: r.permanente, papelera, lista: orden([...e.lista, ...lista.filter((x) => !e.lista.some((y) => y.id === x.id))]) }))
   })
 }
 
@@ -63,13 +79,26 @@ export const busca = (id: string) => estado.lee().lista.find((c) => c.id === id)
 export const crea = (datos: Partial<Circuito> = {}) => guarda(nuevoCircuito(datos))
 export const copia = (c: Circuito, cambios?: Partial<Circuito>) => guarda(copiaDe(c, cambios))
 
-/** Borra y devuelve cómo recuperarlo. */
-export function borra(id: string): () => void {
-  const c = busca(id)
+/** Lo aparta de la lista. Se puede recuperar durante `DIAS_PAPELERA` días. */
+export function borra(id: string) {
+  const circuito = busca(id)
+  if (!circuito) return
+  const cuando = new Date().toISOString()
   pendientes.delete(id)
-  estado.pon((e) => ({ ...e, lista: e.lista.filter((x) => x.id !== id) }))
-  void repo?.then((r) => r.borra(id)).catch(() => {})
-  return () => { if (c) guarda(c) }
+  estado.pon((e) => ({ ...e, lista: e.lista.filter((x) => x.id !== id), papelera: [{ circuito, cuando }, ...e.papelera] }))
+  void repo?.then((r) => r.guarda({ ...circuito, borrado: cuando })).catch(() => {})
+}
+const sacaDePapelera = (id: string) => {
+  const b = estado.lee().papelera.find((x) => x.circuito.id === id)
+  estado.pon((e) => ({ ...e, papelera: e.papelera.filter((x) => x !== b) }))
+  return b?.circuito
+}
+export function recupera(id: string) {
+  const c = sacaDePapelera(id)
+  if (c) guarda(c)
+}
+export function borraDelTodo(id: string) {
+  if (sacaDePapelera(id)) void repo?.then((r) => r.borra(id)).catch(() => {})
 }
 
 // ---------------------------------------------------------------- edición con historia

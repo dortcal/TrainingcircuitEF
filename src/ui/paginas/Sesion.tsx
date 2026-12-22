@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PropsPagina } from '../../App'
 import { calentamientoPara, calmaPara } from '../../dominio/circuitos/acompana'
 import { ejercicioDe, guion } from '../../dominio/circuitos/calculo'
+import { deEjemplo } from '../../dominio/circuitos/ejemplos'
 import { cambiaDeLado } from '../../dominio/circuitos/sesion'
 import { medidaDe, nombreDe } from '../../dominio/circuitos/textos'
 import type { Circuito, Estacion } from '../../dominio/circuitos/tipos'
@@ -30,7 +31,7 @@ import { aMedias, type Avisa, type Instante, useReloj } from '../sesion/usaReloj
 export default function Sesion({ ruta }: PropsPagina) {
   const { listo, lista } = useCircuitos()
   const [id = '', modo] = ruta.partes
-  const c = lista.find((x) => x.id === id)
+  const c = lista.find((x) => x.id === id) ?? deEjemplo(id)?.circuito
   if (c && !c.estaciones.length) return <SinEstaciones id={c.id} titulo="Este circuito aún no tiene estaciones">En cuanto añadan ejercicios podrán dirigir la sesión desde aquí.</SinEstaciones>
   if (c) return modo === 'explica' ? <Explica key={id} c={c} /> : <Dirige key={id} c={c} />
   if (!listo) return <div className="cargando"><div className="vuelta" /></div>
@@ -42,6 +43,9 @@ export default function Sesion({ ruta }: PropsPagina) {
     </div>
   )
 }
+
+/** Los ejemplos se dirigen sin copiarlos: al salir se vuelve a su ficha. */
+const salidaDe = (c: Circuito) => { const p = deEjemplo(c.id); return p ? a('ejemplos', p.id) : a('laboratorio', c.id, 'presenta') }
 
 const CLAVE_AVISO = 'tef.avisa'
 const avisoGuardado = (): Avisa => {
@@ -96,7 +100,7 @@ function Dirige({ c }: { c: Circuito }) {
   return (
     <div ref={marco} className={clase('sesion sobre-azul', !empezada && 'sesion-previa', x.fin && 'sesion-fin')}>
       <header className="sesion-barra">
-        <a className="boton-icono" href={a('laboratorio', c.id, 'presenta')} aria-label="Salir de la sesión" title="Salir de la sesión"><Icono nombre="cerrar" /></a>
+        <a className="boton-icono" href={salidaDe(c)} aria-label="Salir de la sesión" title="Salir de la sesión"><Icono nombre="cerrar" /></a>
         <p>{empezada ? nombreDe(c) : 'Dirigir la sesión'}</p>
         {empezada && !x.fin && <p className="sesion-queda">Quedan <b className="cifra">{minutos(x.total)}</b></p>}
         <BotonIcono icono={mudo ? 'mudo' : 'sonido'} texto={mudo ? 'Activar los avisos' : 'Quitar los avisos'} aria-pressed={mudo} onClick={() => cambiaAviso(mudo ? ultimoAviso.current : 'nada')} />

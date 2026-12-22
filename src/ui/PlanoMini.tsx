@@ -1,9 +1,9 @@
 /** Plano de la pista en pequeño, solo para mirar. */
 import type { CSSProperties } from 'react'
-import { CAP } from '../../dominio/capacidades'
-import { ejercicioDe } from '../../dominio/circuitos/calculo'
-import { lineasDePista, plano } from '../../dominio/circuitos/pista'
-import type { Circuito } from '../../dominio/circuitos/tipos'
+import { CAP } from '../dominio/capacidades'
+import { ejercicioDe } from '../dominio/circuitos/calculo'
+import { lineasDePista, plano } from '../dominio/circuitos/pista'
+import type { Circuito } from '../dominio/circuitos/tipos'
 
 export function PlanoMini({ c, resalta, className }: { c: Circuito; resalta?: number; className?: string }) {
   const { largo: L, ancho: A } = c.pista

@@ -7,6 +7,11 @@
   dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 26px; align-content: end; dt { color: #c5d3ff; } dd { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; white-space: nowrap; } }
   @media (min-width: 1000px) { grid-template-columns: minmax(0, 1fr) 290px; dl { grid-template-columns: 1fr; border-left: 7px solid var(--cal); padding-left: 28px; gap: 12px; } }
 }
+.presenta-lema { font-size: 1.2rem; line-height: 1.35; font-weight: 650; }
+.presenta-objetivo { font-size: 1.12rem; margin-top: 8px; max-width: 58ch; color: #dfe7ff; }
+.presenta-volver { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0 6px -4px; font-weight: 650; text-underline-offset: 4px; text-decoration-color: rgb(244 247 255 / 0.45); &:hover { text-decoration-color: currentColor; } }
+.presenta-aviso { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: var(--noche); svg { flex: none; color: var(--senal); } }
+.presenta-texto { white-space: pre-line; }
 .presenta-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .boton-pdf { font-variant-numeric: tabular-nums; }
 .presenta-estaciones {
@@ -23,7 +28,7 @@
   h2 { font-size: 1.4rem; margin-bottom: 12px; &:not(:first-child) { margin-top: 36px; } } p + p { margin-top: 10px; }
 }
 .presenta-plano { display: block; border-radius: 12px; background: var(--pista-honda); padding: 6px; svg { display: block; width: 100%; } }
-.presenta-material { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; li { display: flex; align-items: center; gap: 10px; line-height: 1.2; } b { font-size: 1.15rem; } }
+.presenta-material { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; li { display: flex; align-items: center; gap: 10px; line-height: 1.2; } svg { flex: none; } b { font-size: 1.15rem; } }
 .presenta-capacidades { display: flex; gap: 3px; height: 26px; margin-bottom: 14px; i { flex-basis: 0; min-width: 5px; background: var(--c); border-radius: 2px; } }
 .presenta-leyenda { display: grid; gap: 5px; li { display: flex; align-items: center; gap: 10px; } i { width: 20px; height: 7px; background: var(--c); } b { margin-left: auto; } }
 .presenta-razones { display: grid; gap: 12px; li { padding-left: 14px; border-left: 6px solid var(--senal); } }

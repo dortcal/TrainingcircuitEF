@@ -1,0 +1,33 @@
+.modelos-entrada { margin-top: 16px; font-size: 1.12rem; }
+.modelos {
+  margin-top: clamp(44px, 6vw, 76px);
+  h2 + p { margin-top: 6px; color: var(--tinta-media); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px clamp(20px, 3vw, 44px); margin-top: 26px; }
+}
+.modelo {
+  display: grid; gap: 14px; text-decoration: none; border-radius: 10px; outline-offset: 8px;
+  > span:last-child { display: grid; gap: 1px; line-height: 1.32; }
+  b { font-family: var(--rotulo); font-stretch: 116%; font-weight: 790; font-size: 1.32rem; line-height: 1.14; letter-spacing: -0.015em; }
+  small { font-size: 0.94rem; color: var(--tinta-suave); }
+  .maqueta-suelo { transition: fill 0.2s; }
+  @media (hover: hover) { &:hover { b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--pista); } .maqueta-suelo { fill: #2a57de; } } }
+}
+/* El primero se ve en grande: es la puerta de entrada. */
+.modelos-uno {
+  ul { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 800px) {
+    .modelo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+    b { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.02; margin-bottom: 8px; }
+    .modelo > span:last-child { font-size: 1.12rem; gap: 8px; }
+  }
+}
+.modelo-ideas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 44px clamp(32px, 5vw, 80px);
+  padding: 56px max(clamp(16px, 4vw, 56px), calc((100% - 1240px) / 2)) 6px;
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 18px; }
+  ul { display: grid; gap: 14px; font-size: 1.1rem; line-height: 1.42; }
+  li { max-width: 52ch; }
+  section:first-child li { padding-left: 18px; border-left: 7px solid var(--pista); }
+  .boton { margin-top: 24px; }
+}
+.modelo-retos li { display: flex; gap: 14px; svg { flex: none; margin-top: 1px; color: var(--pista-honda); } }

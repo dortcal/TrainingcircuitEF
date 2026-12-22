@@ -4,11 +4,14 @@
  */
 import type { Circuito } from '../dominio/circuitos/tipos'
 
+/** Un circuito tal como queda guardado. `borrado` es la fecha en que se apartó a la papelera. */
+export type Guardado = Circuito & { borrado?: string }
+
 export interface Repositorio {
   /** Falso si lo guardado se pierde al cerrar la página. */
   readonly permanente: boolean
   lista(): Promise<unknown[]>
-  guarda(c: Circuito): Promise<void>
+  guarda(c: Guardado): Promise<void>
   borra(id: string): Promise<void>
 }
 
@@ -38,7 +41,7 @@ async function enNavegador(): Promise<Repositorio> {
 
 /** Navegación privada o almacenamiento bloqueado: se puede trabajar y exportar, pero no queda nada al cerrar. */
 export function enMemoria(): Repositorio {
-  const m = new Map<string, Circuito>()
+  const m = new Map<string, Guardado>()
   return {
     permanente: false,
     lista: async () => [...m.values()],

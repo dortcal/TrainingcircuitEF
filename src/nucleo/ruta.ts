@@ -32,8 +32,11 @@ const avisa = () => {
     actual = nueva
     flushSync(() => oyentes.forEach((f) => f()))
   }
-  if (cambiaPantalla && document.startViewTransition && !movimientoReducido() && !document.hidden) document.startViewTransition(aplica)
-  else aplica()
+  if (!cambiaPantalla || !document.startViewTransition || movimientoReducido() || document.hidden) return aplica()
+  // Si se cambia de pantalla otra vez antes de que termine, el navegador descarta la transición y sigue adelante.
+  const { ready, finished } = document.startViewTransition(aplica)
+  ready.catch(() => {})
+  finished.catch(() => {})
 }
 addEventListener('hashchange', avisa)
 addEventListener('popstate', avisa)

@@ -6,8 +6,18 @@ import { FORMATO } from './formatos'
 import { nuevoCircuito, pautaPara } from './operaciones'
 import type { Circuito, Estacion, FormatoId } from './tipos'
 
+export type GrupoEjemplos = 'inicio' | 'capacidad' | 'medios' | 'compania'
+/** Orden y título con que se enseñan los ejemplos. */
+export const GRUPOS: { id: GrupoEjemplos; titulo: string; texto: string }[] = [
+  { id: 'inicio', titulo: 'Para empezar', texto: 'Si es la primera vez que diseñan un circuito, miren este.' },
+  { id: 'capacidad', titulo: 'Según la capacidad que quieran trabajar', texto: '' },
+  { id: 'medios', titulo: 'Según lo que tengan a mano', texto: '' },
+  { id: 'compania', titulo: 'Para hacer en pareja o en equipo', texto: '' },
+]
+
 export interface Plantilla {
   id: string
+  grupo: GrupoEjemplos
   nombre: string
   /** Objetivo por el que se busca en la lista. */
   tema: string
@@ -20,6 +30,7 @@ export interface Plantilla {
 
 interface Entrada {
   id: string
+  grupo: GrupoEjemplos
   nombre: string
   tema: string
   etapa: EtapaId
@@ -46,7 +57,7 @@ function plantilla(e: Entrada): Plantilla {
     }
   })
   return {
-    id: e.id, nombre: e.nombre, tema: e.tema, porque: e.porque, retos: e.retos,
+    id: e.id, grupo: e.grupo, nombre: e.nombre, tema: e.tema, porque: e.porque, retos: e.retos,
     circuito: nuevoCircuito({
       id: `ejemplo-${e.id}`, nombre: e.nombre, etapa: e.etapa, objetivo: e.objetivo, capacidades: e.capacidades, formato: e.formato,
       organizacion: f.organizacion, rondas: f.rondas, descansoRonda: f.descansoRonda, instrucciones: e.instrucciones,
@@ -57,7 +68,7 @@ function plantilla(e: Entrada): Plantilla {
 
 export const EJEMPLOS: Plantilla[] = [
   plantilla({
-    id: 'fuerza-resistencia', nombre: 'Aguanta con técnica', tema: 'Fuerza resistencia', etapa: 'ciclo3',
+    id: 'fuerza-resistencia', grupo: 'capacidad', nombre: 'Aguanta con técnica', tema: 'Fuerza resistencia', etapa: 'ciclo3',
     objetivo: 'Repetir movimientos de fuerza con buena técnica durante varios minutos, sin buscar el máximo.',
     capacidades: ['fuerza'], formato: 'tiempo',
     estaciones: ['sentadilla', 'flexiones-inclinadas', 'plancha-frontal', 'puente-gluteos', 'traccion-espaldera', 'bicho-muerto'],
@@ -71,7 +82,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Cambien una estación sin repetir la zona del cuerpo de la anterior.', '¿Qué estación quitarían si no hubiera espalderas y qué pondrían en su lugar?'],
   }),
   plantilla({
-    id: 'resistencia-aerobica', nombre: 'A ritmo constante', tema: 'Resistencia aeróbica', etapa: 'ciclo3',
+    id: 'resistencia-aerobica', grupo: 'capacidad', nombre: 'A ritmo constante', tema: 'Resistencia aeróbica', etapa: 'ciclo3',
     objetivo: 'Mantener un esfuerzo medio que permita hablar con frases cortas durante todo el circuito.',
     capacidades: ['resistencia'], formato: 'tiempo',
     estaciones: ['saltos-tijera', 'relevo-balon', 'subir-bajar-banco', 'marcha-activa', 'desplazamiento-lateral', 'boxeo-sombra'],
@@ -85,7 +96,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Midan las pulsaciones al acabar cada ronda y compárenlas.', 'Conviertan el circuito en interválico: ¿qué cambia en los tiempos?'],
   }),
   plantilla({
-    id: 'velocidad-reaccion', nombre: 'A la señal', tema: 'Velocidad y reacción', etapa: 'ciclo3',
+    id: 'velocidad-reaccion', grupo: 'capacidad', nombre: 'A la señal', tema: 'Velocidad y reacción', etapa: 'ciclo3',
     objetivo: 'Responder lo antes posible a una señal y mover el cuerpo a la máxima velocidad durante muy poco tiempo.',
     capacidades: ['velocidad'], formato: 'intervalico',
     estaciones: ['salida-aceleracion', 'caida-balon', 'escalera-dos-apoyos', 'reaccion-colores', 'pases-pared', 'zigzag-conos'],
@@ -100,7 +111,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Inventen una señal nueva que nadie pueda adivinar.', 'Reduzcan el descanso a la mitad y observen qué pasa con la velocidad.'],
   }),
   plantilla({
-    id: 'agilidad-coordinacion', nombre: 'Pies listos, manos listas', tema: 'Agilidad y coordinación', etapa: 'ciclo2',
+    id: 'agilidad-coordinacion', grupo: 'capacidad', nombre: 'Pies listos, manos listas', tema: 'Agilidad y coordinación', etapa: 'ciclo2',
     objetivo: 'Controlar pies y manos a la vez y cambiar de dirección con el cuerpo equilibrado.',
     capacidades: ['agilidad', 'coordinacion'], formato: 'estaciones',
     estaciones: ['carrera-aros', 'bote-alterno', 'vallas-rodilla-alta', 'lanza-palmada', 'roba-peto', 'toques-cruzados'],
@@ -114,7 +125,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Añadan un segundo balón en la estación de lanzamientos.', 'Creen una nueva secuencia de apoyos para los aros y enséñenla.'],
   }),
   plantilla({
-    id: 'movilidad-flexibilidad', nombre: 'Cuerpo suelto', tema: 'Movilidad y flexibilidad', etapa: 'ciclo3',
+    id: 'movilidad-flexibilidad', grupo: 'capacidad', nombre: 'Cuerpo suelto', tema: 'Movilidad y flexibilidad', etapa: 'ciclo3',
     objetivo: 'Mover las articulaciones en toda su amplitud y estirar con calma, sin dolor y respirando.',
     capacidades: ['movilidad', 'flexibilidad'], formato: 'estaciones',
     estaciones: ['gato-vaca', 'circulos-brazos', 'sentadilla-profunda', 'psoas-zancada', 'isquios-sentado', 'postura-nino'],
@@ -128,7 +139,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['¿Qué dos estaciones usarían para la vuelta a la calma de otro circuito?', 'Busquen un estiramiento para la musculatura que más usan en su deporte.'],
   }),
   plantilla({
-    id: 'autocargas', nombre: 'Solo tu cuerpo', tema: 'Autocargas, sin material', etapa: 'eso1',
+    id: 'autocargas', grupo: 'medios', nombre: 'Solo tu cuerpo', tema: 'Autocargas, sin material', etapa: 'eso1',
     objetivo: 'Entrenar la fuerza en cualquier sitio usando el propio peso y ajustando la dificultad.',
     capacidades: ['fuerza'], formato: 'repeticiones',
     estaciones: ['sentadilla', 'flexiones', 'elevacion-gemelos', 'gusano', 'zancada-lateral', 'plancha-choque'],
@@ -142,7 +153,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Preparen tres niveles para la misma estación.', 'Cambien las repeticiones por tiempo. ¿Qué versión les parece más justa?'],
   }),
   plantilla({
-    id: 'material-escolar', nombre: 'El almacén en la pista', tema: 'Con material escolar', etapa: 'ciclo3',
+    id: 'material-escolar', grupo: 'medios', nombre: 'El almacén en la pista', tema: 'Con material escolar', etapa: 'ciclo3',
     objetivo: 'Usar el material del centro para trabajar fuerza, resistencia y coordinación en un mismo circuito.',
     capacidades: ['fuerza', 'resistencia', 'coordinacion'], formato: 'estaciones',
     estaciones: ['subir-bajar-banco', 'giro-balon', 'rayuela-aros', 'flexiones-inclinadas', 'comba-basica', 'superman', 'bote-carrera', 'bicho-muerto'],
@@ -156,7 +167,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Rehagan el circuito con solo tres tipos de material.', 'Dibujen el plano de montaje y repartan responsables.'],
   }),
   plantilla({
-    id: 'observo-ayudo', nombre: 'Observo y ayudo', tema: 'Por parejas: una trabaja y otra observa', etapa: 'eso1',
+    id: 'observo-ayudo', grupo: 'compania', nombre: 'Observo y ayudo', tema: 'Por parejas: una trabaja y otra observa', etapa: 'eso1',
     objetivo: 'Reconocer una buena técnica en otra persona y dar una indicación útil y respetuosa.',
     capacidades: ['fuerza', 'equilibrio'], formato: 'parejas',
     estaciones: ['sentadilla', 'plancha-frontal', 'avion', 'flexiones-rodillas', 'estrella', 'traccion-espaldera'],
@@ -170,7 +181,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Escriban una pregunta de observación para cada estación.', 'Graben un turno, con permiso, y comparen con la animación.'],
   }),
   plantilla({
-    id: 'de-dos-en-dos', nombre: 'De dos en dos', tema: 'Ejercicios en pareja', etapa: 'ciclo3',
+    id: 'de-dos-en-dos', grupo: 'compania', nombre: 'De dos en dos', tema: 'Ejercicios en pareja', etapa: 'ciclo3',
     objetivo: 'Coordinar fuerza, ritmo y equilibrio con otra persona, ajustándose a su nivel.',
     capacidades: ['fuerza', 'agilidad', 'equilibrio'], formato: 'estaciones',
     estaciones: ['sentadilla-pareja', 'sombra-espejo', 'avion-pareja', 'pase-pecho-medicinal', 'roba-peto', 'pase-una-pierna'],
@@ -184,7 +195,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Adapten una estación para un trío.', '¿Qué estación cambia más al cambiar de pareja? Expliquen por qué.'],
   }),
   plantilla({
-    id: 'reto-equipo', nombre: 'Cuenta todo el equipo', tema: 'Cooperación', etapa: 'ciclo3',
+    id: 'reto-equipo', grupo: 'compania', nombre: 'Cuenta todo el equipo', tema: 'Cooperación', etapa: 'ciclo3',
     objetivo: 'Alcanzar un reto común en el que cada persona aporta lo que puede.',
     capacidades: ['resistencia', 'fuerza', 'coordinacion'], formato: 'cooperativo',
     estaciones: ['relevo-balon', 'sentadilla-pareja', 'pases-movimiento', 'superman', 'comba-basica', 'encogimiento'],
@@ -198,7 +209,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Propongan un reto que solo se consiga hablando.', 'Después de la primera ronda, cambien la estrategia y comparen.'],
   }),
   plantilla({
-    id: 'combinado', nombre: 'Un poco de todo, con sentido', tema: 'Combinado: cuatro capacidades', etapa: 'eso1',
+    id: 'combinado', grupo: 'capacidad', nombre: 'Un poco de todo, con sentido', tema: 'Combinado: cuatro capacidades', etapa: 'eso1',
     objetivo: 'Trabajar fuerza, resistencia, velocidad y flexibilidad en una sesión, en un orden que permita rendir.',
     capacidades: ['velocidad', 'fuerza', 'resistencia', 'flexibilidad'], formato: 'combinado',
     estaciones: [
@@ -215,7 +226,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Cambien las proporciones: que una capacidad tenga el doble de peso.', '¿Pondrían la velocidad al principio o al final? Justifíquenlo.'],
   }),
   plantilla({
-    id: 'equilibrio-postura', nombre: 'Firmes y en calma', tema: 'Equilibrio y control postural', etapa: 'ciclo2',
+    id: 'equilibrio-postura', grupo: 'capacidad', nombre: 'Firmes y en calma', tema: 'Equilibrio y control postural', etapa: 'ciclo2',
     objetivo: 'Mantener el cuerpo estable en apoyos distintos y sentir cómo trabajan los pies y el tronco.',
     capacidades: ['equilibrio'], formato: 'estaciones',
     estaciones: ['una-pierna', 'perro-pajaro', 'linea-talon-punta', 'plancha-frontal', 'banco-invertido', 'avion-pareja'],
@@ -229,7 +240,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['¿Qué pasa si cierran los ojos? Prueben solo con los dos pies en el suelo.', 'Ordenen las estaciones de más fácil a más difícil para su grupo.'],
   }),
   plantilla({
-    id: 'en-el-aula', nombre: 'Sin salir de clase', tema: 'Poco espacio y poco ruido', etapa: 'ciclo3',
+    id: 'en-el-aula', grupo: 'medios', nombre: 'Sin salir de clase', tema: 'Poco espacio y poco ruido', etapa: 'ciclo3',
     objetivo: 'Activarse en un espacio pequeño, sin material y sin saltos.',
     capacidades: ['movilidad', 'fuerza', 'equilibrio'], formato: 'tiempo',
     estaciones: ['rotaciones-tronco', 'sentadilla-pared', 'circulos-brazos', 'una-pierna', 'pectoral-pared', 'elevacion-gemelos'],
@@ -243,7 +254,7 @@ export const EJEMPLOS: Plantilla[] = [
     retos: ['Diseñen otra versión en la que nadie tenga que levantarse de la silla.', 'Conviertan el circuito en una pausa de cinco minutos.'],
   }),
   plantilla({
-    id: 'primer-circuito', nombre: 'Mi primer circuito', tema: 'Para empezar', etapa: 'ciclo2',
+    id: 'primer-circuito', grupo: 'inicio', nombre: 'Mi primer circuito', tema: 'Cinco estaciones con ejercicios conocidos', etapa: 'ciclo2',
     objetivo: 'Conocer cómo funciona un circuito: estaciones, señal, descanso y cambio.',
     capacidades: ['coordinacion', 'fuerza'], formato: 'estaciones',
     estaciones: ['bote-alterno', 'sentadilla', 'saltos-tijera', 'flexiones-inclinadas', 'rayuela-aros'],
@@ -259,3 +270,5 @@ export const EJEMPLOS: Plantilla[] = [
 ]
 
 export const EJEMPLO: ReadonlyMap<string, Plantilla> = new Map(EJEMPLOS.map((e) => [e.id, e]))
+/** Un ejemplo se puede ver y dirigir tal cual, sin copiarlo: se reconoce por el identificador de su circuito. */
+export const deEjemplo = (idCircuito: string) => EJEMPLOS.find((p) => p.circuito.id === idCircuito)

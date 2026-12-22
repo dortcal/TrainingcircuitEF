@@ -1,0 +1,12 @@
+/* La pista del circuito en perspectiva, apoyada directamente sobre la página. */
+.maqueta {
+  position: relative; display: block; aspect-ratio: 1000 / 560; isolation: isolate;
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  text { fill: var(--cal); }
+}
+.maqueta-suelo { fill: var(--pista); }
+.maqueta-canto { fill: var(--noche-alta); }
+.maqueta-lineas { fill: none; stroke: var(--cal); stroke-width: 3; stroke-opacity: 0.8; stroke-linejoin: round; }
+.maqueta-zona { fill: var(--c); fill-opacity: 0.42; stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
+.maqueta-sombra { fill: #0b1b4d; opacity: 0.32; }
+.maqueta-figura { position: absolute; }
