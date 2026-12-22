@@ -1,6 +1,7 @@
 /** Calcula animaciones fuera del hilo principal para que la interfaz no se detenga. */
 import type { Horneado } from '../movimiento/clip'
 import { CLIPS } from '../movimiento/clips'
+import { POSES } from '../movimiento/clips/poses'
 import { abrirFigura, Esqueleto } from '../movimiento/esqueleto'
 import { Cuerpo } from '../movimiento/solver'
 import { Sondas } from '../movimiento/sondas'
@@ -20,7 +21,7 @@ yo.onmessage = ({ data }) => {
     return
   }
   try {
-    const h = hornearTodo(CLIPS[data.id], cuerpo!)
+    const h = hornearTodo(CLIPS[data.id] ?? POSES[data.id], cuerpo!)
     yo.postMessage({ n: data.n, h }, h.flatMap((x) => [x.raiz.buffer, x.rot.buffer]) as Transferable[])
   } catch (e) {
     yo.postMessage({ n: data.n, error: String(e) }, [])

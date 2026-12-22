@@ -2,6 +2,7 @@
 import type { Clip, Contraccion } from '../movimiento/clip'
 import { AIRE, type Comun, type Escena, LABORATORIO, type Papeles, PISTA, type Util } from './escena'
 import { type Dibujable, type Estudio, faseEn } from './estudio'
+import { piezaEn } from './seleccion'
 
 export type Modo = 'pista' | 'laboratorio' | 'aire'
 
@@ -40,6 +41,8 @@ export class Vista implements Dibujable {
   a: AjustesVista
   alTiempo: ((t: number, dur: number) => void) | null = null
   alMostrar: ((clip: Clip) => void) | null = null
+  /** Tras cada dibujo, para colocar rótulos sobre la figura. */
+  alPintar: (() => void) | null = null
   private ctx: CanvasRenderingContext2D
   private sucia = true
   private reencuadra = true
@@ -48,8 +51,8 @@ export class Vista implements Dibujable {
   private k: number
   private fuerza = 0.9
   /** Giro y acercamiento de la persona sobre la cámara propuesta. */
-  private giro = { az: 0, el: 0, zoom: 1 }
-  private meta = { az: 0, el: 0, zoom: 1 }
+  private giro = { az: 0, el: 0, zoom: 1, sube: 0 }
+  private meta = { az: 0, el: 0, zoom: 1, sube: 0 }
   private inercia = 0
   private acumulado = 0
   private fantasma: HTMLCanvasElement | null = null
@@ -111,7 +114,7 @@ export class Vista implements Dibujable {
     this.escena.papeles(this.a.papeles ?? NADA)
     for (const x of this.escena.actores) x.transicion(this.k)
     this.fantasma = null
-    this.giro = { az: 0, el: 0, zoom: 1 }
+    this.giro = { az: 0, el: 0, zoom: 1, sube: 0 }
     this.meta = { ...this.giro }
     this.reencuadra = true
     this.despierta()
@@ -202,18 +205,19 @@ export class Vista implements Dibujable {
     this.meta.zoom = Math.min(2.6, Math.max(0.75, this.meta.zoom * f))
     this.despierta()
   }
-  /** Lleva la cámara a un azimut absoluto por el camino más corto. */
-  mira(az: number, el?: number, zoom = 1) {
+  /** Lleva la cámara a un azimut absoluto por el camino más corto. `alto` es la altura a la que se mira. */
+  mira(az: number, el?: number, zoom = 1, alto?: number) {
     const base = this.a.az ?? this.clip?.camara?.azimut ?? 35
     let d = az - base - this.meta.az
     d = ((((d + 180) % 360) + 360) % 360) - 180
     this.meta.az += d
     if (el !== undefined) this.meta.el = el - (this.a.el ?? this.clip?.camara?.elevacion ?? 9)
     this.meta.zoom = zoom
+    this.meta.sube = alto === undefined ? 0 : alto - this.escena.objetivo.y
     this.despierta()
   }
   recoloca() {
-    this.meta = { az: Math.round(this.meta.az / 360) * 360, el: 0, zoom: 1 }
+    this.meta = { az: Math.round(this.meta.az / 360) * 360, el: 0, zoom: 1, sube: 0 }
     this.inercia = 0
     this.despierta()
   }
@@ -233,7 +237,7 @@ export class Vista implements Dibujable {
       this.inercia *= Math.exp(-dt * 5)
       if (Math.abs(this.inercia) < 0.02) this.inercia = 0
     }
-    const camara = Math.abs(g.az - m.az) + Math.abs(g.el - m.el) + Math.abs(g.zoom - m.zoom) * 40 > 0.02 || this.inercia !== 0
+    const camara = Math.abs(g.az - m.az) + Math.abs(g.el - m.el) + (Math.abs(g.zoom - m.zoom) + Math.abs(g.sube - m.sube)) * 40 > 0.02 || this.inercia !== 0
     if (!viva && !mueve && !camara && !this.sucia && !this.reencuadra) return false
 
     const fps = this.a.fps ?? (this.estudio.motor.lento ? 20 : 0)
@@ -260,6 +264,7 @@ export class Vista implements Dibujable {
     g.az += (m.az - g.az) * q
     g.el += (m.el - g.el) * q
     g.zoom += (m.zoom - g.zoom) * q
+    g.sube += (m.sube - g.sube) * q
 
     const d = this.estudio.densidad(this.w, this.h)
     const W = Math.max(1, Math.round(this.w * d))
@@ -280,8 +285,9 @@ export class Vista implements Dibujable {
       this.fuerza += (TRABAJO[f?.tipo ?? 'ciclica'] - this.fuerza) * (viva ? 1 - Math.exp(-paso * 9) : 1)
       this.escena.intensidad(this.fuerza)
     }
-    this.escena.colocarCamara(this.escena.azimut + g.az, this.escena.elevacion + g.el, 1 / g.zoom)
+    this.escena.colocarCamara(this.escena.azimut + g.az, this.escena.elevacion + g.el, 1 / g.zoom, g.sube)
     this.pinta(W, H, paso)
+    this.alPintar?.()
     return viva || camara || mueve || !!this.fantasma
   }
 
@@ -329,6 +335,19 @@ export class Vista implements Dibujable {
     this.estudio.motor.copia(destino, w, h)
     this.reencuadra = true
     this.sucia = true
+  }
+
+  // ---------------------------------------------------------------- anatomía
+
+  /** Pieza muscular bajo un punto del lienzo. */
+  pieza(x: number, y: number) {
+    const { width: W, height: H } = this.lienzo
+    return this.w && this.clip ? piezaEn(this.escena, Math.floor((x / this.w) * W), Math.floor((y / this.h) * H), W, H, this.util) : Promise.resolve(null)
+  }
+  /** Dónde queda un músculo en el lienzo. */
+  sitio(ref: string, azimut: number): { x: number; y: number } | null {
+    const v = this.escena.ancla(ref, azimut)?.project(this.escena.camera)
+    return v ? { x: ((v.x + 1) / 2) * this.w, y: ((1 - v.y) / 2) * this.h } : null
   }
 
   libera() {

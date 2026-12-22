@@ -19,12 +19,15 @@ function lee(): Ruta {
   return { clave: camino, pagina, partes, consulta: new URLSearchParams(consulta) }
 }
 
+/** Pantallas que siguen siendo la misma aunque cambie el resto de la dirección. */
+export const CONTINUAS = new Set(['laboratorio', 'anatomia'])
+
 let actual = lee()
 const oyentes = new Set<() => void>()
 const avisa = () => {
   const nueva = lee()
   if (nueva.clave === actual.clave && String(nueva.consulta) === String(actual.consulta)) return
-  const cambiaPantalla = nueva.pagina !== actual.pagina || (nueva.pagina !== 'laboratorio' && nueva.clave !== actual.clave)
+  const cambiaPantalla = nueva.pagina !== actual.pagina || (!CONTINUAS.has(nueva.pagina) && nueva.clave !== actual.clave)
   const aplica = () => {
     actual = nueva
     flushSync(() => oyentes.forEach((f) => f()))

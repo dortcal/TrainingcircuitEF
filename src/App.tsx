@@ -1,6 +1,6 @@
 import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react'
 import { NOMBRE } from './marca'
-import { a, type Ruta, useRuta } from './nucleo/ruta'
+import { a, CONTINUAS, type Ruta, useRuta } from './nucleo/ruta'
 import { Marco } from './ui/marco'
 import { Inicio } from './ui/paginas/Inicio'
 
@@ -10,6 +10,8 @@ export interface PropsPagina { ruta: Ruta }
 const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina> }> = {
   '': { titulo: '', vista: Inicio },
   biblioteca: { titulo: 'Biblioteca', vista: lazy(() => import('./ui/paginas/Biblioteca')) },
+  capacidades: { titulo: 'Capacidades físicas', vista: lazy(() => import('./ui/paginas/Capacidades')) },
+  anatomia: { titulo: 'Anatomía muscular', vista: lazy(() => import('./ui/paginas/Anatomia')) },
   ejercicio: { titulo: 'Ejercicio', vista: lazy(() => import('./ui/paginas/Ejercicio')) },
 }
 
@@ -22,9 +24,9 @@ export function App() {
     document.title = pagina?.titulo ? `${pagina.titulo} · ${NOMBRE}` : NOMBRE
     if (primera.current) return void (primera.current = false)
     // Quien usa lector de pantalla o teclado empieza la pantalla nueva por su principio.
-    if (ruta.pagina !== 'laboratorio') scrollTo(0, 0)
+    scrollTo(0, 0)
     document.getElementById('contenido')?.focus({ preventScroll: true })
-  }, [ruta.clave])
+  }, [CONTINUAS.has(ruta.pagina) ? ruta.pagina : ruta.clave])
 
   const Vista = pagina?.vista ?? NoEncontrada
   return (

@@ -25,6 +25,31 @@ const mezclaColor = (a: string, b: string, k: number) => new THREE.Color(a).lerp
 export type Papeles = { principales: readonly string[]; secundarios: readonly string[]; estira: readonly string[] }
 const incluye = (refs: readonly string[], pieza: string) => refs.some((r) => pieza === r || pieza.startsWith(r + '.'))
 
+/** Para cada lado del cuerpo, el vértice que mejor señala unas piezas: céntrico y a la vista desde `azimut`. */
+function vertices(g: THREE.BufferGeometry, si: boolean[], azimut: number): number[] {
+  const p = g.attributes.position
+  const n = g.attributes.normal
+  const d = g.attributes.aDatos
+  const mitad = p.count / 2
+  const a = (azimut * Math.PI) / 180
+  return [1, -1].flatMap((lado, k) => {
+    const l: number[] = []
+    const c = new THREE.Vector3()
+    const v = new THREE.Vector3()
+    for (let i = k * mitad; i < (k + 1) * mitad; i++) if (si[d.getX(i)]) l.push(i), c.add(v.fromBufferAttribute(p, i))
+    if (!l.length) return []
+    c.divideScalar(l.length)
+    let mejor = -1
+    let nota = -Infinity
+    for (const i of l) {
+      const q = v.fromBufferAttribute(p, i).distanceToSquared(c) / 0.0025
+      const x = 1.6 * (n.getX(i) * Math.sin(a) * lado + n.getZ(i) * Math.cos(a)) - q
+      if (x > nota) nota = x, mejor = i
+    }
+    return [mejor]
+  })
+}
+
 export class Escena {
   readonly motor: Motor
   readonly scene = new THREE.Scene()
@@ -162,6 +187,20 @@ export class Escena {
   /** Intensidad común del trabajo, para acompañar las fases del movimiento. */
   intensidad(y: number) {
     for (const a of this.actores) for (const v of a.musculo.uParte.value) if (v.x > 0 && v.x < 3.5) v.y = v.x > 2.5 ? 0.6 + 0.4 * y : y
+  }
+  private anclas = new Map<string, number[]>()
+  /** Punto de la superficie de un músculo, el del lado que mira a la cámara, en coordenadas de la escena. */
+  ancla(ref: string, azimut: number): THREE.Vector3 | null {
+    const malla = this.actores[0]?.musculos
+    if (!malla) return null
+    let i = this.anclas.get(ref)
+    if (!i) this.anclas.set(ref, (i = vertices(malla.geometry, this.partes.map((x) => !x.neutra && incluye([ref], x.id)), azimut)))
+    let mejor: THREE.Vector3 | null = null
+    for (const j of i) {
+      const v = malla.localToWorld(malla.getVertexPosition(j, new THREE.Vector3()))
+      if (!mejor || v.distanceToSquared(this.camera.position) < mejor.distanceToSquared(this.camera.position)) mejor = v
+    }
+    return mejor
   }
   resalta(ref: string | null) {
     for (const a of this.actores) this.partes.forEach((x, i) => (a.musculo.uParte.value[i].z = ref && !x.neutra && incluye([ref], x.id) ? 1 : 0))
@@ -316,12 +355,13 @@ export class Escena {
     this.objetivo.y = alto
   }
 
-  colocarCamara(azimut = this.azimut, elevacion = this.elevacion, factor = 1) {
+  /** `sube` desplaza en vertical el punto al que se mira, para acercarse a una zona del cuerpo. */
+  colocarCamara(azimut = this.azimut, elevacion = this.elevacion, factor = 1, sube = 0) {
     const az = (azimut * Math.PI) / 180, el = (elevacion * Math.PI) / 180
     const D = this.distancia * factor
     this.camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(D).add(this.objetivo)
-    this.camera.position.y = Math.max(0.08, this.camera.position.y)
-    this.camera.lookAt(this.objetivo)
+    this.camera.position.y = Math.max(0.08, this.camera.position.y + sube)
+    this.camera.lookAt(this.objetivo.x, this.objetivo.y + sube, this.objetivo.z)
     const f = this.scene.fog as THREE.Fog | null
     if (f) {
       f.near = D + 1.6
@@ -346,10 +386,11 @@ export class Escena {
     this.contra.position.set(Math.sin(b) * 4, 3, Math.cos(b) * 4)
   }
 
-  proporcion(w: number, h: number, util?: Util) {
+  /** `ventana` limita el dibujo a un trozo del lienzo; por defecto, entero. */
+  proporcion(w: number, h: number, util?: Util, ventana: [number, number] = [w, h]) {
     if (util) {
       this.camera.aspect = util.w / util.h
-      this.camera.setViewOffset(util.w, util.h, -util.x, -util.y, w, h)
+      this.camera.setViewOffset(util.w, util.h, -util.x, -util.y, ...ventana)
     } else {
       this.camera.clearViewOffset()
       this.camera.aspect = w / h

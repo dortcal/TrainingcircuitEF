@@ -1,4 +1,5 @@
 /** Miniatura de un ejercicio, de pie sobre la página. Al señalarla cobra vida desde el mismo instante de la imagen. */
+import '../estilos/figura.css'
 import { useEffect, useRef } from 'react'
 import type { Ejercicio } from '../dominio/ejercicios'
 import CARTELES from '../movimiento/carteles.json'

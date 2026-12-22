@@ -1,0 +1,83 @@
+.anatomia {
+  flex: 1; display: grid; background: linear-gradient(#1a2c66, #0d1a44 70%); color: var(--cal);
+  grid-template: 'escena' 56svh 'indice' auto 'ficha' auto / minmax(0, 1fr);
+}
+.anatomia-escena {
+  grid-area: escena; position: relative; overflow: hidden; isolation: isolate;
+  > canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity 0.5s; &:active { cursor: grabbing !important; } }
+  .cargando { position: absolute; inset: 0; min-height: 0; }
+}
+.anatomia-aviso { position: absolute; left: 20px; right: 20px; bottom: 24px; padding: 14px 18px; background: rgb(9 18 50 / 0.8); border-radius: 12px; }
+.anatomia-mandos { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; pointer-events: none; > * { pointer-events: auto; } }
+.anatomia-demo {
+  position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px;
+  p { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 16px; max-width: none; }
+  p b { flex-basis: 100%; text-align: center; @media (min-width: 961px) { flex-basis: auto; } }
+  p b { font-family: var(--rotulo); font-stretch: 115%; font-weight: 780; font-size: 1.12rem; }
+}
+.papel { display: inline-flex; align-items: center; gap: 8px; font-size: 0.96rem; &::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--c); } }
+
+/* Rótulo con su línea, como en una lámina */
+.llamada, .globo { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.llamada {
+  visibility: hidden;
+  &::before { content: ''; position: absolute; width: 13px; height: 13px; margin: -6.5px; border-radius: 50%; background: var(--senal); box-shadow: 0 0 0 3px var(--noche); }
+  span {
+    position: absolute; top: -17px; left: var(--guia, 74px); white-space: nowrap; font-family: var(--rotulo); font-stretch: 112%; font-weight: 760; font-size: 1rem; line-height: 34px; padding: 0 12px; background: var(--senal); color: var(--tinta); border-radius: 7px;
+    &::before { content: ''; position: absolute; right: 100%; top: 15.5px; width: calc(var(--guia, 74px) - 8px); height: 3px; background: var(--senal); }
+  }
+  &[data-lado='izq'] span { left: auto; right: var(--guia, 74px); &::before { right: auto; left: 100%; } }
+}
+.globo span { position: absolute; left: 16px; top: 18px; white-space: nowrap; padding: 4px 11px; border-radius: 7px; background: rgb(9 18 50 / 0.88); font-weight: 600; font-size: 0.95rem; }
+
+.indice {
+  grid-area: indice; min-width: 0; padding-top: 14px; position: relative;
+  h1 { font-size: clamp(1.5rem, 1rem + 1.7vw, 2.5rem); padding: 0 var(--borde); }
+  > ul { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 12px var(--borde) 6px; flex-wrap: nowrap; }
+  > ul > li { flex: none; display: contents; }
+  button { min-height: 44px; border-radius: 8px; text-align: left; line-height: 1.15; }
+  > ul > li > button { flex: none; order: 0; padding: 6px 14px; font-weight: 650; background: rgb(255 255 255 / 0.1); }
+  > ul > li > button[aria-expanded='true'] { background: var(--cal); color: var(--tinta); }
+  > ul > li > ul { display: contents; button { flex: none; padding: 6px 14px; font-weight: 600; background: rgb(255 210 31 / 0.16); } button[aria-pressed='true'] { background: var(--senal); color: var(--tinta); } }
+}
+.anatomia-ficha {
+  grid-area: ficha; padding: 20px var(--borde) 40px; display: grid; gap: 14px; align-content: start; min-width: 0;
+  h2 { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem); }
+  h3 { margin-top: 12px; }
+  p a { color: var(--senal); text-underline-offset: 3px; }
+  dl { display: grid; gap: 14px; }
+  dt { color: #a9bdf0; font-size: 0.92rem; }
+  dd { max-width: 60ch; }
+  .boton { justify-self: start; margin-top: 8px; }
+}
+.anatomia-funcion { font-size: 1.16rem; line-height: 1.4; }
+.leyenda { display: grid; gap: 8px; }
+.anatomia-fuente { font-size: 0.86rem; line-height: 1.4; color: #a9bdf0; margin-top: 18px; a { color: inherit !important; } }
+.acciones-musculo {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px;
+  button { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 4px; padding: 4px 6px 10px; border-radius: 10px; text-align: center; transition: background-color 0.15s; }
+  @media (hover: hover) { button:hover { background: rgb(255 255 255 / 0.08); } }
+  button[aria-pressed='true'] { background: var(--cal); color: var(--tinta); }
+  b { font-weight: 620; font-size: 0.92rem; line-height: 1.16; text-wrap: balance; }
+  .figura { width: 100%; }
+}
+
+@media (min-width: 961px) and (min-aspect-ratio: 5/4) {
+  .anatomia {
+    flex: none; height: calc(100svh - var(--muelle)); min-height: 560px; grid-template: 'escena ficha' minmax(0, 1fr) / minmax(0, 1fr) clamp(360px, 30vw, 460px);
+  }
+  .indice {
+    grid-area: escena; align-self: center; width: 250px; padding: var(--barra) 0 0 var(--borde); max-height: 100%; overflow-y: auto; scrollbar-width: none;
+    h1 { padding: 0; font-size: 1.95rem; }
+    > ul { display: grid; gap: 1px; padding: 14px 0; overflow: visible; }
+    > ul > li { display: block; }
+    > ul > li > button { width: 100%; background: none; padding: 6px 0; font-family: var(--rotulo); font-stretch: 108%; font-weight: 690; color: #c7d6ff; &:hover { color: var(--cal); } }
+    > ul > li > button[aria-expanded='true'] { background: none; color: var(--cal); }
+    > ul > li > ul { display: grid; margin-bottom: 10px; border-left: 4px solid var(--senal); button { width: 100%; min-height: 40px; padding: 5px 12px; background: none; border-radius: 0 8px 8px 0; &:hover { background: rgb(255 255 255 / 0.1); } } }
+  }
+  .anatomia-ficha { background: rgb(8 16 46 / 0.62); padding: calc(var(--barra) + 26px) 34px 34px; overflow-y: auto; mask-image: linear-gradient(#0000 calc(var(--barra) - 6px), #000 calc(var(--barra) + 18px)); }
+  /* al acercarse, la figura pasa por detrás de la barra */
+  .anatomia-escena::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(18 33 84 / 0.95) 45%, transparent); pointer-events: none; }
+  .anatomia-mandos { bottom: 26px; padding-left: 226px; }
+  .anatomia-demo { bottom: 26px; padding-left: 226px; }
+}

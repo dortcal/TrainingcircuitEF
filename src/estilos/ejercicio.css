@@ -65,22 +65,3 @@
   display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px;
   a { display: grid; gap: 8px; text-decoration: none; text-align: center; line-height: 1.2; b { font-weight: 650; } &:hover b { text-decoration: underline; text-underline-offset: 3px; } }
 }
-
-/* Figura de pie sobre la página */
-.figura {
-  position: relative; display: block; aspect-ratio: 1; isolation: isolate;
-  img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  &.figura-viva img { opacity: 0; transition: opacity 0s 0.12s; }
-}
-.figura-play {
-  position: absolute; right: 4px; bottom: 4px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; color: var(--pista-honda); background: rgb(255 255 255 / 0.86); z-index: 1;
-  transition: opacity 0.15s;
-  @media (hover: hover) and (pointer: fine) { opacity: 0; &:focus-visible { opacity: 1; } }
-}
-.elige-circuito {
-  display: grid; gap: 4px;
-  button { width: 100%; display: flex; align-items: center; gap: 16px; padding: 10px 12px; min-height: 66px; border-radius: 12px; &:hover:not(:disabled) { background: var(--claro-hondo); } &:disabled { opacity: 0.5; cursor: default; } }
-  i { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--pista); color: var(--pista-honda); font-style: normal; font-size: 1.1rem; }
-  li:first-child i { background: var(--senal); border-color: var(--senal); color: var(--tinta); }
-  span { display: grid; line-height: 1.3; color: var(--tinta-suave); } b { color: var(--tinta); font-size: 1.05rem; }
-}

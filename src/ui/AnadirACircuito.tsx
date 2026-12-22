@@ -1,4 +1,5 @@
 /** Lleva un ejercicio de la biblioteca a un circuito guardado o a uno nuevo. */
+import '../estilos/anadir.css'
 import { useState } from 'react'
 import { anade, LIMITES } from '../dominio/circuitos/operaciones'
 import type { Ejercicio } from '../dominio/ejercicios'

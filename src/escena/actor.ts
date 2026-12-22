@@ -94,6 +94,9 @@ export class Actor extends THREE.Group {
     }
   }
 
+  get maniqui() { return this.anatomia[0] }
+  get musculos() { return this.anatomia[1] }
+
   /** 0 = figura vestida, 1 = anatomía; los valores intermedios barren el cuerpo de pies a cabeza. */
   transicion(k: number) {
     const y = k <= 0 ? -1 : k >= 1 ? 9 : -0.04 + k * (this.r.esqueleto.altura + 0.1)

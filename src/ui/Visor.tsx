@@ -56,8 +56,8 @@ export function useVista(lienzo: RefObject<HTMLCanvasElement | null>, o: Opcione
 
 async function carga(v: Vista, o: Opciones) {
   if (!o.clip) return
-  const { CLIPS } = await import('../movimiento/clips')
-  const c = CLIPS[o.clip]
+  const [{ CLIPS }, { POSES }] = await Promise.all([import('../movimiento/clips'), import('../movimiento/clips/poses')])
+  const c = CLIPS[o.clip] ?? POSES[o.clip]
   if (c) await v.muestra(c, o.desde)
 }
 
