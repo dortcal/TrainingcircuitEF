@@ -125,17 +125,6 @@
 .lab-total { display: grid; line-height: 1.15; flex: none; b { font-size: 1.75rem; } span { font-size: 0.88rem; color: #b9c8f2; } }
 .lab-total-pasa { b, span { color: #ffb0a6; } }
 .lab-ayuda { color: #d3dfff; }
-.cinta {
-  flex: 1; min-width: 0; display: flex; gap: 5px;
-  > div { flex-basis: 0; min-width: 0; display: grid; gap: 5px; }
-  > div > span { display: flex; align-items: center; height: 26px; }
-  i { flex-basis: 0; min-width: 0; height: 100%; border-radius: 2px; }
-  .cinta-trabajo { background: var(--c); }
-  .cinta-calentamiento, .cinta-calma { background: #4560b3; }
-  .cinta-descanso, .cinta-ronda, .cinta-preparacion, .cinta-cambio { height: 3px; background: rgb(244 247 255 / 0.4); border-radius: 0; }
-  small { font-size: 0.82rem; line-height: 1.1; color: #b9c8f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; b { color: var(--cal); } }
-}
-.cinta-clara { .cinta-calentamiento, .cinta-calma { background: #a9b9d6; } .cinta-descanso, .cinta-ronda, .cinta-preparacion, .cinta-cambio { background: #a9b9d6; } small { color: var(--tinta-suave); b { color: var(--tinta); } } }
 
 /* ---------------------------------------------------------------- estación y ajustes */
 .panel-estacion, .panel-ajustes { display: grid; gap: 20px; section { display: grid; gap: 12px; justify-items: start; } }
@@ -158,15 +147,6 @@
 .panel-vecinas { display: flex; justify-content: space-between; .enlace { min-height: 44px; } }
 .panel-ajustes { gap: 34px; h2 { font-size: 1.3rem; } .segmento { width: 100%; label { flex: 1; } span { padding-inline: 8px; } } .campo { width: 100%; } .opciones { gap: 6px; } .ficha-opcion > span { min-height: 44px; padding-inline: 12px; } .ficha-opcion input:checked + span .linea-capacidad { background: var(--c); filter: brightness(1.7) saturate(0.9); } }
 .linea-capacidad { width: 20px; height: 6px; border-radius: 1px; background: var(--c); }
-
-/* ---------------------------------------------------------------- ver un ejercicio sin salir */
-.vista-rapida {
-  .dialogo-cuerpo { display: grid; gap: 24px; > div { display: grid; gap: 14px; align-content: start; } }
-  .escenario { height: 440px; min-height: 0; border-radius: 12px; }
-  dl { display: grid; gap: 8px; div { display: flex; flex-wrap: wrap; gap: 0 10px; } dt { color: var(--tinta-suave); } dd { font-weight: 650; } }
-  ul { display: grid; gap: 8px; li { position: relative; padding-left: 26px; &::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 16px; height: 5px; background: var(--pista); } } }
-  @media (min-width: 820px) { .dialogo-cuerpo { grid-template-columns: 1.15fr 1fr; } }
-}
 
 @media (min-width: 961px) { .disena { grid-template-columns: 376px minmax(0, 1fr); } }
 @media (max-width: 960px), (pointer: coarse) {

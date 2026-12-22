@@ -14,7 +14,13 @@
   dd { font-weight: 650; font-size: 0.98rem; }
 }
 
-.mandos { position: absolute; left: clamp(12px, 2vw, 28px); right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 1.6vw, 22px); display: grid; gap: 12px; }
+.mandos { position: absolute; z-index: 0; left: clamp(12px, 2vw, 28px); right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 1.6vw, 22px); display: grid; gap: 12px; }
+/* El suelo se apaga bajo los mandos para que las líneas pintadas no crucen los textos. */
+.mandos::before {
+  content: ''; position: absolute; z-index: -1; inset: -34px calc(-1 * clamp(12px, 2vw, 28px)) calc(-1 * clamp(12px, 1.6vw, 22px)); pointer-events: none;
+  background: linear-gradient(transparent, rgb(30 71 196 / 0.9) 42px);
+}
+.escenario-musculos .mandos::before { background: linear-gradient(transparent, rgb(13 26 68 / 0.86) 42px); }
 .mandos-dicho { justify-self: start; max-width: 60ch; padding: 9px 14px; font-size: 0.96rem; line-height: 1.35; background: rgb(9 18 50 / 0.72); border-radius: 10px; }
 
 /* Las fases del movimiento, pintadas como una calle; quien corre por ella marca el instante. */

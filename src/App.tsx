@@ -13,6 +13,7 @@ const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina
   capacidades: { titulo: 'Capacidades físicas', vista: lazy(() => import('./ui/paginas/Capacidades')) },
   anatomia: { titulo: 'Anatomía muscular', vista: lazy(() => import('./ui/paginas/Anatomia')) },
   laboratorio: { titulo: 'Laboratorio de circuitos', vista: lazy(() => import('./ui/paginas/Laboratorio')) },
+  sesion: { titulo: 'Dirigir la sesión', vista: lazy(() => import('./ui/paginas/Sesion')) },
   ejercicio: { titulo: 'Ejercicio', vista: lazy(() => import('./ui/paginas/Ejercicio')) },
 }
 

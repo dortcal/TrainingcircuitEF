@@ -1,0 +1,8 @@
+/* Demostración y consejos en un diálogo, sin salir de lo que se está haciendo */
+.vista-rapida {
+  .dialogo-cuerpo { display: grid; gap: 24px; > div { display: grid; gap: 14px; align-content: start; } }
+  .escenario { height: 440px; min-height: 0; border-radius: 12px; }
+  dl { display: grid; gap: 8px; div { display: flex; flex-wrap: wrap; gap: 0 10px; } dt { color: var(--tinta-suave); } dd { font-weight: 650; } }
+  ul { display: grid; gap: 8px; li { position: relative; padding-left: 26px; &::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 16px; height: 5px; background: var(--pista); } } }
+  @media (min-width: 820px) { .dialogo-cuerpo { grid-template-columns: 1.15fr 1fr; } }
+}

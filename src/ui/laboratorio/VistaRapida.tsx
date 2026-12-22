@@ -1,4 +1,5 @@
 /** Ver un ejercicio sin salir del laboratorio, antes de decidir si entra en el circuito. */
+import '../../estilos/vista-rapida.css'
 import { etapaDosis } from '../../dominio/circuitos/formatos'
 import type { Circuito } from '../../dominio/circuitos/tipos'
 import { type Ejercicio, materialDe, NIVELES } from '../../dominio/ejercicios'

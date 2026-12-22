@@ -17,7 +17,16 @@ export const ENCUADRE = { modo: 'aire', margen: 1.1, comun: { alto: 2.3, suelo: 
 const viva = almacen<string | null>(null)
 export const despierta = (clave: string | null) => viva.pon(clave)
 
-export function Figura({ e, clave = e.id, boton = true, perezosa = true, siempre, className }: { e: Ejercicio; clave?: string; boton?: boolean; perezosa?: boolean; siempre?: boolean; className?: string }) {
+export function Figura({ e, clave = e.id, boton = true, perezosa = true, siempre, fps, className }: {
+  e: Ejercicio
+  clave?: string
+  boton?: boolean
+  perezosa?: boolean
+  siempre?: boolean
+  /** Límite de fotogramas por segundo, para cuando hay muchas a la vez. */
+  fps?: number
+  className?: string
+}) {
   const mia = useAlmacen(viva) === clave || !!siempre
   const reloj = useRef(0)
   useEffect(() => () => {
@@ -31,7 +40,7 @@ export function Figura({ e, clave = e.id, boton = true, perezosa = true, siempre
       onPointerLeave={(ev) => { if (ev.pointerType === 'mouse') { clearTimeout(reloj.current); if (mia) viva.pon(null) } }}
     >
       <img src={cartel(e.id)} alt="" width={512} height={512} loading={perezosa ? 'lazy' : undefined} decoding="async" draggable={false} />
-      {mia && <Visor clip={e.id} desde={TIEMPOS[e.id]} ajustes={ENCUADRE} />}
+      {mia && <Visor clip={e.id} desde={TIEMPOS[e.id]} ajustes={{ ...ENCUADRE, fps }} />}
       {boton && !siempre && (
         <button
           type="button" className="figura-play" aria-pressed={mia} aria-label={mia ? `Parar ${e.nombre}` : `Ver ${e.nombre} en movimiento`}

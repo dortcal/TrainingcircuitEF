@@ -59,6 +59,11 @@ export function guion(c: Circuito): Tramo[] {
   return l
 }
 
+/** Grupos que se reparten las estaciones en una rotación. Con poca gente quedan estaciones libres. */
+export const gruposDe = (c: Circuito) => (c.organizacion === 'rotacion' ? Math.min(c.estaciones.length, c.participantes) : 0)
+/** Estación en la que está un grupo (desde 0) tras `paso` cambios: cada señal avanza una. */
+export const puestoDe = (c: Circuito, grupo: number, paso: number) => (grupo + paso) % c.estaciones.length
+
 /** El guion agrupado en partes con nombre: calentamiento, cada ronda y vuelta a la calma. */
 export interface Bloque { nombre: string; tramos: Tramo[]; segundos: number }
 export function bloquesDe(c: Circuito): Bloque[] {

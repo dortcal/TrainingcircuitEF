@@ -1,0 +1,16 @@
+.cinta {
+  flex: 1; min-width: 0; display: flex; gap: 5px;
+  > div { flex-basis: 0; min-width: 0; display: grid; gap: 5px; }
+  > div > span { display: flex; align-items: center; height: 26px; }
+  i { flex-basis: 0; min-width: 0; height: 100%; border-radius: 2px; }
+  .cinta-trabajo { background: var(--c); }
+  .cinta-calentamiento, .cinta-calma { background: #4560b3; }
+  .cinta-descanso, .cinta-ronda, .cinta-preparacion, .cinta-cambio { height: 3px; background: rgb(244 247 255 / 0.4); border-radius: 0; }
+  small { font-size: 0.82rem; line-height: 1.1; color: #b9c8f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; b { color: var(--cal); } }
+}
+.cinta-clara { .cinta-calentamiento, .cinta-calma { background: #a9b9d6; } .cinta-descanso, .cinta-ronda, .cinta-preparacion, .cinta-cambio { background: #a9b9d6; } small { color: var(--tinta-suave); b { color: var(--tinta); } } }
+
+/* Durante la sesión: lo hecho se apaga y el tramo en curso se va consumiendo. */
+.cinta-hecho { opacity: 0.3; }
+.cinta .cinta-ahora { position: relative; overflow: hidden; &::after { content: ''; position: absolute; inset: 0; background: rgb(13 26 68 / 0.62); transform-origin: left; transform: scaleX(calc(1 - var(--p, 1))); } }
+.cinta .cinta-descanso.cinta-ahora, .cinta .cinta-ronda.cinta-ahora, .cinta .cinta-preparacion.cinta-ahora, .cinta .cinta-cambio.cinta-ahora { height: 12px; background: var(--cal); }

@@ -10,11 +10,12 @@ import type { Circuito } from '../../dominio/circuitos/tipos'
 import { ETAPA } from '../../dominio/etapas'
 import { MAT } from '../../dominio/materiales'
 import { MUS } from '../../dominio/musculos'
-import { copia, edita } from '../../estado/circuitos'
+import { copia } from '../../estado/circuitos'
 import { minutos, plural, porcentaje } from '../../nucleo/formato'
 import { a, ve } from '../../nucleo/ruta'
 import { Compartir } from '../Compartir'
 import { avisa } from '../controles'
+import { Escribe } from '../Escribe'
 import { cartel } from '../Figura'
 import { Icono, IconoMaterial } from '../iconos'
 import { BotonPdf } from './BotonPdf'
@@ -111,13 +112,3 @@ export default function Presenta({ c }: { c: Circuito }) {
 }
 
 const enlazados = (l: string[]) => (l.length < 2 ? l.join('') || 'varios grupos a la vez' : `${l.slice(0, -1).join(', ')} y ${l.at(-1)}`)
-
-/** Texto que se corrige en el mismo sitio en que se lee. */
-function Escribe({ c, campo, etiqueta, ejemplo, max, claro }: { c: Circuito; campo: 'equipo' | 'objetivo' | 'instrucciones' | 'observaciones'; etiqueta: string; ejemplo: string; max: number; claro?: boolean }) {
-  return (
-    <label className={claro ? 'escribe escribe-claro' : 'escribe'}>
-      <span>{etiqueta}</span>
-      <textarea value={c[campo]} placeholder={ejemplo} maxLength={max} rows={1} onChange={(e) => { const v = campo === 'equipo' ? e.target.value.replace(/\n/g, ' ') : e.target.value; edita(c.id, (x) => ({ ...x, [campo]: v }), campo) }} />
-    </label>
-  )
-}

@@ -1,0 +1,9 @@
+.escribe {
+  display: block; max-width: 60ch; > span { font-size: 0.94rem; color: #c5d3ff; }
+  textarea {
+    display: block; width: calc(100% + 24px); margin: 0 -12px; padding: 7px 12px; min-height: 44px; field-sizing: content; resize: none; border: 0; border-radius: 8px; background: none; font-size: 1.12rem; line-height: 1.4; transition: background-color 0.15s;
+    &::placeholder { color: #dfe7ff; opacity: 1; text-decoration: underline dashed 1px; text-underline-offset: 5px; }
+    &:hover { background: rgb(255 255 255 / 0.1); } &:focus { outline: none; background: var(--cal); color: var(--tinta); &::placeholder { color: var(--tinta-suave); } }
+  }
+}
+.escribe-claro { margin-top: 18px; > span { color: var(--tinta); font-weight: 680; font-size: 1rem; } textarea { font-size: 1.05rem; &::placeholder { color: var(--tinta-suave); } &:hover, &:focus { background: var(--papel); } } }
