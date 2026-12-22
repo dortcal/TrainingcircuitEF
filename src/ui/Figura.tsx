@@ -13,12 +13,12 @@ const TIEMPOS: Record<string, number> = CARTELES
 /** Encuadre de las miniaturas: misma escala y misma línea de suelo en todas (igual que en `herramientas/taller`). */
 export const ENCUADRE = { modo: 'aire', margen: 1.1, comun: { alto: 2.3, suelo: 0.12 } } as const
 
-/** Solo una miniatura se mueve cada vez. */
+/** Solo una miniatura se mueve cada vez, salvo las que se piden con `siempre`. */
 const viva = almacen<string | null>(null)
 export const despierta = (clave: string | null) => viva.pon(clave)
 
-export function Figura({ e, clave = e.id, boton = true, perezosa = true, className }: { e: Ejercicio; clave?: string; boton?: boolean; perezosa?: boolean; className?: string }) {
-  const mia = useAlmacen(viva) === clave
+export function Figura({ e, clave = e.id, boton = true, perezosa = true, siempre, className }: { e: Ejercicio; clave?: string; boton?: boolean; perezosa?: boolean; siempre?: boolean; className?: string }) {
+  const mia = useAlmacen(viva) === clave || !!siempre
   const reloj = useRef(0)
   useEffect(() => () => {
     clearTimeout(reloj.current)
@@ -32,7 +32,7 @@ export function Figura({ e, clave = e.id, boton = true, perezosa = true, classNa
     >
       <img src={cartel(e.id)} alt="" width={512} height={512} loading={perezosa ? 'lazy' : undefined} decoding="async" draggable={false} />
       {mia && <Visor clip={e.id} desde={TIEMPOS[e.id]} ajustes={ENCUADRE} />}
-      {boton && (
+      {boton && !siempre && (
         <button
           type="button" className="figura-play" aria-pressed={mia} aria-label={mia ? `Parar ${e.nombre}` : `Ver ${e.nombre} en movimiento`}
           onClick={(ev) => { ev.preventDefault(); ev.stopPropagation(); viva.pon(mia ? null : clave) }}

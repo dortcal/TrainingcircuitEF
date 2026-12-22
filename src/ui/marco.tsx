@@ -20,8 +20,8 @@ const activa = (d: Destino, r: Ruta) => d.pagina === r.pagina || !!d.tambien?.in
 
 /** Pantallas que ocupan todo el alto sobre la pista: la barra se vuelve transparente. */
 const SOBRE_AZUL = new Set(['', 'anatomia', 'capacidades'])
-/** Sin navegación: dirigir una sesión pide toda la pantalla. */
-const LIMPIAS = new Set(['sesion'])
+/** Con su propia barra: diseñar y dirigir una sesión piden toda la pantalla. */
+const LIMPIAS = new Set(['sesion', 'laboratorio'])
 
 export function Marco({ ruta, children }: { ruta: Ruta; children: ReactNode }) {
   const [mas, setMas] = useState(false)
