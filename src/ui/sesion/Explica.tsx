@@ -48,7 +48,7 @@ export function Explica({ c }: { c: Circuito }) {
       </header>
       <main className="explica-cuerpo">
         <Escenario key={e.id} e={e} className="explica-escena" />
-        <section className="explica-texto" aria-live="polite">
+        <section className="explica-texto" aria-live="polite" aria-label={`Estación ${i + 1}`} tabIndex={0}>
           <p className="explica-n"><b className="cifra">{i + 1}</b><Capacidad id={e.capacidad} sobre="azul" /></p>
           <h1>{e.nombre}</h1>
           <p className="explica-medida"><b className="cifra">{m.cifra}</b> {m.nota}</p>
@@ -60,7 +60,7 @@ export function Explica({ c }: { c: Circuito }) {
         </section>
       </main>
       <footer className="sesion-mandos">
-        <button type="button" className="boton boton-linea" disabled={!i} onClick={() => va(-1)}><Icono nombre="izquierda" /><span>Anterior</span></button>
+        <button type="button" className="boton boton-linea" aria-label="Anterior" disabled={!i} onClick={() => va(-1)}><Icono nombre="izquierda" /><span>Anterior</span></button>
         <ol ref={riel} className="explica-riel" aria-label="Estaciones">
           {c.estaciones.map((x, k) => {
             const y = ejercicioDe(x)
@@ -68,8 +68,8 @@ export function Explica({ c }: { c: Circuito }) {
           })}
         </ol>
         {i < n - 1
-          ? <button type="button" className="boton boton-principal" onClick={() => va(1)}><span>Siguiente</span><Icono nombre="derecha" /></button>
-          : <a className="boton boton-principal" href={a('sesion', c.id)}><Icono nombre="silbato" /><span>Todo claro</span></a>}
+          ? <button type="button" className="boton boton-principal" aria-label="Siguiente" onClick={() => va(1)}><span>Siguiente</span><Icono nombre="derecha" /></button>
+          : <a className="boton boton-principal" href={a('sesion', c.id)} aria-label="Todo claro"><Icono nombre="silbato" /><span>Todo claro</span></a>}
       </footer>
     </div>
   )
