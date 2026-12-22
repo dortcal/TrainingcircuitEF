@@ -52,6 +52,13 @@ function deLista(l: unknown[]): unknown {
 const B64 = (b: Uint8Array) => btoa(Array.from(b, (x) => String.fromCharCode(x)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const deB64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0))
 
+/** Principio de los enlaces, o nada si esta copia no tiene una dirección que otras personas puedan abrir. */
+export function direccion(): string | null {
+  const fija = import.meta.env.VITE_DIRECCION
+  if (fija) return fija === 'no' ? null : fija
+  return location.protocol.startsWith('http') ? location.href.split('#')[0] : null
+}
+
 export const aEnlace = (c: Circuito) => B64(deflateSync(strToU8(JSON.stringify(aLista(c))), { level: 9 }))
 export function deEnlace(datos: string): Leido | null {
   try {

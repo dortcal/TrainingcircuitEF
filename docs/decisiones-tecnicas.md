@@ -109,7 +109,7 @@ Así, una versión futura abre los circuitos de hoy, y un enlace manipulado no r
 - Las pantallas hablan con una interfaz (`Repositorio`) y no con IndexedDB. Añadir más adelante un servidor del centro significa escribir otra implementación.
 - Si el navegador no permite guardar, por ejemplo en modo privado, se trabaja en memoria y la aplicación lo dice.
 - Lo borrado pasa treinta días en la papelera.
-- El enlace para compartir contiene el circuito completo, comprimido. No se sube a ningún sitio.
+- El enlace para compartir contiene el circuito completo, comprimido. No se sube a ningún sitio. Usa la dirección de la página, salvo que al construir se fije otra con `VITE_DIRECCION`.
 
 ## 7. Análisis del circuito
 

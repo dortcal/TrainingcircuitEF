@@ -48,6 +48,13 @@ Con GitHub Pages:
 
 Quien ya la tenga abierta verá el aviso «Hay una versión nueva» y decidirá cuándo actualizar. Los circuitos guardados se conservan.
 
+Los enlaces y códigos QR para compartir usan la dirección de la propia página. Si la aplicación va dentro de otra cosa, como un paquete de eXeLearning, esa dirección no le sirve a nadie más. Hay dos salidas al construirla:
+
+```bash
+VITE_DIRECCION=https://dortcal.github.io/TrainingcircuitEF/ npm run build   # los enlaces apuntan a la versión publicada
+VITE_DIRECCION=no npm run build                                             # se comparte solo por archivo
+```
+
 ## Documentación
 
 - [Decisiones técnicas](docs/decisiones-tecnicas.md): por qué está hecha así.
