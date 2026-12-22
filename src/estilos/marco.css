@@ -59,10 +59,10 @@
   }
 }
 @media (min-width: 961px) and (pointer: coarse) {
-  .muelle > * { flex-direction: row; gap: 10px; max-width: 210px; font-size: 1rem; }
+  .muelle > * { flex-direction: row; gap: 10px; max-width: 12.4rem; font-size: 1rem; }
 }
 
-.pagina { width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(20px, 3vw, 44px) var(--borde) 64px; }
+.pagina { width: 100%; max-width: 87rem; margin: 0 auto; padding: clamp(20px, 3vw, 44px) var(--borde) 64px; }
 .pie {
   margin-top: auto; padding: 28px var(--borde); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between;
   font-size: 0.94rem; color: var(--tinta-suave);

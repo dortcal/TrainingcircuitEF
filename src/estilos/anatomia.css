@@ -64,10 +64,10 @@
 
 @media (min-width: 961px) and (min-aspect-ratio: 5/4) {
   .anatomia {
-    flex: none; height: calc(100svh - var(--muelle)); min-height: 560px; grid-template: 'escena ficha' minmax(0, 1fr) / minmax(0, 1fr) clamp(360px, 30vw, 460px);
+    flex: none; height: calc(100svh - var(--muelle)); min-height: 560px; grid-template: 'escena ficha' minmax(0, 1fr) / minmax(0, 1fr) clamp(21rem, 30vw, 27rem);
   }
   .indice {
-    grid-area: escena; align-self: center; width: 250px; padding: var(--barra) 0 0 var(--borde); max-height: 100%; overflow-y: auto; scrollbar-width: none;
+    grid-area: escena; align-self: center; width: calc(var(--borde) + 13.6rem); padding: var(--barra) 0 0 var(--borde); max-height: 100%; overflow-y: auto; scrollbar-width: none;
     h1 { padding: 0; font-size: 1.95rem; }
     > ul { display: grid; gap: 1px; padding: 14px 0; overflow: visible; }
     > ul > li { display: block; }
@@ -78,6 +78,6 @@
   .anatomia-ficha { background: rgb(8 16 46 / 0.62); padding: calc(var(--barra) + 26px) 34px 34px; overflow-y: auto; mask-image: linear-gradient(#0000 calc(var(--barra) - 6px), #000 calc(var(--barra) + 18px)); }
   /* al acercarse, la figura pasa por detrás de la barra */
   .anatomia-escena::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(18 33 84 / 0.95) 45%, transparent); pointer-events: none; }
-  .anatomia-mandos { bottom: 26px; padding-left: 226px; }
-  .anatomia-demo { bottom: 26px; padding-left: 226px; }
+  .anatomia-mandos { bottom: 26px; padding-left: calc(var(--borde) + 11.6rem); }
+  .anatomia-demo { bottom: 26px; padding-left: calc(var(--borde) + 11.6rem); }
 }

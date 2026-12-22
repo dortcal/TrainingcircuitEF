@@ -47,7 +47,7 @@
   > .rejilla { position: relative; }
 }
 .rejilla {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(172px, 44cqw), 1fr)); gap: 22px 14px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(10.1rem, 44cqw), 1fr)); gap: 22px 14px;
   li { content-visibility: auto; contain-intrinsic-size: auto 270px; display: grid; }
 }
 /* La figura pisa su línea; el nombre va debajo, como rotulado en el suelo. */

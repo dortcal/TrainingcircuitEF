@@ -4,7 +4,7 @@
   > nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   > nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 28%, transparent); &:hover, &[aria-current] { text-decoration-color: currentColor; } }
   @media (min-width: 1000px) {
-    grid-template-columns: 250px minmax(0, 1fr); column-gap: clamp(40px, 6vw, 110px); row-gap: 52px;
+    grid-template-columns: 14.7rem minmax(0, 1fr); column-gap: clamp(40px, 6vw, 110px); row-gap: 52px;
     > header { grid-column: 1 / -1; }
     > nav { position: sticky; top: calc(var(--barra) + 24px); align-self: start; ul { display: grid; gap: 0; border-left: 6px solid var(--claro-hondo); } a { width: 100%; padding: 6px 0 6px 18px; margin-left: -6px; border-left: 6px solid transparent; text-decoration: none; &:hover { text-decoration: underline; } &[aria-current] { border-color: var(--pista); } } }
   }

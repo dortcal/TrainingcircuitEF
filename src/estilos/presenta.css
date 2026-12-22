@@ -1,6 +1,6 @@
 .presenta { display: grid; grid-template-columns: minmax(0, 1fr); }
 .presenta-cartel {
-  display: grid; gap: 34px; padding: clamp(24px, 4vw, 52px) max(clamp(16px, 4vw, 56px), calc((100% - 1240px) / 2)) 26px; color: var(--cal);
+  display: grid; gap: 34px; padding: clamp(24px, 4vw, 52px) max(clamp(16px, 4vw, 56px), calc((100% - 72.9rem) / 2)) 26px; color: var(--cal);
   background: radial-gradient(circle at 100% 0, transparent 296px, rgb(244 247 255 / 0.22) 297px 304px, transparent 305px), var(--pista);
   h1 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.045em; margin: 4px 0 14px -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
   .presenta-largo { font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1; }
@@ -15,7 +15,7 @@
 .presenta-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .boton-pdf { font-variant-numeric: tabular-nums; }
 .presenta-estaciones {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 186px), 1fr)); gap: 26px 0; padding: 8px max(clamp(10px, 4vw, 56px), calc((100% - 1240px) / 2)) 48px; overflow: clip; background: var(--pista); color: var(--cal);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 186px), 1fr)); gap: 26px 0; padding: 8px max(clamp(10px, 4vw, 56px), calc((100% - 72.9rem) / 2)) 48px; overflow: clip; background: var(--pista); color: var(--cal);
   li { position: relative; padding: 0 10px; display: grid; align-content: start; }
   li > i { position: absolute; left: 12px; top: 10px; font-style: normal; font-size: 2.9rem; line-height: 1; }
   img { width: 100%; height: auto; margin-bottom: -10%; }
@@ -24,7 +24,7 @@
   p { font-size: 0.95rem; margin-top: 3px; b { font-size: 1.4rem; } } small { display: block; color: #d3dfff; overflow-wrap: anywhere; }
 }
 .presenta-ficha {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 44px clamp(28px, 4vw, 60px); padding: 58px max(clamp(16px, 4vw, 56px), calc((100% - 1240px) / 2)) 90px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 44px clamp(28px, 4vw, 60px); padding: 58px max(clamp(16px, 4vw, 56px), calc((100% - 72.9rem) / 2)) 90px;
   h2 { font-size: 1.4rem; margin-bottom: 12px; &:not(:first-child) { margin-top: 36px; } } p + p { margin-top: 10px; }
 }
 .presenta-plano { display: block; border-radius: 12px; background: var(--pista-honda); padding: 6px; svg { display: block; width: 100%; } }

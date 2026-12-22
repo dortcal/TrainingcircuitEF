@@ -47,6 +47,9 @@ html {
   scroll-padding-top: calc(var(--barra) + 16px);
   -webkit-tap-highlight-color: transparent;
 }
+/* Pantalla del aula: se lee de pie y a unos metros, no a un palmo. */
+@media (min-width: 1700px) { html { font-size: 112%; } }
+@media (min-width: 1700px) and (any-pointer: coarse) { html { font-size: 124%; } }
 body { min-height: 100svh; overflow-x: clip; }
 img, svg, canvas { display: block; }
 img { max-width: 100%; }
@@ -203,12 +206,12 @@ dialog {
   &::backdrop { background: rgb(9 18 50 / 0.55); }
 }
 .dialogo {
-  margin: auto; width: min(600px, calc(100vw - 32px)); max-height: min(88dvh, 860px); border-radius: 18px;
+  margin: auto; width: min(35.3rem, calc(100vw - 32px)); max-height: min(88dvh, 860px); border-radius: 18px;
   overflow: hidden; box-shadow: 0 30px 80px rgb(9 18 50 / 0.35);
   &[open] { display: flex; flex-direction: column; animation: entra 0.28s var(--sale); }
   &[open]::backdrop { animation: aparece 0.2s ease-out; }
 }
-.dialogo-ancho { width: min(980px, calc(100vw - 32px)); }
+.dialogo-ancho { width: min(57.6rem, calc(100vw - 32px)); }
 .dialogo-cabecera {
   display: flex; align-items: center; gap: 12px; padding: 18px 14px 14px 24px; flex: none;
   h2 { flex: 1; font-size: 1.4rem; }
@@ -224,7 +227,7 @@ dialog {
 }
 .avisos {
   position: fixed; z-index: 80; left: 50%; bottom: calc(var(--muelle) + 20px + env(safe-area-inset-bottom)); translate: -50% 0;
-  display: grid; gap: 8px; width: min(520px, calc(100vw - 32px)); pointer-events: none;
+  display: grid; gap: 8px; width: min(30.6rem, calc(100vw - 32px)); pointer-events: none;
 }
 .aviso {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; min-height: 58px;

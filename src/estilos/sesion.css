@@ -37,7 +37,8 @@
   li {
     position: relative; container-type: size; display: grid; justify-items: center; align-content: end; padding-bottom: 10px;
   }
-  .figura { width: min(100cqi, calc(100cqb - 62px)); margin-bottom: -7cqb; }
+  /* los pies pisan la línea; la colchoneta, que sobresale un poco, no llega al nombre */
+  .figura { --lado: min(100cqi, calc(100cqb - 3.7rem)); width: var(--lado); margin-bottom: calc(var(--lado) * -0.065); }
   li > div { width: calc(100% - 12px); padding: 5px 4px 0; line-height: 1.15; border-top: 7px solid var(--c); }
   button {
     display: block; text-align: left; font-family: var(--rotulo); font-stretch: 106%; font-size: clamp(1rem, 6.6cqi, 1.6rem); line-height: 1.08; min-height: 2.16em;
@@ -47,7 +48,7 @@
   }
   p { font-size: clamp(0.92rem, 5.4cqi, 1.2rem); color: #dbe5ff; .cifra { color: var(--cal); font-size: 1.22em; } strong { color: var(--senal); } white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-.puestos-muchos { .figura { width: min(100cqi, calc(100cqb - 46px)); } button { min-height: 0; b { -webkit-line-clamp: 1; } } }
+.puestos-muchos { .figura { --lado: min(100cqi, calc(100cqb - 2.7rem)); } button { min-height: 0; b { -webkit-line-clamp: 1; } } }
 .puestos-n { position: absolute; left: 8px; top: 4px; font-style: normal; font-size: clamp(2rem, 20cqi, 4.6rem); line-height: 1; }
 .letrero {
   position: absolute; right: 6px; top: 8px; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 6px 13px 6px 10px; border-radius: 8px; pointer-events: none;
@@ -148,7 +149,7 @@
   .marcador-titulo { font-size: clamp(1.4rem, 7.4cqi, 3rem); align-self: end; } .marcador-detalle { grid-row: 2; font-size: clamp(1rem, 3.4cqi, 1.5rem); }
   .marcador-cifra { grid-column: 2; grid-row: 1 / -1; font-size: min(42cqi, 92cqb); } .marcador-larga { font-size: min(27cqi, 80cqb); }
   .sesion-previa .sesion-cuerpo { display: block; overflow: auto; .listos { overflow: visible; } .puestos { overflow: visible; } }
-  .puestos { padding-inline: 4px; grid-auto-rows: minmax(216px, 1fr); }
+  .puestos { padding-inline: 4px; grid-auto-rows: minmax(14rem, 1fr); .figura { --lado: min(100cqi, calc(100cqb - 5rem)); } }
   .sesion:not(.sesion-previa, .explica) .sesion-barra > p:first-of-type { display: none; } .sesion-barra .sesion-queda { flex: 1; padding-left: 8px; }
   .foco-cartel { width: 100%; height: 55%; }
   .foco::after { inset: 34% 0 0; width: auto; background: linear-gradient(transparent, rgb(31 73 200 / 0.9) 32%); }

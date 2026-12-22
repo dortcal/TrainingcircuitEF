@@ -1,6 +1,6 @@
 .compartir {
-  width: min(560px, 100vw);
+  width: min(32.9rem, 100vw);
   .dialogo-cuerpo { display: grid; gap: 18px; justify-items: center; > p { justify-self: start; } }
 }
-.compartir-qr { width: min(300px, 74vw); border-radius: 12px; }
+.compartir-qr { width: min(17.6rem, 74vw); border-radius: 12px; }
 .compartir-botones { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; .entrada { flex: 1 0 100%; color: var(--tinta-suave); } .boton { flex: 1 1 auto; justify-content: center; } }
