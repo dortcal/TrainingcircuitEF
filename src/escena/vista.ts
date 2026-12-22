@@ -99,14 +99,15 @@ export class Vista implements Dibujable {
     this.escena.colorLinea(this.a.linea ?? '#ffd21f')
   }
 
-  async muestra(clip: Clip) {
+  /** Carga una demostración. `desde` permite arrancar justo en el instante de su miniatura. */
+  async muestra(clip: Clip, desde?: number) {
     if (clip === this.clip) return
     const n = ++this.pedido
     await this.estudio.horno.pedir(clip)
     if (n !== this.pedido) return
     this.clip = clip
     this.escena.cargar(clip)
-    this.t = this.a.anda ? 0 : (clip.poses?.[0] ?? 0)
+    this.t = desde ?? (this.a.anda ? 0 : (clip.poses?.[0] ?? 0))
     this.escena.papeles(this.a.papeles ?? NADA)
     for (const x of this.escena.actores) x.transicion(this.k)
     this.fantasma = null

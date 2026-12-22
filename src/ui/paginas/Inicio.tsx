@@ -1,0 +1,100 @@
+import '../../estilos/inicio.css'
+import { useEffect, useRef, useState } from 'react'
+import { EJ } from '../../dominio/ejercicios'
+import type { Portada, Puesto } from '../../escena/portada'
+import { movimientoReducido } from '../../nucleo/medios'
+import { a, ve } from '../../nucleo/ruta'
+import { clase } from '../controles'
+
+interface Acceso { ruta: string; nombre: string; texto: string; ejercicio?: string; musculos?: boolean; az?: number; crear?: boolean }
+
+const ACCESOS: Acceso[] = [
+  { ruta: a('biblioteca'), nombre: 'Biblioteca', texto: '110 ejercicios en movimiento', ejercicio: 'comba-basica', az: 24 },
+  { ruta: a('capacidades'), nombre: 'Capacidades físicas', texto: 'Qué son y cómo se notan', ejercicio: 'saltos-tijera', az: 0 },
+  { ruta: a('anatomia'), nombre: 'Anatomía muscular', texto: 'Qué músculo hace qué', ejercicio: 'sentadilla', musculos: true, az: 32 },
+  { ruta: a('ejemplos'), nombre: 'Circuitos de ejemplo', texto: '14 listos para cambiar', ejercicio: 'sentadilla-pareja', az: 52 },
+  { ruta: a('laboratorio', 'nuevo'), nombre: 'Crear circuito', texto: 'Tu equipo diseña la sesión', crear: true },
+  { ruta: a('circuitos'), nombre: 'Mis circuitos', texto: 'Sigue donde lo dejaste', ejercicio: 'perro-pajaro', az: 90 },
+]
+
+export function Inicio() {
+  const marco = useRef<HTMLDivElement>(null)
+  const lienzo = useRef<HTMLCanvasElement>(null)
+  const titulo = useRef<HTMLHeadingElement>(null)
+  const escena = useRef<Portada | null>(null)
+  const [estado, setEstado] = useState<'espera' | 'viva' | 'fija'>('espera')
+
+  useEffect(() => {
+    let fuera = false
+    let limpia = () => {}
+    ;(async () => {
+      const [{ Estudio }, { Portada }, { CLIPS }] = await Promise.all([import('../../escena/estudio'), import('../../escena/portada'), import('../../movimiento/clips')])
+      const estudio = await Estudio.abre()
+      if (fuera) return
+      const puestos: Puesto[] = ACCESOS.map((x) => {
+        const e = x.ejercicio ? EJ.get(x.ejercicio) : undefined
+        return e ? { clip: CLIPS[e.id], az: x.az, papeles: x.musculos ? { principales: e.principales, secundarios: e.secundarios, estira: [] } : undefined } : {}
+      })
+      const p = new Portada(estudio, lienzo.current!, puestos, { quieta: movimientoReducido() })
+      const mide = () => {
+        const m = marco.current!
+        const r = m.getBoundingClientRect()
+        const marcas = [...m.querySelectorAll<HTMLElement>('.acceso-sitio')].map((s) => {
+          const b = s.getBoundingClientRect()
+          const alto = Math.min(b.height * 0.75, b.width * 0.98)
+          return { x: b.left + b.width / 2 - r.left, y: b.bottom - r.top - alto * (s.parentElement!.matches('.acceso-crear') ? 0.36 : 0.28), alto }
+        })
+        const trozos = [...titulo.current!.querySelectorAll('span')]
+        const c = trozos.map((l) => l.getBoundingClientRect())
+        const x = Math.min(...c.map((b) => b.left))
+        const y = c[0].top
+        const textos = trozos.map((l) => l.textContent!)
+        p.coloca(m.clientWidth, m.clientHeight, marcas, {
+          x: x - r.left, y: y - r.top, w: Math.max(...c.map((b) => b.right)) - x, h: c.at(-1)!.bottom - y,
+          lineas: c.at(-1)!.top - y > c[0].height / 2 ? textos : [textos.join(' ')],
+        })
+      }
+      await p.prepara()
+      if (fuera) return p.libera()
+      mide()
+      escena.current = p
+      setEstado('viva')
+      const ro = new ResizeObserver(mide)
+      ro.observe(marco.current!)
+      limpia = () => { ro.disconnect(); p.libera(); escena.current = null }
+    })().catch(() => !fuera && setEstado('fija'))
+    return () => { fuera = true; limpia() }
+  }, [])
+
+  const senala = (i: number | null) => escena.current?.senala(i)
+  const entra = async (e: React.MouseEvent, i: number, ruta: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !escena.current) return
+    e.preventDefault()
+    senala(i)
+    await escena.current.baja(i)
+    ve(ruta)
+  }
+
+  return (
+    <div
+      ref={marco} className={clase('portada', `portada-${estado}`)}
+      onPointerMove={(e) => e.pointerType === 'mouse' && escena.current?.asoma((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1)}
+    >
+      <canvas ref={lienzo} aria-hidden />
+      <h1 ref={titulo}><span>¿Qué entrenamos</span> <span>hoy?</span></h1>
+      <nav aria-label="Accesos principales">
+        {ACCESOS.map((x, i) => (
+          <a
+            key={x.ruta} href={x.ruta} className={clase('acceso', x.crear && 'acceso-crear')}
+            onPointerEnter={() => senala(i)} onPointerLeave={() => senala(null)} onFocus={() => senala(i)} onBlur={() => senala(null)}
+            onClick={(e) => entra(e, i, x.ruta)}
+          >
+            <span className="acceso-sitio">{estado === 'fija' && x.ejercicio && <img src={`./carteles/${x.ejercicio}.webp`} alt="" />}</span>
+            <b>{x.nombre}</b>
+            <span>{x.texto}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  )
+}

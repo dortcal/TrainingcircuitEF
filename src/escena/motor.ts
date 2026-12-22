@@ -25,7 +25,7 @@ export class Motor {
     r.toneMapping = THREE.NeutralToneMapping
     r.toneMappingExposure = 1
     r.shadowMap.enabled = true
-    r.shadowMap.type = THREE.PCFSoftShadowMap
+    r.shadowMap.type = THREE.PCFShadowMap
     r.setScissorTest(true)
     const pm = new THREE.PMREMGenerator(r)
     this.entorno = pm.fromScene(new RoomEnvironment(), 0.05).texture

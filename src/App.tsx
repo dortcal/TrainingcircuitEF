@@ -1,0 +1,47 @@
+import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react'
+import { NOMBRE } from './marca'
+import { a, type Ruta, useRuta } from './nucleo/ruta'
+import { Marco } from './ui/marco'
+import { Inicio } from './ui/paginas/Inicio'
+
+export interface PropsPagina { ruta: Ruta }
+
+/** Cada pantalla se descarga la primera vez que se visita. */
+const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina> }> = {
+  '': { titulo: '', vista: Inicio },
+  biblioteca: { titulo: 'Biblioteca', vista: lazy(() => import('./ui/paginas/Biblioteca')) },
+  ejercicio: { titulo: 'Ejercicio', vista: lazy(() => import('./ui/paginas/Ejercicio')) },
+}
+
+export function App() {
+  const ruta = useRuta()
+  const pagina = PAGINAS[ruta.pagina]
+  const primera = useRef(true)
+
+  useEffect(() => {
+    document.title = pagina?.titulo ? `${pagina.titulo} · ${NOMBRE}` : NOMBRE
+    if (primera.current) return void (primera.current = false)
+    // Quien usa lector de pantalla o teclado empieza la pantalla nueva por su principio.
+    if (ruta.pagina !== 'laboratorio') scrollTo(0, 0)
+    document.getElementById('contenido')?.focus({ preventScroll: true })
+  }, [ruta.clave])
+
+  const Vista = pagina?.vista ?? NoEncontrada
+  return (
+    <Marco ruta={ruta}>
+      <Suspense fallback={<div className="cargando" role="status"><div className="vuelta" /><span className="solo-lector">Cargando</span></div>}>
+        <Vista ruta={ruta} />
+      </Suspense>
+    </Marco>
+  )
+}
+
+function NoEncontrada() {
+  return (
+    <div className="pagina">
+      <h1>Esta pantalla no existe</h1>
+      <p style={{ margin: '16px 0 24px' }}>El enlace puede estar incompleto o ser de una versión anterior.</p>
+      <a className="boton boton-principal" href="#/">Ir al inicio</a> <a className="boton boton-linea" href={a('biblioteca')}>Ver la biblioteca</a>
+    </div>
+  )
+}

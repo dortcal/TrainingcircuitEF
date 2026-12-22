@@ -4,7 +4,7 @@
  */
 import { CAP, conArticulo } from '../capacidades'
 import { type Ejercicio, materialDe } from '../ejercicios'
-import { dosisEnSegundos, segundosPorRepeticion } from '../ejercicios/ritmo'
+import { dosisEnSegundos, segundosPorRepeticion, textoDosis } from '../ejercicios/ritmo'
 import { ETAPA } from '../etapas'
 import { MAT } from '../materiales'
 import { MUS, type MusculoId } from '../musculos'
@@ -305,10 +305,6 @@ const esfuerzo: Regla = (c) => {
     })
   }
   return r
-}
-export function textoDosis(e: Ejercicio, et: 'primaria' | 'eso'): string {
-  const [a, b] = e.dosis[et]
-  return `${a === b ? a : `${a} a ${b}`} ${e.dosis.por === 'tiempo' ? 's' : 'repeticiones'}${e.dosis.porLado ? ' por lado' : ''}`
 }
 
 const seguridad: Regla = (c) => {

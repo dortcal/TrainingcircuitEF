@@ -1,0 +1,79 @@
+.marco { min-height: 100svh; display: flex; flex-direction: column; background: var(--claro); }
+.marco-azul { background: var(--pista); color: var(--cal); }
+.marco > main { flex: 1; display: flex; flex-direction: column; min-width: 0; outline: none; padding-bottom: calc(var(--muelle) + env(safe-area-inset-bottom)); }
+
+.barra {
+  position: sticky; top: 0; z-index: 30; height: var(--barra); flex: none;
+  display: flex; align-items: center; gap: 20px; padding: 0 var(--borde);
+  background: color-mix(in srgb, var(--claro) 94%, transparent); backdrop-filter: blur(10px);
+}
+.marco-azul .barra { background: none; backdrop-filter: none; position: absolute; inset: 0 0 auto; }
+.marca {
+  display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; border-radius: 8px;
+  span { display: grid; line-height: 1; gap: 4px; }
+  b { font-family: var(--rotulo); font-stretch: 125%; font-weight: 880; font-size: 1.15rem; letter-spacing: -0.01em; white-space: nowrap; }
+  small { font-size: 0.8rem; opacity: 0.78; white-space: nowrap; }
+}
+.barra-nav {
+  display: flex; gap: 4px;
+  a {
+    position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 12px;
+    font-weight: 620; font-size: 0.98rem; text-decoration: none; border-radius: 8px;
+    svg { display: none; }
+    /* la página actual pisa una línea pintada */
+    &::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 4px; background: var(--pista); border-radius: 1px; scale: 0 1; transform-origin: left; transition: scale 0.25s var(--sale); }
+    &:hover::after { scale: 0.35 1; }
+    &[aria-current]::after { scale: 1 1; }
+  }
+}
+.marco-azul .barra-nav a::after { background: var(--senal); }
+
+.muelle { display: none; }
+.mas-lista {
+  display: grid; gap: 4px;
+  a { display: flex; align-items: center; gap: 18px; padding: 12px; min-height: 68px; text-decoration: none; border-radius: 12px; &:hover, &:active { background: var(--claro-hondo); } }
+  svg { color: var(--pista); flex: none; }
+  span { display: grid; line-height: 1.3; color: var(--tinta-suave); }
+  b { color: var(--tinta); font-family: var(--rotulo); font-stretch: 112%; font-weight: 750; font-size: 1.08rem; }
+}
+
+@media (max-width: 1120px) { .marca small { display: none; } .barra-nav a { padding-inline: 9px; &::after { left: 9px; right: 9px; } } }
+
+/* Con el dedo (móvil, tableta, pantalla del aula) la navegación baja al alcance de la mano. */
+@media (max-width: 960px), (pointer: coarse) {
+  :root { --barra: 60px; --muelle: 72px; }
+  .barra-nav, .barra-crear { display: none; }
+  .muelle {
+    position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; height: calc(var(--muelle) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    display: flex; justify-content: center; background: var(--tinta); color: var(--cal); --foco: var(--senal);
+    > * {
+      position: relative; flex: 1; max-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-size: 0.8rem; font-weight: 600; line-height: 1; text-decoration: none; color: color-mix(in srgb, var(--cal) 78%, transparent); outline-offset: -4px;
+      &::before { content: ''; position: absolute; top: 0; left: 26%; right: 26%; height: 4px; background: var(--senal); scale: 0 1; transition: scale 0.25s var(--sale); }
+      &[aria-current] { color: var(--cal); &::before { scale: 1 1; } }
+    }
+    .muelle-crear {
+      &::before { display: none; }
+      i { display: grid; place-items: center; width: 56px; height: 40px; border-radius: 10px; background: var(--senal); color: var(--tinta); }
+    }
+  }
+}
+@media (min-width: 961px) and (pointer: coarse) {
+  .muelle > * { flex-direction: row; gap: 10px; max-width: 210px; font-size: 1rem; }
+}
+
+.pagina { width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(20px, 3vw, 44px) var(--borde) 64px; }
+.pie {
+  margin-top: auto; padding: 28px var(--borde); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between;
+  font-size: 0.94rem; color: var(--tinta-suave);
+}
+.cargando { flex: 1; display: grid; place-items: center; min-height: 50svh; }
+/* Un punto que da vueltas a la pista. */
+.vuelta {
+  width: 84px; height: 48px; border-radius: 24px; border: 5px solid color-mix(in srgb, currentColor 20%, transparent); position: relative;
+  &::after {
+    content: ''; position: absolute; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: var(--senal); box-shadow: 0 0 0 3px var(--tinta);
+    offset-path: inset(-2.5px round 24px); offset-rotate: 0deg; animation: vuelta 1.1s linear infinite; inset: 0 auto auto 0;
+  }
+}
+@keyframes vuelta { to { offset-distance: 100%; } }

@@ -28,3 +28,9 @@ export function dosisEnSegundos(e: Ejercicio, etapa: 'primaria' | 'eso'): [numbe
 }
 /** Repeticiones que caben en un tiempo dado. */
 export const repeticionesEn = (e: Ejercicio, segundos: number) => Math.max(1, Math.round(segundos / segundosPorRepeticion(e)))
+
+/** «8 a 12 repeticiones por lado». */
+export function textoDosis(e: Ejercicio, et: 'primaria' | 'eso'): string {
+  const [a, b] = e.dosis[et]
+  return `${a === b ? a : `${a} a ${b}`} ${e.dosis.por === 'tiempo' ? 's' : 'repeticiones'}${e.dosis.porLado ? ' por lado' : ''}`
+}
