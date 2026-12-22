@@ -9,14 +9,15 @@ export type EstadoReferencia = 'verificada' | 'sin-verificar'
 /** Referencia al currículo. El texto se copia literalmente de la fuente oficial o no se incluye. */
 export interface ReferenciaCurricular {
   id: string
+  /** Identificador de la norma en `NORMAS`, que lleva la fuente y la fecha de consulta. */
   norma: string
   etapa: EtapaId
-  /** Código tal como figura en la norma. */
+  tipo: 'criterio' | 'saber'
+  /** Código del criterio o bloque de saberes, tal como figura en la norma. */
   codigo: string
   textoLiteral: string
-  fuente: string
-  /** Fecha de consulta de la fuente, en formato ISO. */
-  consultado: string
+  /** Qué hace el alumnado en la aplicación que lo pone en juego. Es interpretación pedagógica, no norma. */
+  evidencia: string
   estado: EstadoReferencia
 }
 
