@@ -82,7 +82,7 @@ export const RESISTENCIA_ORIGINAL: Clip[] = [
   solo('cancan', 'yaiza', 2.0, alterno(cancan, 1.0), fasesAlternas([fase(0, 'Rodilla arriba', 'ciclica'), fase(0.32, 'Apoya', 'ciclica'), fase(0.5, 'Patada baja y estirada', 'ciclica')], 1.0), { camara: { azimut: 52, elevacion: 6 }, poses: [0, 0.66] }),
   solo('olas-cuerda', 'airam', TO, olas, [fase(0, 'Un brazo sube y el otro baja: que la ola llegue al final', 'ciclica')], {
     utileria: [{ tipo: 'espaldera', en: [0, 0, ZA + 0.04], giro: 180 }, ...(['manoI', 'manoD'] as const).map((m, i) => ({ tipo: 'cuerda' as const, puntos: [m, [i ? -0.12 : 0.12, YA + 0.04, ZA] as V3], radio: 0.013, onda: { alto: i ? -0.13 : 0.13, crestas: 1.6, vueltas: 1 } }))],
-    camara: { azimut: 72, elevacion: 9 }, poses: [0.18, 0.54],
+    camara: { azimut: -72, elevacion: 9 }, poses: [0.18, 0.54],
   }),
   solo('transporte-balon', 'yaiza', abraza.dur, abraza.cuadros, [fase(0, 'Camina erguido con el balón pegado al pecho', 'ciclica')], { cinta: abraza.cinta, utileria: [{ tipo: 'balon', radio: RM, medicinal: true, vida: [{ t: 0, en: 'manos' }] }], camara: { azimut: 50, elevacion: 6 }, poses: [0, 0.44] }),
   solo('crol-pie', 'airam', TC, crol, [fase(0, 'Tira del agua hacia atrás y saca el codo por arriba', 'ciclica')], { camara: { azimut: 58, elevacion: 9 }, poses: [0.1, 1.05] }),

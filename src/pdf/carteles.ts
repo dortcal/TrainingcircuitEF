@@ -24,7 +24,7 @@ export const carteles: Seccion = {
       // Figura grande y, debajo, las fases del movimiento.
       const l = instantes(e.id)
       const alto = 118
-      if (fotos) h.foto(await fotos.movimiento(e.id, l.at(-1)!.t, 1100, Math.round((1100 * alto) / (IZQ - 6)), PISTA, 0, 1.08), 3, 32, IZQ - 6, alto)
+      if (fotos) h.foto(await fotos.movimiento(e.id, l.at(-1)!.t, 1100, Math.round((1100 * alto) / (IZQ - 6)), PISTA, 0, 1.08, true), 3, 32, IZQ - 6, alto)
       else h.foto(await cartel(e.id), 13, 34, IZQ - 26, IZQ - 26)
       h.texto(String(i + 1), 13, 11, { fuente: 'titulo', cuerpo: 84, color: cap.pintura, inter: 1 })
       const w = (IZQ - 26 - 4 * (l.length - 1)) / Math.max(2, l.length)
