@@ -25,6 +25,12 @@ describe('biblioteca de ejercicios', () => {
     expect(EJERCICIOS.length).toBeGreaterThanOrEqual(80)
   })
 
+  it('los textos anuncian el número real de ejercicios', () => {
+    for (const f of ['src/ui/marco.tsx', 'src/ui/paginas/Inicio.tsx', 'index.html', 'public/app.webmanifest', 'README.md']) {
+      expect(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), f).toContain(`${EJERCICIOS.length} ejercicios`)
+    }
+  })
+
   it('no repite nombres ni descripciones', () => {
     for (const campo of ['nombre', 'resumen', 'objetivo'] as const) {
       const v = EJERCICIOS.map((e) => e[campo])

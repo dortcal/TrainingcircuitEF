@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Versión 1.0.1, 23 de diciembre de 2026. Publicada en <https://educadozc.es/trainingef/>.
+Versión 1.1.0, 23 de diciembre de 2026: segunda colección de 110 ejercicios creativos. En <https://educadozc.es/trainingef/> está publicada la 1.0.1.
 
 ## Terminado
 
 - [x] Investigación, elección de tecnologías y arquitectura modular.
 - [x] Identidad visual propia, portada animada y navegación para ratón, dedo y teclado.
-- [x] Biblioteca: 110 ejercicios en 8 capacidades, todos con ficha completa y animación en 3D.
+- [x] Biblioteca: 220 ejercicios en 8 capacidades, todos con ficha completa y animación en 3D. La segunda colección está en `src/dominio/ejercicios/originales`.
 - [x] Anatomía: figura que se gira, se toca y enlaza cada músculo con sus ejercicios.
 - [x] Laboratorio: arrastrar estaciones, siete formatos, tiempos, material, plano de la pista y deshacer.
 - [x] Análisis razonado, con propuestas que se aplican con un toque y espacio para justificar decisiones.

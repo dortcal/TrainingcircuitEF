@@ -2,7 +2,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { type V3, acotar, escalar, largo, mezclar, restar, sumar, unidad } from '../movimiento/mat'
-import type { ColorMaterial, SujecionBalon, Utileria } from '../movimiento/utileria'
+import type { ClavePieza, ColorMaterial, Mano, SujecionBalon, Utileria } from '../movimiento/utileria'
 import { PALMA } from '../movimiento/solver'
 import type { Actor } from './actor'
 
@@ -68,6 +68,39 @@ export function ejePuno(a: Actor, lado: 'I' | 'D'): V3 {
   return [v.x, v.y, v.z]
 }
 
+const deMano = (m: Mano, A: Actor[], fuera = 0.012): V3 => palma(A[m.endsWith('2') ? 1 : 0], m.includes('I') ? 'I' : 'D', fuera)
+const ARRIBA = new THREE.Vector3(0, 1, 0)
+
+/** Lleva una pieza por sus claves. La malla está construida con su eje hacia arriba y el centro en el origen. */
+function porClaves(obj: THREE.Object3D, K: ClavePieza[]): Pieza['mover'] {
+  const hueso = (a: Actor, n: string) => {
+    const b = a.huesos.find((h) => h.name === n)!
+    b.updateWorldMatrix(true, false)
+    return b.matrixWorld
+  }
+  const donde = (c: ClavePieza, A: Actor[]) => {
+    const p = new THREE.Vector3(...c.p), q = new THREE.Quaternion().setFromUnitVectors(ARRIBA, new THREE.Vector3(...unidad(c.eje ?? [0, 1, 0])))
+    if (c.en === 'cabeza') {
+      const M = hueso(A[0], 'cabeza')
+      return { p: p.applyMatrix4(M), q: new THREE.Quaternion().setFromRotationMatrix(M).multiply(q) }
+    }
+    if (c.en === 'pelvis') p.add(new THREE.Vector3().setFromMatrixPosition(hueso(A[0], 'pelvis')))
+    else if (c.en) p.add(new THREE.Vector3(...deMano(c.en, A)))
+    return { p, q }
+  }
+  return (t, dur, A) => {
+    let i = K.length - 1
+    while (i > 0 && t < K[i].t) i--
+    const a = K[i], b = K[(i + 1) % K.length], t1 = i + 1 < K.length ? b.t : dur
+    const T = t1 - a.t, s = acotar((t - a.t) / Math.max(1e-3, t1 - a.t), 0, 1)
+    const x = donde(a, A), y = donde(b, A)
+    obj.position.lerpVectors(x.p, y.p, s)
+    if (a.vuela) obj.position.y += (9.81 * T * T * s * (1 - s)) / 2
+    obj.quaternion.slerpQuaternions(x.q, y.q, s)
+    if (a.voltea) obj.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), a.voltea * Math.PI * s))
+  }
+}
+
 export function crear(u: Utileria): Pieza {
   const girar = (o: THREE.Object3D, en: V3, giro = 0) => {
     o.position.set(...en)
@@ -106,20 +139,33 @@ export function crear(u: Utileria): Pieza {
       const an = malla(new THREE.CylinderGeometry(r(y1) + 0.0015, r(y0) + 0.0015, y1 - y0, 28, 1, true), estandar('#ffffff', 0.4))
       an.position.y = (y0 + y1) / 2
       g.add(an)
-      return { obj: girar(g, u.en) }
+      return { obj: girar(g, u.en), mover: u.mueve && porClaves(g, u.mueve) }
     }
     case 'aro': {
       const d = u.diametro ?? 0.6
       const m = malla(new THREE.TorusGeometry(d / 2, 0.0105, 10, 56).rotateX(Math.PI / 2), estandar(COLORES[u.color ?? 'amarillo'], 0.35))
-      return { obj: girar(m, [u.en[0], u.en[1] + 0.0105, u.en[2]]) }
+      return { obj: girar(m, [u.en[0], u.en[1] + 0.0105, u.en[2]]), mover: u.mueve && porClaves(m, u.mueve) }
     }
     case 'pica': {
-      const d = restar(u.a, u.de)
-      const m = malla(tubo(0.0125, largo(d)), estandar(COLORES[u.color ?? 'rojo'], 0.35))
-      const c = mezclar(u.de, u.a, 0.5)
-      m.position.set(...c)
-      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...unidad(d)))
-      return { obj: m }
+      const { de, a } = u, color = estandar(COLORES[u.color ?? 'rojo'], 0.35)
+      const coloca = (m: THREE.Mesh, p: V3, q: V3) => {
+        m.position.set(...mezclar(p, q, 0.5))
+        m.quaternion.setFromUnitVectors(ARRIBA, new THREE.Vector3(...unidad(restar(q, p))))
+      }
+      if (typeof de !== 'string' && typeof a !== 'string') {
+        const m = malla(tubo(0.0125, largo(restar(a, de))), color)
+        coloca(m, de, a)
+        return { obj: m, mover: u.mueve && porClaves(m, u.mueve) }
+      }
+      const m = malla(tubo(0.0125, 1), color)
+      return {
+        obj: m,
+        mover: (_t, _d, A) => {
+          const p = typeof de === 'string' ? deMano(de, A) : de, q = typeof a === 'string' ? deMano(a, A) : a
+          coloca(m, p, q)
+          m.scale.y = largo(restar(q, p)) + 2 * (u.sobra ?? 0.08)
+        },
+      }
     }
     case 'pica-suelo': {
       const m = malla(tubo(0.0125, u.largo ?? 1).rotateZ(Math.PI / 2), estandar(COLORES[u.color ?? 'rojo'], 0.35))
@@ -215,6 +261,15 @@ diffuseColor.rgb = mix(vec3(.02, .02, .03), diffuseColor.rgb, smoothstep(.018, .
   const V = u.vida
   const punto = (s: SujecionBalon, A: Actor[]): V3 => {
     if (s.en === 'libre' || s.en === 'suelo') return s.p
+    if (s.en === 'rodillas' || s.en === 'pieI' || s.en === 'pieD') {
+      const v = (n: string) => {
+        const b = A[0].huesos.find((h) => h.name === n)!
+        b.updateWorldMatrix(true, false)
+        return b.matrixWorld
+      }
+      if (s.en === 'rodillas') return new THREE.Vector3().setFromMatrixPosition(v('piernaI')).add(new THREE.Vector3().setFromMatrixPosition(v('piernaD'))).multiplyScalar(0.5).toArray() as V3
+      return new THREE.Vector3(0, -0.04 - u.radio - (s.fuera ?? 0), 0.0).applyMatrix4(v(`puntera${s.en.endsWith('I') ? 'I' : 'D'}`)).toArray() as V3
+    }
     const a = A[s.en.endsWith('2') ? 1 : 0]
     const f = u.radio + (s.fuera ?? 0)
     if (s.en.startsWith('manos')) return mezclar(palma(a, 'I'), palma(a, 'D'), 0.5)
@@ -305,7 +360,9 @@ function comba(u: Extract<Utileria, { tipo: 'comba' }>): Pieza {
       })
       // extremo exterior de cada empuñadura
       const cab = manos.map((m, i) => {
-        const fuera: V3 = [i === 0 ? 1 : -1, -0.25, 0.12]
+        // con los brazos cruzados las empuñaduras apuntan hacia el lado contrario
+        const abre = acotar((manos[0].p[0] - manos[1].p[0]) / 0.15, -1, 1)
+        const fuera: V3 = [i === 0 ? abre : -abre, -0.25, 0.12]
         const e = unidad(fuera)
         mg[i].position.set(...sumar(m.p, escalar(e, 0.035)))
         mg[i].quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...e))
@@ -331,11 +388,11 @@ function comba(u: Extract<Utileria, { tipo: 'comba' }>): Pieza {
 }
 
 function cuerda(u: Extract<Utileria, { tipo: 'cuerda' }>): Pieza {
-  const por = 10, N = (u.puntos.length - 1) * por + 1
+  const por = u.onda ? 40 : 10, N = (u.puntos.length - 1) * por + 1
   const t3 = new TuboVivo(N, u.radio ?? 0.011, estandar('#e9ddc4', 0.9))
   return {
     obj: t3.malla,
-    mover: (_t, _d, A) => {
+    mover: (t, dur, A) => {
       const Q = u.puntos.map((p): V3 => {
         if (typeof p !== 'string') return p
         const a = A[p.endsWith('2') ? 1 : 0]
@@ -351,6 +408,14 @@ function cuerda(u: Extract<Utileria, { tipo: 'cuerda' }>): Pieza {
       const P: V3[] = []
       for (let i = 0; i < Q.length - 1; i++) for (let k = 0; k < por; k++) P.push(mezclar(Q[i], Q[i + 1], k / por))
       P.push(Q[Q.length - 1])
+      if (u.onda) {
+        // la onda nace en la primera mano y se apaga al llegar al extremo fijo
+        const { alto, crestas, vueltas } = u.onda
+        P.forEach((p, i) => {
+          const s = i / (N - 1)
+          p[1] = Math.max(0.012, p[1] + alto * Math.sin(Math.PI * Math.pow(s, 0.7)) * Math.sin(2 * Math.PI * (crestas * s - (vueltas * t) / dur)))
+        })
+      }
       t3.trazar(P)
     },
   }

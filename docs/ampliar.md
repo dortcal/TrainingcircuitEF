@@ -61,6 +61,10 @@ solo('sentadilla', 'yaiza', 3.4,                                   // quién la 
   { camara: { azimut: 48 }, poses: [0, 1.5] }),                    // punto de vista e imágenes para el PDF
 ```
 
+La segunda colección (1.1.0) está en `src/dominio/ejercicios/originales` y `src/movimiento/clips/originales`, con un archivo por capacidad.
+
+El material se anima en `utileria`: los balones pueden ir en manos, pies o rodillas (`vida`), y `mueve` lleva conos, aros y picas de un punto a otro o los sujeta a una mano, con giro (`voltea`). Una cuerda ondula con `onda`. Las opciones están en `src/movimiento/utileria.ts`.
+
 Una postura indica dónde están los apoyos y qué ángulo tienen las articulaciones que importan; el resto lo calcula el motor. Los tipos están en `src/movimiento/postura.ts` y las posturas de partida (`DE_PIE`, `CUATRO`, `BOCA_ARRIBA`, `tabla`, `manoSuelo`…) en `src/movimiento/clips/base.ts`. Lo más rápido es partir de un ejercicio parecido.
 
 Hay ayudas para lo que se repite: `espejo` y `alterno` hacen el otro lado, `pareja` pone a dos personas, `ciclo` sirve para carreras, y `k(t, postura, true)` marca una fase en el aire, donde se aplica la caída libre.

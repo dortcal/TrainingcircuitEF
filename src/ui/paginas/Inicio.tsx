@@ -10,7 +10,7 @@ import { Autoria } from '../marco'
 interface Acceso { ruta: string; nombre: string; texto: string; ejercicio?: string; musculos?: boolean; az?: number; crear?: boolean }
 
 const ACCESOS: Acceso[] = [
-  { ruta: a('biblioteca'), nombre: 'Biblioteca', texto: '110 ejercicios en movimiento', ejercicio: 'comba-basica', az: 24 },
+  { ruta: a('biblioteca'), nombre: 'Biblioteca', texto: '220 ejercicios en movimiento', ejercicio: 'comba-basica', az: 24 },
   { ruta: a('capacidades'), nombre: 'Capacidades físicas', texto: 'Qué son y cómo se notan', ejercicio: 'saltos-tijera', az: 0 },
   { ruta: a('anatomia'), nombre: 'Anatomía muscular', texto: 'Qué músculo hace qué', ejercicio: 'sentadilla', musculos: true, az: 32 },
   { ruta: a('ejemplos'), nombre: 'Circuitos de ejemplo', texto: '14 listos para cambiar', ejercicio: 'sentadilla-pareja', az: 52 },

@@ -5,7 +5,8 @@ import { EQUILIBRIO } from './equilibrio'
 import { FLEXIBILIDAD } from './flexibilidad'
 import { FUERZA } from './fuerza'
 import { MOVILIDAD } from './movilidad'
+import { ORIGINALES } from './originales'
 import { RESISTENCIA } from './resistencia'
 import { VELOCIDAD } from './velocidad'
 
-export const CLIPS: Record<string, Clip> = Object.fromEntries([...FUERZA, ...RESISTENCIA, ...VELOCIDAD, ...COORDINACION, ...AGILIDAD, ...EQUILIBRIO, ...FLEXIBILIDAD, ...MOVILIDAD].map((c) => [c.id, c]))
+export const CLIPS: Record<string, Clip> = Object.fromEntries([...FUERZA, ...RESISTENCIA, ...VELOCIDAD, ...COORDINACION, ...AGILIDAD, ...EQUILIBRIO, ...FLEXIBILIDAD, ...MOVILIDAD, ...ORIGINALES].map((c) => [c.id, c]))

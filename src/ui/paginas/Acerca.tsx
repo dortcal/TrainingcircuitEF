@@ -195,7 +195,7 @@ const Creditos = () => (
     <p>{NOMBRE} se comparte con licencia <Fuera href={LICENCIA.url}>Creative Commons {LICENCIA.corta}</Fuera> ({LICENCIA.condiciones}): hay que citar la autoría, no se puede usar con fines comerciales y no se pueden difundir versiones modificadas. Los circuitos que cada equipo diseña son suyos.</p>
     <p>Los recursos de otras personas que aparecen a continuación conservan su propia licencia.</p>
     <h3>Personajes</h3>
-    <p>Cuerpo, esqueleto y zapatillas a partir de <Fuera href="https://www.makehumancommunity.org/">MakeHuman</Fuera> (CC0), con ropa, pelo, proporciones y movimientos propios. Las 110 animaciones se han creado para esta aplicación.</p>
+    <p>Cuerpo, esqueleto y zapatillas a partir de <Fuera href="https://www.makehumancommunity.org/">MakeHuman</Fuera> (CC0), con ropa, pelo, proporciones y movimientos propios. Las 220 animaciones se han creado para esta aplicación.</p>
     <h3>Musculatura</h3>
     <p>BodyParts3D, © The Database Center for Life Science licensed under <Fuera href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</Fuera>. <Fuera href="https://doi.org/10.1093/nar/gkn613">Mitsuhashi y otros, 2009</Fuera>, a través de Human Atlas y @dagno/anatomy-model.</p>
     <p>Cambios realizados: selección y agrupación de músculos, simplificación de las mallas, ajuste al cuerpo y a la postura de los personajes, y color. El dorsal ancho, el recto abdominal y el transverso son modelos didácticos propios.</p>

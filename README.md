@@ -10,7 +10,7 @@ Funciona en el navegador, sin instalar nada, sin cuentas y sin conexión despué
 
 | Zona | Qué se hace en ella |
 | --- | --- |
-| **Biblioteca** | 110 ejercicios animados en 3D, con filtros por capacidad, músculo, material, espacio, etapa y dificultad. |
+| **Biblioteca** | 220 ejercicios animados en 3D, con filtros por capacidad, músculo, material, espacio, etapa y dificultad. |
 | **Ficha de ejercicio** | Animación con control de velocidad, fases y giro; músculos que trabajan más, que ayudan y que se estiran; técnica, errores, seguridad, variantes y adaptaciones. |
 | **Capacidades físicas** | Ocho capacidades explicadas para el alumnado, con sus tipos y ejemplos. |
 | **Anatomía muscular** | Figura en 3D que se gira y se toca. Cada músculo enseña dónde está, qué hace y en qué ejercicios trabaja. |

@@ -92,12 +92,12 @@ function instante(id: string) {
   return Math.round(mejor * 100) / 100
 }
 /** Miniatura de la biblioteca: fondo transparente, misma escala y pies a la misma altura en todas. */
-function cartel(id: string, t: number, w = 512, h = 512) {
+function cartel(id: string, t: number, alto = 2.3, w = 512, h = 512) {
   const c = CLIPS[id], f = 2
   escena.cargar(c)
   escena.ambiente(AIRE)
   for (const a of escena.actores) a.transicion(0), a.parpadeo(0), a.mirada(0, 0)
-  escena.encuadrar(w / h, 1.1, c.camara?.azimut ?? 35, c.camara?.elevacion ?? 9, { alto: 2.3, suelo: 0.12 })
+  escena.encuadrar(w / h, 1.1, c.camara?.azimut ?? 35, c.camara?.elevacion ?? 9, { alto, suelo: 0.12 })
   escena.poner(t)
   escena.colocarCamara()
   escena.dibuja(w * f, h * f)
