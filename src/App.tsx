@@ -1,5 +1,6 @@
 import { type ComponentType, lazy, Suspense, useEffect, useRef } from 'react'
 import { NOMBRE } from './marca'
+import { recoloca } from './nucleo/recorrido'
 import { a, CONTINUAS, type Ruta, useRuta } from './nucleo/ruta'
 import { olvidaAvisos } from './ui/controles'
 import { Fallo } from './ui/Fallo'
@@ -26,16 +27,20 @@ const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina
 export function App() {
   const ruta = useRuta()
   const pagina = PAGINAS[ruta.pagina]
-  const primera = useRef(true)
+  const pantalla = CONTINUAS.has(ruta.pagina) ? ruta.pagina : ruta.clave
+  const previa = useRef<string | null>(null)
 
   useEffect(() => {
     document.title = pagina?.titulo ? `${pagina.titulo} · ${NOMBRE}` : NOMBRE
-    if (primera.current) return void (primera.current = false)
-    // Quien usa lector de pantalla o teclado empieza la pantalla nueva por su principio.
-    scrollTo(0, 0)
+    const antes = previa.current
+    previa.current = pantalla
+    const conocida = recoloca(ruta.parada.id)
+    if (antes === null || antes === pantalla) return
+    if (!conocida) scrollTo(0, 0)
     olvidaAvisos()
-    document.getElementById('contenido')?.focus({ preventScroll: true })
-  }, [CONTINUAS.has(ruta.pagina) ? ruta.pagina : ruta.clave])
+    // Con lector de pantalla o teclado se empieza la pantalla nueva por su principio; al volver, por el enlace que se abrió.
+    ;(conocida?.enlace ?? document.getElementById('contenido'))?.focus({ preventScroll: true })
+  }, [pantalla, ruta.parada.id])
 
   const Vista = pagina?.vista ?? NoEncontrada
   return (

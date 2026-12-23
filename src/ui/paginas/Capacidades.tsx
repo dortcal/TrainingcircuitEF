@@ -4,7 +4,7 @@ import type { PropsPagina } from '../../App'
 import { CAP, type Capacidad, CAPACIDADES, type CapacidadId, conArticulo } from '../../dominio/capacidades'
 import { EJ, EJERCICIOS } from '../../dominio/ejercicios'
 import { plural } from '../../nucleo/formato'
-import { a } from '../../nucleo/ruta'
+import { a, regresa } from '../../nucleo/ruta'
 import { cartel, Figura } from '../Figura'
 import { Icono } from '../iconos'
 import { Pie } from '../marco'
@@ -58,7 +58,7 @@ function Detalle({ c }: { c: Capacidad }) {
     <div className="capacidad-pagina" style={color(c)}>
       <header className="capacidad-cabecera">
         <div>
-          <a className="capacidad-calle" href={a('capacidades')}><i className="cifra">{n + 1}</i>Todas las capacidades</a>
+          <a className="capacidad-calle" href={a('capacidades')} onClick={regresa(a('capacidades'))}><i className="cifra">{n + 1}</i>Todas las capacidades</a>
           <h1 className="rotulo-xl">{c.nombre}</h1>
           <p className="capacidad-pregunta">{c.pregunta}</p>
           <p>{c.definicion}</p>

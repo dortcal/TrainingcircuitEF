@@ -1,5 +1,6 @@
 .comienzo { min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr; background: var(--claro); }
 .comienzo .lab-barra { h1 { font-size: 1.35rem; margin-right: auto; } }
+@media (max-width: 480px) { .comienzo .lab-barra { .lab-inicio { display: none; } h1 { font-size: 1.05rem; line-height: 1.1; } .boton-pequeno { padding-inline: 11px; } } }
 .comienzo-pista {
   position: relative; color: var(--cal); background: var(--pista); min-height: 430px; display: flex; align-items: flex-end; overflow: hidden;
   > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

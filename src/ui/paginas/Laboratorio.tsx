@@ -11,6 +11,7 @@ import { exporta } from '../../persistencia/compartir'
 import { BotonIcono, clase } from '../controles'
 import { Icono, Marca, type NombreIcono } from '../iconos'
 import { Comienzo } from '../laboratorio/Comienzo'
+import { Volver } from '../Volver'
 import { Disena } from '../laboratorio/Disena'
 
 const Coloca = lazy(() => import('../laboratorio/Coloca'))
@@ -64,6 +65,7 @@ function Taller({ c, paso }: { c: Circuito; paso: string }) {
   return (
     <div className="lab">
       <header className="lab-barra sobre-azul">
+        <Volver soloIcono />
         <a className="lab-inicio" href="#/" aria-label={`${NOMBRE}, inicio`} title="Ir al inicio"><Marca /></a>
         <label className="lab-nombre">
           <span className="solo-lector">Nombre del circuito</span>

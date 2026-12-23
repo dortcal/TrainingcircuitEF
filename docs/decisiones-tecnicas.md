@@ -51,6 +51,12 @@ pruebas/          Pruebas automáticas.
 
 La regla que mantiene el orden es la dirección de las dependencias: `ui` usa todo lo demás, `dominio` no usa nada de fuera.
 
+### Volver a la pantalla anterior
+
+El botón «Volver» (`ui/Volver.tsx`) retrocede dentro de la aplicación y nunca sale de ella. Cada entrada del historial del navegador lleva anotado de qué pantalla viene (`nucleo/recorrido.ts`); si no viene de ninguna, porque se entró por un enlace o un QR, el botón lleva a la pantalla de la que cuelga: de una ficha a la biblioteca, de un circuito a «Mis circuitos». Hace lo mismo que el retroceso del navegador, así que se pueden mezclar.
+
+Al volver, cada pantalla conserva los filtros y se recoloca tomando como referencia el enlace por el que se salió, no solo la altura, porque las tarjetas que no se ven tienen una altura estimada. Los enlaces que cierran una pantalla (salir de la sesión, «Todos los ejemplos») usan `regresa`, para que «Volver» no reabra lo que se acaba de cerrar.
+
 ## 4. Animaciones
 
 Es la decisión más importante del proyecto. Se valoraron cuatro caminos:

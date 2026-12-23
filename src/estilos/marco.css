@@ -14,6 +14,7 @@
   b { font-family: var(--rotulo); font-stretch: 125%; font-weight: 880; font-size: 1.15rem; letter-spacing: -0.01em; white-space: nowrap; }
   small { font-size: 0.8rem; opacity: 0.78; white-space: nowrap; }
 }
+.volver { flex: none; gap: 6px; padding: 6px 16px 6px 11px; }
 .barra-nav {
   display: flex; gap: 4px;
   a {
@@ -38,6 +39,10 @@
 }
 
 @media (max-width: 1120px) { .marca small { display: none; } .barra-nav a { padding-inline: 9px; &::after { left: 9px; right: 9px; } } }
+@media (max-width: 420px) { .barra { gap: 12px; } .volver { padding-right: 12px; } .marca { gap: 9px; b { font-size: 1rem; } } }
+
+/* Con «Volver» en la barra, si falta sitio basta con el símbolo de la marca. */
+@media (max-width: 340px), (min-width: 961px) and (max-width: 1280px) and (pointer: fine) { .volver + .marca span { display: none; } }
 
 /* Con el dedo (móvil, tableta, pantalla del aula) la navegación baja al alcance de la mano. */
 @media (max-width: 960px), (pointer: coarse) {

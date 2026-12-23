@@ -6,7 +6,7 @@ import { EJEMPLO, EJEMPLOS, GRUPOS, type Plantilla } from '../../dominio/circuit
 import { ETAPA } from '../../dominio/etapas'
 import { copia } from '../../estado/circuitos'
 import { minutos, plural } from '../../nucleo/formato'
-import { a, ve } from '../../nucleo/ruta'
+import { a, regresa, ve } from '../../nucleo/ruta'
 import { BotonPdf } from '../BotonPdf'
 import { avisa, clase } from '../controles'
 import { FichaCircuito } from '../FichaCircuito'
@@ -63,7 +63,7 @@ function Ejemplo({ p }: { p: Plantilla }) {
     <>
       <FichaCircuito
         c={c} lema={`${p.tema}, para ${ETAPA[c.etapa].nombre}`}
-        antes={<a className="presenta-volver" href={a('ejemplos')}><Icono nombre="izquierda" tamano={20} />Todos los ejemplos</a>}
+        antes={<a className="presenta-volver" href={a('ejemplos')} onClick={regresa(a('ejemplos'))}><Icono nombre="izquierda" tamano={20} />Todos los ejemplos</a>}
         acciones={<>
           <button type="button" className="boton boton-principal" onClick={cambia}><Icono nombre="duplicar" />Copiar y cambiar</button>
           <a className="boton boton-linea" href={a('sesion', c.id)}><Icono nombre="silbato" />Empezar la sesión</a>
