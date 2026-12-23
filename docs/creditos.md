@@ -51,4 +51,8 @@ No se ha comprobado si estas normas han tenido modificaciones posteriores.
 
 ## Licencia de este proyecto
 
-Está por decidir. Mientras no haya un archivo `LICENSE`, el código se puede leer pero no reutilizar. Véase [Estado del proyecto](estado.md).
+Diseñado por David OZC. © David 2026. Uso gratuito en centros educativos.
+
+Licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) (Reconocimiento - NoComercial - SinObraDerivada). Cubre lo propio; los modelos, las tipografías y los programas de terceros conservan la suya.
+
+La insignia (`public/licencia/by-nc-nd.svg`) es una copia sin modificar de la oficial de Creative Commons (repositorio `creativecommons/vocabulary`) y se usa conforme a su [política de marcas](https://creativecommons.org/policies).

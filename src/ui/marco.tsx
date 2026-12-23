@@ -1,6 +1,6 @@
 /** Marco común: barra superior con ratón y muelle inferior con el dedo, para que en la pantalla táctil del aula todo quede a mano. */
 import { type ReactNode, useEffect, useState } from 'react'
-import { LEMA, NOMBRE } from '../marca'
+import { AUTORIA, LEMA, LICENCIA, NOMBRE } from '../marca'
 import { a, type Ruta } from '../nucleo/ruta'
 import { Avisos, clase, Dialogo } from './controles'
 import { Icono, Marca, type NombreIcono } from './iconos'
@@ -64,6 +64,24 @@ export function Marco({ ruta, children }: { ruta: Ruta; children: ReactNode }) {
     </div>
   )
 }
+
+/** Insignia oficial de Creative Commons, sin modificar, con enlace a la licencia. */
+export const Insignia = () => (
+  <a className="insignia" href={LICENCIA.url} target="_blank" rel="license noreferrer">
+    <img src="./licencia/by-nc-nd.svg" width="120" height="42" alt={`Licencia Creative Commons ${LICENCIA.corta}: ${LICENCIA.condiciones}`} />
+  </a>
+)
+
+/** Franja de autoría de la portada. */
+export const Autoria = () => (
+  <footer className="autoria">
+    <Insignia />
+    <div>
+      <p><b>Diseñado por {AUTORIA}</b> <span>© David 2026. Uso gratuito en centros educativos.</span></p>
+      <p>Licencia {LICENCIA.corta} ({LICENCIA.condiciones}). <a href={a('acerca', 'creditos')}>Créditos</a></p>
+    </div>
+  </footer>
+)
 
 /** Cierre de las páginas de lectura. */
 export const Pie = () => (

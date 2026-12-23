@@ -5,6 +5,7 @@ import type { Portada, Puesto } from '../../escena/portada'
 import { movimientoReducido } from '../../nucleo/medios'
 import { a, ve } from '../../nucleo/ruta'
 import { clase } from '../controles'
+import { Autoria } from '../marco'
 
 interface Acceso { ruta: string; nombre: string; texto: string; ejercicio?: string; musculos?: boolean; az?: number; crear?: boolean }
 
@@ -78,25 +79,28 @@ export function Inicio() {
   }
 
   return (
-    <div
-      ref={marco} className={clase('portada', `portada-${estado}`)}
-      onPointerMove={(e) => e.pointerType === 'mouse' && escena.current?.asoma((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1)}
-    >
-      <canvas ref={lienzo} aria-hidden />
-      <h1 ref={titulo}><span>¿Qué entrenamos</span> <span>hoy?</span></h1>
-      <nav aria-label="Accesos principales">
-        {ACCESOS.map((x, i) => (
-          <a
-            key={x.ruta} href={x.ruta} className={clase('acceso', x.crear && 'acceso-crear')}
-            onPointerEnter={() => senala(i)} onPointerLeave={() => senala(null)} onFocus={() => senala(i)} onBlur={() => senala(null)}
-            onClick={(e) => entra(e, i, x.ruta)}
-          >
-            <span className="acceso-sitio">{estado === 'fija' && x.ejercicio && <img src={`./carteles/${x.ejercicio}.webp`} alt="" />}</span>
-            <b>{x.nombre}</b>
-            <span>{x.texto}</span>
-          </a>
-        ))}
-      </nav>
-    </div>
+    <>
+      <div
+        ref={marco} className={clase('portada', `portada-${estado}`)}
+        onPointerMove={(e) => e.pointerType === 'mouse' && escena.current?.asoma((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1)}
+      >
+        <canvas ref={lienzo} aria-hidden />
+        <h1 ref={titulo}><span>¿Qué entrenamos</span> <span>hoy?</span></h1>
+        <nav aria-label="Accesos principales">
+          {ACCESOS.map((x, i) => (
+            <a
+              key={x.ruta} href={x.ruta} className={clase('acceso', x.crear && 'acceso-crear')}
+              onPointerEnter={() => senala(i)} onPointerLeave={() => senala(null)} onFocus={() => senala(i)} onBlur={() => senala(null)}
+              onClick={(e) => entra(e, i, x.ruta)}
+            >
+              <span className="acceso-sitio">{estado === 'fija' && x.ejercicio && <img src={`./carteles/${x.ejercicio}.webp`} alt="" />}</span>
+              <b>{x.nombre}</b>
+              <span>{x.texto}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+      <Autoria />
+    </>
   )
 }

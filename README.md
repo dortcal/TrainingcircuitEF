@@ -41,6 +41,8 @@ El modo sin conexión solo existe en la versión compilada: se prueba con `npm r
 
 `dist` es un sitio estático con rutas relativas. Sirve en GitHub Pages, en la web de un centro, en un subdirectorio o en cualquier alojamiento con HTTPS.
 
+La versión pública está en <https://educadozc.es/trainingef/>. Es la carpeta `trainingef/` del repositorio `dortcal/educadozc`: su README explica cómo actualizarla.
+
 Con GitHub Pages:
 
 1. En **Settings > Pages > Build and deployment > Source**, elegir **GitHub Actions**.
@@ -60,11 +62,17 @@ VITE_DIRECCION=no npm run build                                             # se
 - [Decisiones técnicas](docs/decisiones-tecnicas.md): por qué está hecha así.
 - [Ampliar los contenidos](docs/ampliar.md): añadir ejercicios, animaciones, ejemplos o rúbricas.
 - [Estado del proyecto](docs/estado.md): qué está terminado, qué falta y qué límites tiene.
-- [Créditos y licencias](docs/creditos.md): modelos, tipografías, programas y fuentes consultadas.
+- [Créditos y licencias](docs/creditos.md): autoría, licencia, modelos, tipografías, programas y fuentes consultadas.
 
 ## Privacidad
 
 Los circuitos se guardan en el propio navegador. No hay servidor, cuentas, publicidad ni seguimiento, y la versión publicada bloquea por diseño cualquier petición a otros sitios. En los equipos compartidos conviene usar nombres de equipo, no de personas.
+
+## Autoría y licencia
+
+[![Licencia CC BY-NC-ND 4.0](public/licencia/by-nc-nd.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es)
+
+Diseñado por David OZC. © David 2026. Uso gratuito en centros educativos. Licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) (Reconocimiento - NoComercial - SinObraDerivada). Los recursos de terceros conservan su licencia: véase [Créditos y licencias](docs/creditos.md).
 
 ## Uso educativo
 
