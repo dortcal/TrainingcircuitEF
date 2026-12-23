@@ -41,6 +41,12 @@ export async function cartel(id: string, fondo?: string): Promise<Foto | undefin
   return { url: fondo ? l.toDataURL('image/jpeg', 0.88) : l.toDataURL('image/png'), alias: `cartel-${id}-${fondo}` }
 }
 
+/** Por dónde corta el cuerpo un plano corto: las piernas si mira al pecho, el tronco si mira a los pies. */
+function corte({ camara }: Clip): 'arriba' | 'abajo' | undefined {
+  if (!camara?.mira || (camara.zoom ?? 1) <= 1.2) return
+  return camara.mira[1] > 1 ? 'abajo' : camara.mira[1] < 0.6 ? 'arriba' : undefined
+}
+
 export class Fotos {
   private tecnica: Vista
   private musculos: Vista
@@ -56,7 +62,7 @@ export class Fotos {
     try { return new Fotos(await Estudio.abre()) } catch { return null }
   }
   /** Con `fondo` nulo la imagen conserva la transparencia (PNG); con color, pesa mucho menos (JPEG). */
-  private revela(v: Vista, t: number, w: number, h: number, fondo: string | null, radio: number, o: { margen?: number; az?: number; el?: number; sombra?: boolean }) {
+  private revela(v: Vista, t: number, w: number, h: number, fondo: string | null, radio: number, o: { margen?: number; az?: number; el?: number; sombra?: boolean; funde?: 'arriba' | 'abajo' }) {
     for (const l of [this.nota, this.papel]) l.width = w, (l.height = h)
     v.imagen(t, w, h, this.nota.getContext('2d')!, o)
     if (!fondo) return this.nota.toDataURL('image/png')
@@ -68,11 +74,25 @@ export class Fotos {
     x.roundRect(0, 0, w, h, radio)
     x.fill()
     x.drawImage(this.nota, 0, 0)
+    if (o.funde) {
+      const [corte, dentro] = o.funde === 'abajo' ? [h, h * 0.8] : [0, h * 0.2]
+      const g = x.createLinearGradient(0, dentro, 0, corte)
+      g.addColorStop(0, fondo + '00')
+      g.addColorStop(1, fondo)
+      x.fillStyle = g
+      x.fillRect(0, Math.min(corte, dentro), w, h * 0.2)
+    }
     return this.papel.toDataURL('image/jpeg', 0.88)
   }
-  async movimiento(id: string, t: number, w: number, h: number, fondo: string | null, radio = 14, margen = 1.12): Promise<Foto> {
+  /** `suelta`: la imagen va sin recuadro, así que los planos cortos se funden con el fondo (#rrggbb) por donde cortan el cuerpo. */
+  async movimiento(id: string, t: number, w: number, h: number, fondo: string | null, radio = 14, margen = 1.12, suelta = false): Promise<Foto> {
     await this.tecnica.muestra(CLIPS[id])
-    return { url: this.revela(this.tecnica, t, w, h, fondo, radio, { margen }), alias: `${id}-${t}-${w}-${fondo}` }
+    return { url: this.revela(this.tecnica, t, w, h, fondo, radio, suelta ? this.aire(CLIPS[id], margen) : { margen }), alias: `${id}-${t}-${w}-${fondo}` }
+  }
+  /** Encuadre sin recuadro: un plano corto que no corta el cuerpo se abre un poco, para que quepa el material que vuela. */
+  private aire(c: Clip, margen: number) {
+    const funde = corte(c)
+    return { margen: !funde && (c.camara?.zoom ?? 1) > 1.2 ? margen * 1.2 : margen, funde }
   }
   async anatomia(e: Ejercicio, t: number, w: number, h: number, fondo: string): Promise<Foto> {
     this.musculos.ajusta({ papeles: { principales: e.principales, secundarios: e.secundarios, estira: e.estira } })

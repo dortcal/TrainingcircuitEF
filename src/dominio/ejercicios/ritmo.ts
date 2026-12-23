@@ -16,6 +16,16 @@ const SEGUNDOS: Record<string, number> = {
   'gato-vaca': 4.8, 'rotacion-toracica': 4.7, 'rotaciones-tronco': 1.6, 'circulos-brazos': 5.2, 'pica-hombros': 3.9, 'bisagra-pica': 4,
   'balanceo-pierna': 2.9, 'circulos-cadera': 5.2, 'circulos-tobillo': 4.8, 'sentadilla-profunda': 5.8, 'elevacion-activa': 4.2,
   gusano: 6.8, 'zancada-giro': 4.2,
+  // Segunda colección
+  'puntas-pared': 2.6, 'banco-una-pierna': 4.2, 'balon-rodillas': 3.6, 'caida-rodillas': 5, 'puente-caminante': 4.7, 'grua-balon': 2.4,
+  'mesa-invertida': 5, 'cangrejo-toque': 1.6, 'remo-pica': 4, 'espalda-con-espalda': 4.2, rana: 3, 'pase-giro': 3, trueno: 3.5,
+  'escalar-espaldera': 14, 'rodillas-espaldera': 3.6, 'flexion-montana': 3, 'letras-espalda': 6, almeja: 3, lenador: 3, 'orbita-balon': 3.2,
+  'manos-rapidas': 3.2, 'atrapa-pica': 6, 'carrera-espaldas': 15, 'carrera-curva': 10, 'zancadas-gacela': 18, 'carrera-freno': 18,
+  'cambio-pared': 1.5, 'aro-rodado': 15, 'cadera-9090': 2.2, 'angeles-pared': 4, 'libro-abierto': 4.6, 'tobillo-pared': 3, 'abre-puerta': 2.8,
+  persiana: 7, escapulas: 3, hidrante: 2.6, mecedora: 2.4, 'traje-aro': 5, 'bota-gira': 3.5, 'aro-volador': 3, 'aro-bumeran': 5,
+  'conejo-banco': 2.4, 'cambia-pica': 5, 'mono-lateral': 1.8, 'saltos-cruz': 4, 'levanta-sin-manos': 4.5, croqueta: 6, 'sobre-bajo': 10,
+  'oso-cangrejo': 3, 'salto-medio-giro': 4, 'patada-pasante': 1.6, 'dibuja-numeros': 4, 'gato-banco': 15, 'media-luna': 7,
+  'balanza-pareja': 5.2, 'piedras-rio': 12, trono: 6, 'caida-banco': 8,
 }
 
 export const segundosPorRepeticion = (e: Ejercicio) => (SEGUNDOS[e.id] ?? 3.5) * (e.dosis.porLado ? 2 : 1)

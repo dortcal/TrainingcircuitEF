@@ -224,7 +224,8 @@ export class Escena {
     this.marcas.visible = !!clip.cinta
     // con colchoneta, el cuerpo descansa sobre ella y la pista queda tres centímetros más abajo
     const U = clip.utileria ?? []
-    const bajo = U.length > 0 && U.every((u) => u.tipo === 'colchoneta') ? -0.03 : 0
+    const sinSuelo = ['colchoneta', 'balon', 'cuerda', 'pica-manos', 'peto-manos']
+    const bajo = U.some((u) => u.tipo === 'colchoneta' && u.en[1] === 0) && U.every((u) => sinSuelo.includes(u.tipo)) ? -0.03 : 0
     this.suelo.position.y = this.sombra.position.y = this.lineas.position.y = this.marcas.position.y = bajo
     this.azimut = clip.camara?.azimut ?? 35
     this.elevacion = clip.camara?.elevacion ?? 9

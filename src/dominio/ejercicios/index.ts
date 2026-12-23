@@ -8,6 +8,14 @@ import { EQUILIBRIO } from './equilibrio'
 import { FLEXIBILIDAD } from './flexibilidad'
 import { FUERZA } from './fuerza'
 import { MOVILIDAD } from './movilidad'
+import { AGILIDAD_ORIGINAL } from './originales/agilidad'
+import { COORDINACION_ORIGINAL } from './originales/coordinacion'
+import { EQUILIBRIO_ORIGINAL } from './originales/equilibrio'
+import { FLEXIBILIDAD_ORIGINAL } from './originales/flexibilidad'
+import { FUERZA_ORIGINAL } from './originales/fuerza'
+import { MOVILIDAD_ORIGINAL } from './originales/movilidad'
+import { RESISTENCIA_ORIGINAL } from './originales/resistencia'
+import { VELOCIDAD_ORIGINAL } from './originales/velocidad'
 import { RESISTENCIA } from './resistencia'
 import type { Ejercicio } from './tipos'
 import { VELOCIDAD } from './velocidad'
@@ -16,7 +24,14 @@ export type { Dosis, Ejercicio, MaterialNecesario, Nivel, Patron } from './tipos
 
 /** Para ampliar la biblioteca basta con añadir una ficha aquí y su animación en `movimiento/clips`. */
 export const EJERCICIOS: Ejercicio[] = [
-  ...VELOCIDAD, ...RESISTENCIA, ...FUERZA, ...FLEXIBILIDAD, ...MOVILIDAD, ...COORDINACION, ...AGILIDAD, ...EQUILIBRIO,
+  ...VELOCIDAD, ...VELOCIDAD_ORIGINAL,
+  ...RESISTENCIA, ...RESISTENCIA_ORIGINAL,
+  ...FUERZA, ...FUERZA_ORIGINAL,
+  ...FLEXIBILIDAD, ...FLEXIBILIDAD_ORIGINAL,
+  ...MOVILIDAD, ...MOVILIDAD_ORIGINAL,
+  ...COORDINACION, ...COORDINACION_ORIGINAL,
+  ...AGILIDAD, ...AGILIDAD_ORIGINAL,
+  ...EQUILIBRIO, ...EQUILIBRIO_ORIGINAL,
 ]
 
 export const EJ: ReadonlyMap<string, Ejercicio> = new Map(EJERCICIOS.map((e) => [e.id, e]))
