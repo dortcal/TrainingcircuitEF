@@ -34,7 +34,7 @@ export const AGILIDAD: Ejercicio[] = [
     seguridad: ['Dos metros entre las dos personas y espacio libre a los lados.'],
   }),
   ficha('vallas-frontal', {
-    nombre: 'Saltos de vallas bajas', capacidad: 'agilidad', tambien: ['fuerza'], sub: ['obstaculos', 'explosiva', 'recepcion'], patron: 'salto',
+    nombre: 'Saltos de vallas bajas', capacidad: 'agilidad', tambien: ['fuerza'], sub: ['obstaculos', 'explosiva', 'recepcion', 'pliometrica'], patron: 'salto',
     resumen: 'Superar varias vallas pequeñas saltando con los pies juntos.',
     objetivo: 'Encadenar saltos con caídas silenciosas.',
     inicio: 'De pie frente a la primera valla, pies a la anchura de la cadera.',
@@ -82,7 +82,7 @@ export const AGILIDAD: Ejercicio[] = [
     seguridad: ['Suelo limpio.', 'Si duele el hombro, cambia de ejercicio.'],
   }),
   ficha('patinador', {
-    nombre: 'Salto del patinador', capacidad: 'agilidad', tambien: ['equilibrio', 'fuerza'], sub: ['recepcion', 'explosiva', 'cambios-direccion'], patron: 'salto',
+    nombre: 'Salto del patinador', capacidad: 'agilidad', tambien: ['equilibrio', 'fuerza'], sub: ['recepcion', 'explosiva', 'cambios-direccion', 'pliometrica'], patron: 'salto',
     resumen: 'Saltar de lado de una pierna a la otra y frenar.',
     objetivo: 'Empujar y frenar en dirección lateral con una sola pierna.',
     inicio: 'De pie sobre una pierna, rodilla flexionada.',

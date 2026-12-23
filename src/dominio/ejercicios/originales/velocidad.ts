@@ -82,7 +82,7 @@ export const VELOCIDAD_ORIGINAL: Ejercicio[] = [
     seguridad: ['Suelo seco.', 'Una sola persona por círculo.'],
   }),
   ficha('zancadas-gacela', {
-    nombre: 'Zancadas de gacela', capacidad: 'velocidad', tambien: ['fuerza', 'coordinacion'], sub: ['aceleracion', 'velocidad-maxima'], patron: 'carrera',
+    nombre: 'Zancadas de gacela', capacidad: 'velocidad', tambien: ['fuerza', 'coordinacion'], sub: ['aceleracion', 'velocidad-maxima', 'pliometrica'], patron: 'carrera',
     resumen: 'Avanzar con saltos largos de un pie al otro, como si flotaras.',
     objetivo: 'Aprender a empujar más lejos en cada apoyo.',
     inicio: 'De pie, con unos pasos de trote.',

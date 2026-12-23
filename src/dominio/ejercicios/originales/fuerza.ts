@@ -226,7 +226,7 @@ export const FUERZA_ORIGINAL: Ejercicio[] = [
     seguridad: ['Suelo limpio y liso.', 'Para si molesta la zona lumbar.'],
   }),
   ficha('rana', {
-    nombre: 'Salto de la rana', capacidad: 'fuerza', tambien: ['agilidad'], sub: ['explosiva', 'autocargas'], patron: 'salto',
+    nombre: 'Salto de la rana', capacidad: 'fuerza', tambien: ['agilidad'], sub: ['explosiva', 'autocargas', 'pliometrica'], patron: 'salto',
     resumen: 'Desde cuclillas, con las manos en el suelo, saltar hacia delante y volver a cuclillas.',
     objetivo: 'Empujar fuerte con las piernas y caer sin ruido.',
     inicio: 'En cuclillas, manos en el suelo entre los pies.',

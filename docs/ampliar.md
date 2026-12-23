@@ -61,7 +61,7 @@ solo('sentadilla', 'yaiza', 3.4,                                   // quién la 
   { camara: { azimut: 48 }, poses: [0, 1.5] }),                    // punto de vista e imágenes para el PDF
 ```
 
-La segunda colección (1.1.0) está en `src/dominio/ejercicios/originales` y `src/movimiento/clips/originales`, con un archivo por capacidad.
+La segunda colección (1.1.0) está en `src/dominio/ejercicios/originales` y `src/movimiento/clips/originales`, con un archivo por capacidad. La pliometría (1.2.0) está en `pliometria.ts`, en las dos carpetas: su función `serie` enlaza saltos que empiezan y terminan de pie, y calcula el vuelo a partir de los apoyos.
 
 El material se anima en `utileria`: los balones pueden ir en manos, pies o rodillas (`vida`), y `mueve` lleva conos, aros y picas de un punto a otro o los sujeta a una mano, con giro (`voltea`). Una cuerda ondula con `onda`. Las opciones están en `src/movimiento/utileria.ts`.
 

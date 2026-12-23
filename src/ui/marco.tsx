@@ -8,7 +8,7 @@ import { Icono, Marca, type NombreIcono } from './iconos'
 interface Destino { ruta: string; pagina: string; tambien?: string[]; nombre: string; icono: NombreIcono; texto?: string }
 
 export const DESTINOS: Destino[] = [
-  { ruta: a('biblioteca'), pagina: 'biblioteca', tambien: ['ejercicio'], nombre: 'Biblioteca', icono: 'biblioteca', texto: '220 ejercicios con animación' },
+  { ruta: a('biblioteca'), pagina: 'biblioteca', tambien: ['ejercicio'], nombre: 'Biblioteca', icono: 'biblioteca', texto: '244 ejercicios con animación' },
   { ruta: a('capacidades'), pagina: 'capacidades', nombre: 'Capacidades', icono: 'capacidades', texto: 'Fuerza, resistencia, velocidad…' },
   { ruta: a('anatomia'), pagina: 'anatomia', nombre: 'Anatomía', icono: 'anatomia', texto: 'Qué músculo hace qué' },
   { ruta: a('ejemplos'), pagina: 'ejemplos', nombre: 'Ejemplos', icono: 'ejemplos', texto: 'Circuitos listos para cambiar' },

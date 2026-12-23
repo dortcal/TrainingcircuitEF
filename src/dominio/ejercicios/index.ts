@@ -16,6 +16,7 @@ import { FUERZA_ORIGINAL } from './originales/fuerza'
 import { MOVILIDAD_ORIGINAL } from './originales/movilidad'
 import { RESISTENCIA_ORIGINAL } from './originales/resistencia'
 import { VELOCIDAD_ORIGINAL } from './originales/velocidad'
+import { PLIOMETRIA } from './pliometria'
 import { RESISTENCIA } from './resistencia'
 import type { Ejercicio } from './tipos'
 import { VELOCIDAD } from './velocidad'
@@ -26,7 +27,7 @@ export type { Dosis, Ejercicio, MaterialNecesario, Nivel, Patron } from './tipos
 export const EJERCICIOS: Ejercicio[] = [
   ...VELOCIDAD, ...VELOCIDAD_ORIGINAL,
   ...RESISTENCIA, ...RESISTENCIA_ORIGINAL,
-  ...FUERZA, ...FUERZA_ORIGINAL,
+  ...FUERZA, ...PLIOMETRIA, ...FUERZA_ORIGINAL,
   ...FLEXIBILIDAD, ...FLEXIBILIDAD_ORIGINAL,
   ...MOVILIDAD, ...MOVILIDAD_ORIGINAL,
   ...COORDINACION, ...COORDINACION_ORIGINAL,

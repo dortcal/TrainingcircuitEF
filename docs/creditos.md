@@ -46,6 +46,13 @@ Sirvieron para buscar ideas y contrastar la seguridad. Las fichas y las animacio
 - Partner exercises. <https://greatist.com/fitness/35-kick-ass-partner-exercises>
 - Jump rope move descriptions, James Madison University. <https://www.cisat.jmu.edu/kin/ejc/pdfs/jump%20rope%20move%20descriptions.pdf>
 
+**Pliometría (1.2.0)**
+
+De la primera salen la dosis (de una a tres series de 6 a 10 repeticiones, dos días no seguidos por semana, con descanso amplio) y la progresión de menor a mayor intensidad. Ninguna de las dos fija una altura de caída para edad escolar: el tope de 35 cm es una decisión prudente de esta aplicación, igual que reservar para la ESO la caída desde el banco enlazada con otro salto.
+
+- Faigenbaum, A. D. y Chu, D. Plyometric training for children and adolescents. American College of Sports Medicine. <https://websites.umass.edu/bodyshop/files/2009/07/plyometrictrainingforchildrenand.pdf>
+- Revisión con metaanálisis sobre pliometría y salto en adolescentes (2023). *Scientific Reports*. <https://pmc.ncbi.nlm.nih.gov/articles/PMC10692103>
+
 **Biomecánica de las animaciones**
 
 - De Leva, P. (1996). Adjustments to Zatsiorsky-Seluyanov's segment inertia parameters. *Journal of Biomechanics, 29*(9), 1223-1230.

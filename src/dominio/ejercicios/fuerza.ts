@@ -34,7 +34,7 @@ export const FUERZA: Ejercicio[] = [
     seguridad: ['Orientación de peso: 1 kg en Primaria y 2 kg en ESO.', 'Recoge el balón del suelo doblando las piernas.'],
   }),
   ficha('sentadilla-salto', {
-    nombre: 'Sentadilla con salto', capacidad: 'fuerza', sub: ['explosiva', 'autocargas', 'excentrica'], patron: 'salto',
+    nombre: 'Sentadilla con salto', capacidad: 'fuerza', sub: ['explosiva', 'autocargas', 'excentrica', 'pliometrica'], patron: 'salto',
     resumen: 'Bajar, saltar con todo el cuerpo y caer sin hacer ruido.',
     objetivo: 'Producir fuerza deprisa al saltar y aprender a frenar la caída.',
     inicio: 'De pie, pies a la anchura de la cadera y brazos relajados.',
