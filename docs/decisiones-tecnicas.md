@@ -70,7 +70,7 @@ Cada animación es una lista corta de posturas («pies aquí, flexión de rodill
 
 Un control automático revisa cada animación: contacto con el suelo, apoyos que resbalan y límites de las articulaciones. No sustituye a mirarla.
 
-Las 220 animaciones ocupan unos 55 KB comprimidos. Se pueden corregir como texto, girar, ralentizar, congelar por fases y convertir en las imágenes del PDF.
+Las 244 animaciones ocupan unos 55 KB comprimidos. Se pueden corregir como texto, girar, ralentizar, congelar por fases y convertir en las imágenes del PDF.
 
 La misma figura tiene dos aspectos. En **Técnica** se ve a una persona con ropa deportiva. En **Músculos** aparece un modelo anatómico que se deforma con el mismo esqueleto. Los músculos se marcan en rojo si trabajan más, en ámbar si ayudan o sujetan y en azul claro si se estiran. Nunca dependen solo del color: siempre hay una lista con los nombres.
 

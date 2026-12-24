@@ -18,7 +18,7 @@ export const COORDINACION: Ejercicio[] = [
     seguridad: ['Deja más de un brazo de distancia con los demás.'],
   }),
   ficha('saltos-laterales-linea', {
-    nombre: 'Saltos laterales sobre una línea', capacidad: 'coordinacion', tambien: ['agilidad', 'fuerza'], sub: ['ritmica', 'segmentaria', 'pies-rapidos'], patron: 'salto',
+    nombre: 'Saltos laterales sobre una línea', capacidad: 'coordinacion', tambien: ['agilidad', 'fuerza'], sub: ['ritmica', 'segmentaria', 'pies-rapidos', 'pliometrica'], patron: 'salto',
     resumen: 'Saltar de un lado a otro de una línea con los pies juntos.',
     objetivo: 'Controlar los apoyos y el ritmo en una dirección lateral.',
     inicio: 'De pie a un lado de la línea, pies juntos.',

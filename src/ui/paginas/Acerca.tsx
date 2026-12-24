@@ -152,6 +152,7 @@ const Seguridad = () => (
   <Apartado id="seguridad">
     <ul className="acerca-lista">
       <li>La técnica va antes que la velocidad y que el número de repeticiones. No se buscan marcas ni cargas máximas.</li>
+      <li>La pliometría pide pocos saltos y buenos, al principio de la sesión y con descanso amplio. Primero se aprende a caer; enlazar una caída desde el banco (35 cm como máximo) con otro salto se reserva para la ESO.</li>
       <li>Si aparece dolor, mareo o falta de aire que no se pasa al parar, se deja el ejercicio y se avisa.</li>
       <li>Antes de empezar se revisan suelo, material y distancia entre estaciones: el plano avisa si dos se pisan.</li>
       <li>Quien tenga una indicación médica o una necesidad específica sigue la suya. Cada ficha propone adaptaciones, pero la decisión es del profesorado.</li>
@@ -195,7 +196,7 @@ const Creditos = () => (
     <p>{NOMBRE} se comparte con licencia <Fuera href={LICENCIA.url}>Creative Commons {LICENCIA.corta}</Fuera> ({LICENCIA.condiciones}): hay que citar la autoría, no se puede usar con fines comerciales y no se pueden difundir versiones modificadas. Los circuitos que cada equipo diseña son suyos.</p>
     <p>Los recursos de otras personas que aparecen a continuación conservan su propia licencia.</p>
     <h3>Personajes</h3>
-    <p>Cuerpo, esqueleto y zapatillas a partir de <Fuera href="https://www.makehumancommunity.org/">MakeHuman</Fuera> (CC0), con ropa, pelo, proporciones y movimientos propios. Las 220 animaciones se han creado para esta aplicación.</p>
+    <p>Cuerpo, esqueleto y zapatillas a partir de <Fuera href="https://www.makehumancommunity.org/">MakeHuman</Fuera> (CC0), con ropa, pelo, proporciones y movimientos propios. Las 244 animaciones se han creado para esta aplicación.</p>
     <h3>Musculatura</h3>
     <p>BodyParts3D, © The Database Center for Life Science licensed under <Fuera href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</Fuera>. <Fuera href="https://doi.org/10.1093/nar/gkn613">Mitsuhashi y otros, 2009</Fuera>, a través de Human Atlas y @dagno/anatomy-model.</p>
     <p>Cambios realizados: selección y agrupación de músculos, simplificación de las mallas, ajuste al cuerpo y a la postura de los personajes, y color. El dorsal ancho, el recto abdominal y el transverso son modelos didácticos propios.</p>

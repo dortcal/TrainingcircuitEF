@@ -5,7 +5,7 @@ export type CapacidadId = 'velocidad' | 'resistencia' | 'fuerza' | 'flexibilidad
 export type SubId =
   | 'reaccion' | 'gestual' | 'desplazamiento' | 'aceleracion' | 'velocidad-maxima' | 'cambios-direccion'
   | 'aerobica' | 'anaerobica' | 'continua' | 'intervalica' | 'circuitos'
-  | 'fuerza-maxima' | 'explosiva' | 'fuerza-resistencia' | 'concentrica' | 'excentrica' | 'isometrica' | 'autocargas'
+  | 'fuerza-maxima' | 'explosiva' | 'pliometrica' | 'fuerza-resistencia' | 'concentrica' | 'excentrica' | 'isometrica' | 'autocargas'
   | 'flex-activa' | 'flex-pasiva' | 'estatico'
   | 'articular' | 'dinamica' | 'control-amplitud'
   | 'segmentaria' | 'oculomanual' | 'ritmica' | 'con-otros'
@@ -120,6 +120,7 @@ export const CAPACIDADES: Capacidad[] = [
     sub: [
       { id: 'fuerza-maxima', nombre: 'Máxima (explicación)', texto: 'La mayor fuerza posible en un solo intento. Aquí se explica para entenderla, no para medirla: en clase no se usan cargas máximas. Empujar o tirar entre dos ayuda a comprenderla sin riesgo.' },
       { id: 'explosiva', nombre: 'Explosiva', texto: 'Producir fuerza muy deprisa, como en un salto o un lanzamiento.' },
+      { id: 'pliometrica', nombre: 'Pliometría', texto: 'Frenar y volver a empujar enseguida, como un muelle: el músculo se estira al caer y aprovecha ese estiramiento para saltar o empujar con más fuerza. Pide pocas repeticiones, buena caída y mucho descanso.' },
       { id: 'fuerza-resistencia', nombre: 'Fuerza resistencia', texto: 'Repetir o mantener un esfuerzo de fuerza sin perder la técnica. Es la más útil en los circuitos escolares.' },
       { id: 'concentrica', nombre: 'Contracción concéntrica', texto: 'El músculo se acorta mientras hace fuerza: subir en la sentadilla.' },
       { id: 'excentrica', nombre: 'Contracción excéntrica', texto: 'El músculo se alarga mientras frena: bajar despacio o caer de un salto.' },

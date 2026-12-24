@@ -66,7 +66,7 @@ export const AGILIDAD_ORIGINAL: Ejercicio[] = [
     seguridad: ['Calzado parecido y cordones atados.', 'Si alguien pisa, se para y se empieza de nuevo.'],
   }),
   ficha('saltos-cruz', {
-    nombre: 'Saltos en cruz', capacidad: 'agilidad', tambien: ['coordinacion', 'fuerza'], sub: ['pies-rapidos'], patron: 'salto',
+    nombre: 'Saltos en cruz', capacidad: 'agilidad', tambien: ['coordinacion', 'fuerza'], sub: ['pies-rapidos', 'pliometrica'], patron: 'salto',
     resumen: 'Saltar desde el centro de una cruz a sus cuatro puntas y volver siempre al centro.',
     objetivo: 'Cambiar de dirección con saltos cortos y precisos.',
     inicio: 'De pie en el centro de la cruz, pies juntos.',

@@ -26,6 +26,10 @@ const SEGUNDOS: Record<string, number> = {
   'conejo-banco': 2.4, 'cambia-pica': 5, 'mono-lateral': 1.8, 'saltos-cruz': 4, 'levanta-sin-manos': 4.5, croqueta: 6, 'sobre-bajo': 10,
   'oso-cangrejo': 3, 'salto-medio-giro': 4, 'patada-pasante': 1.6, 'dibuja-numeros': 4, 'gato-banco': 15, 'media-luna': 7,
   'balanza-pareja': 5.2, 'piedras-rio': 12, trono: 6, 'caida-banco': 8,
+  // Pliometría: incluye volver a colocarse, porque cada salto debe salir fresco
+  pogos: 1.2, 'termometro-saltos': 6, 'rebote-pared': 2.4, 'salto-estrella': 4, 'choque-palmas': 4, 'toca-marca': 5, 'salto-sentado': 5, 'salto-rodillas': 5,
+  'zancada-salto': 2.5, charcos: 12, 'zigzag-cuerda': 9, 'valla-lateral': 1.6, 'pata-coja-aros': 10, 'batida-valla': 10, 'triple-salto': 14, 'empuje-banco': 1.6,
+  'lateral-banco': 1.8, 'salto-banco': 6, 'salto-profundidad': 10, 'caida-largo': 12, 'flexion-despegue': 3.2, 'burpee-salto': 5, 'comba-doble': 3,
 }
 
 export const segundosPorRepeticion = (e: Ejercicio) => (SEGUNDOS[e.id] ?? 3.5) * (e.dosis.porLado ? 2 : 1)

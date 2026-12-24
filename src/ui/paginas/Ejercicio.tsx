@@ -65,7 +65,7 @@ function Hoja({ e }: { e: Ficha }) {
         </header>
 
         <dl className="datos">
-          <div><dt>Dosis orientativa</dt><dd>{textoDosis(e, 'primaria')} <small>en Primaria</small></dd><dd>{textoDosis(e, 'eso')} <small>en ESO</small></dd>{e.dosis.nota && <dd><small>{e.dosis.nota}</small></dd>}</div>
+          <div><dt>Dosis orientativa</dt>{!e.etapas[0].startsWith('eso') && <dd>{textoDosis(e, 'primaria')} <small>en Primaria</small></dd>}<dd>{textoDosis(e, 'eso')} <small>en ESO</small></dd>{e.dosis.nota && <dd><small>{e.dosis.nota}</small></dd>}</div>
           <div><dt>Material</dt>{material.length ? material.map((m) => <dd key={m.id} className="datos-material"><IconoMaterial id={m.id} />{m.n > 1 ? `${m.n} ${MAT[m.id].plural.toLowerCase()}` : MAT[m.id].nombre}{m.opcional ? <small>opcional</small> : null}</dd>) : <dd>Sin material</dd>}{pared && <dd className="datos-material"><IconoMaterial id="pared" />Pared libre</dd>}</div>
           <div><dt>Espacio por puesto</dt><dd>{String(e.espacio.largo).replace('.', ',')} × {String(e.espacio.ancho).replace('.', ',')} m</dd>{e.espacio.nota && <dd><small>{e.espacio.nota}</small></dd>}</div>
           <div><dt>Dificultad técnica</dt><dd>{NIVELES[e.nivel]}</dd></div>

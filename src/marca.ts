@@ -1,7 +1,7 @@
 /** Nombre provisional de la aplicación: se cambia solo aquí (y en `index.html` y `public/app.webmanifest`). */
 export const NOMBRE = 'TRAINING EF'
 export const LEMA = 'Laboratorio de entrenamiento'
-export const VERSION = '1.1.0'
+export const VERSION = '1.2.0'
 
 /** Autoría y licencia del contenido propio. Los recursos de terceros conservan la suya (`docs/creditos.md`). */
 export const AUTORIA = 'David OZC'
