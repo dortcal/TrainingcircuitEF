@@ -6,7 +6,7 @@ import { materialTexto, medidaDe, nombreDe, personasDe } from '../../dominio/cir
 import type { Circuito } from '../../dominio/circuitos/tipos'
 import { lista } from '../../nucleo/formato'
 import { usePantallaCompleta } from '../../nucleo/pantalla'
-import { a } from '../../nucleo/ruta'
+import { a, regresa } from '../../nucleo/ruta'
 import { BotonIcono, Capacidad } from '../controles'
 import { Escenario } from '../Escenario'
 import { cartel } from '../Figura'
@@ -42,7 +42,7 @@ export function Explica({ c }: { c: Circuito }) {
   return (
     <div className="sesion explica sobre-azul">
       <header className="sesion-barra">
-        <a className="boton-icono" href={a('sesion', c.id)} aria-label="Volver a la sesión" title="Volver a la sesión"><Icono nombre="cerrar" /></a>
+        <a className="boton-icono" href={a('sesion', c.id)} onClick={regresa(a('sesion', c.id))} aria-label="Volver a la sesión" title="Volver a la sesión"><Icono nombre="cerrar" /></a>
         <p className="sesion-titulo">{nombreDe(c)}</p>
         {completa && <BotonIcono icono="completa" texto={completa.completa ? 'Salir de pantalla completa' : 'Pantalla completa'} aria-pressed={completa.completa} onClick={completa.cambia} />}
       </header>
@@ -69,7 +69,7 @@ export function Explica({ c }: { c: Circuito }) {
         </ol>
         {i < n - 1
           ? <button type="button" className="boton boton-principal" aria-label="Siguiente" onClick={() => va(1)}><span>Siguiente</span><Icono nombre="derecha" /></button>
-          : <a className="boton boton-principal" href={a('sesion', c.id)} aria-label="Todo claro"><Icono nombre="silbato" /><span>Todo claro</span></a>}
+          : <a className="boton boton-principal" href={a('sesion', c.id)} onClick={regresa(a('sesion', c.id))} aria-label="Todo claro"><Icono nombre="silbato" /><span>Todo claro</span></a>}
       </footer>
     </div>
   )

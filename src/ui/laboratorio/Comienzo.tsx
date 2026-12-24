@@ -15,6 +15,7 @@ import { Contador, Opcion, Segmento } from '../controles'
 import { EligeMaterial } from '../Explorador'
 import { Icono, Marca } from '../iconos'
 import { Visor } from '../Visor'
+import { Volver } from '../Volver'
 import { Patron } from './Patron'
 
 const MUESTRA: Record<CapacidadId, string> = {
@@ -46,6 +47,7 @@ export function Comienzo({ consulta }: { consulta: URLSearchParams }) {
   return (
     <main id="contenido" tabIndex={-1} className="comienzo">
       <header className="lab-barra sobre-azul">
+        <Volver soloIcono />
         <a className="lab-inicio" href="#/" aria-label="Ir al inicio" title="Ir al inicio"><Marca /></a>
         <h1>Nuevo circuito</h1>
         <a className="boton boton-linea boton-pequeno" href={a('ejemplos')}>Partir de un ejemplo</a>

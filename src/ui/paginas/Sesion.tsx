@@ -13,7 +13,7 @@ import type { Ejercicio } from '../../dominio/ejercicios'
 import { useCircuitos } from '../../estado/circuitos'
 import { minutos } from '../../nucleo/formato'
 import { usePantallaCompleta, useDespierta } from '../../nucleo/pantalla'
-import { a } from '../../nucleo/ruta'
+import { a, regresa } from '../../nucleo/ruta'
 import { BotonIcono, clase, Dialogo } from '../controles'
 import { Escenario } from '../Escenario'
 import { Icono } from '../iconos'
@@ -100,7 +100,7 @@ function Dirige({ c }: { c: Circuito }) {
   return (
     <div ref={marco} className={clase('sesion sobre-azul', !empezada && 'sesion-previa', x.fin && 'sesion-fin')}>
       <header className="sesion-barra">
-        <a className="boton-icono" href={salidaDe(c)} aria-label="Salir de la sesión" title="Salir de la sesión"><Icono nombre="cerrar" /></a>
+        <a className="boton-icono" href={salidaDe(c)} onClick={regresa(salidaDe(c))} aria-label="Salir de la sesión" title="Salir de la sesión"><Icono nombre="cerrar" /></a>
         {empezada && !x.fin ? <h1 className="sesion-titulo">{nombreDe(c)}</h1> : <p className="sesion-titulo">{empezada ? nombreDe(c) : 'Dirigir la sesión'}</p>}
         {empezada && !x.fin && <p className="sesion-queda">Quedan <b className="cifra">{minutos(x.total)}</b></p>}
         <BotonIcono icono={mudo ? 'mudo' : 'sonido'} texto={mudo ? 'Activar los avisos' : 'Quitar los avisos'} aria-pressed={mudo} onClick={() => cambiaAviso(mudo ? ultimoAviso.current : 'nada')} />

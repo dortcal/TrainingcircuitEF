@@ -4,6 +4,7 @@ import { AUTORIA, LEMA, LICENCIA, NOMBRE } from '../marca'
 import { a, type Ruta } from '../nucleo/ruta'
 import { Avisos, clase, Dialogo } from './controles'
 import { Icono, Marca, type NombreIcono } from './iconos'
+import { Volver } from './Volver'
 
 interface Destino { ruta: string; pagina: string; tambien?: string[]; nombre: string; icono: NombreIcono; texto?: string }
 
@@ -38,6 +39,7 @@ export function Marco({ ruta, children }: { ruta: Ruta; children: ReactNode }) {
     <div className={clase('marco', azul && 'marco-azul sobre-azul')}>
       <a className="salta" href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Ir al contenido</a>
       <header className="barra">
+        {ruta.pagina !== '' && <Volver />}
         <a className="marca" href="#/" aria-label={`${NOMBRE}, ${LEMA}: inicio`}>
           <Marca />
           <span><b>{NOMBRE}</b> <small>{LEMA}</small></span>
