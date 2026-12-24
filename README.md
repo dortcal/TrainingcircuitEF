@@ -14,6 +14,7 @@ Funciona en el navegador, sin instalar nada, sin cuentas y sin conexión despué
 | **Ficha de ejercicio** | Animación con control de velocidad, fases y giro; músculos que trabajan más, que ayudan y que se estiran; técnica, errores, seguridad, variantes y adaptaciones. |
 | **Capacidades físicas** | Ocho capacidades explicadas para el alumnado, con sus tipos y ejemplos. |
 | **Anatomía muscular** | Figura en 3D que se gira y se toca. Cada músculo enseña dónde está, qué hace y en qué ejercicios trabaja. |
+| **Apuntes por cursos** | La teoría de los circuitos en ocho niveles, de 3.º de Primaria a 4.º de ESO, con preguntas de repaso y descarga en PDF. |
 | **Laboratorio** | Diseñar el circuito arrastrando ejercicios, colocarlo en la pista, revisarlo y presentarlo. Siete formatos de organización. |
 | **Circuitos de ejemplo** | 14 circuitos listos para usar o copiar, con las razones de su diseño y retos para cambiarlos. |
 | **Dirigir la sesión** | Reloj a pantalla completa con avisos, grupos, rotaciones y demostración de cada estación. |

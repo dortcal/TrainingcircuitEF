@@ -1,7 +1,7 @@
 {
   "name": "training-ef",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "description": "Laboratorio escolar para aprender capacidades físicas y diseñar circuitos de entrenamiento en Educación Física.",
   "scripts": {

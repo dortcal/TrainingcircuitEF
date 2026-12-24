@@ -9,6 +9,10 @@ import { AIRE, Escena, LABORATORIO, PISTA } from '../../src/escena/escena'
 import { Motor } from '../../src/escena/motor'
 import { CLIPS } from '../../src/movimiento/clips'
 import { auditar } from '../../src/movimiento/auditoria'
+import { piezaEn } from '../../src/escena/seleccion'
+import { MUSCULOS } from '../../src/dominio/musculos'
+import { MUSCULOS_DE } from '../../src/dominio/teoria/comun'
+import { POSES } from '../../src/movimiento/clips/poses'
 
 interface Toma { clip: string; tiempos?: number[]; n?: number; az?: number; el?: number; vista?: 'tecnica' | 'musculos'; aire?: boolean; principales?: string[]; secundarios?: string[]; estira?: string[]; carga?: [string, number][]; margen?: number; zoom?: number; mira?: [number, number, number]; k?: number }
 
@@ -111,4 +115,60 @@ function cartel(id: string, t: number, alto = 2.3, w = 512, h = 512) {
   x.drawImage(g, 0, 0, w, h)
   return p.toDataURL('image/webp', 0.84)
 }
-Object.assign(window, { cartel, instante, medir, pintar, clips: Object.keys(CLIPS), revisar: (ids: string[]) => ids.map((i) => auditar(CLIPS[i], horno)), listo: true })
+const SEGUNDO_TONO = new Set(['deltoides', 'manguito', 'dorsal', 'abdominal', 'triceps', 'antebrazo', 'gluteoMedio', 'aductores', 'gemelos', 'peroneos', 'cuello', 'romboides', 'erectores'])
+const LAMINA = { w: 720, h: 1440, x: 44, y: 96, ancho: 632, alto: 1292 }
+function posaLamina(az: number, resaltados: string[]) {
+  escena.cargar(POSES.anatomica)
+  escena.ambiente(AIRE)
+  for (const a of escena.actores) a.transicion(1), a.parpadeo(0), a.mirada(0, 0)
+  // con muchos músculos, dos tonos alternos separan cada uno de su vecino
+  const otro = resaltados.length > 9 ? resaltados.filter((id) => SEGUNDO_TONO.has(id)) : []
+  escena.papeles({ principales: resaltados.filter((id) => !otro.includes(id)), secundarios: otro, estira: [] })
+  escena.encuadrar(LAMINA.w / LAMINA.h, 1.03, az, 2)
+  escena.poner(0)
+  escena.colocarCamara()
+}
+/** Lámina muda del cuerpo, con los músculos de un curso en color. */
+function lamina(az: number, resaltados: string[]) {
+  const { w, h, x, y, ancho, alto } = LAMINA, f = 2
+  posaLamina(az, resaltados)
+  escena.dibuja(w * f, h * f, undefined, false)
+  const g = document.createElement('canvas')
+  g.width = w * f, g.height = h * f
+  motor.copia(g.getContext('2d')!, w * f, h * f)
+  const p = document.createElement('canvas')
+  p.width = ancho, p.height = alto
+  const c = p.getContext('2d')!
+  c.imageSmoothingQuality = 'high'
+  c.drawImage(g, x * f, y * f, ancho * f, alto * f, 0, 0, ancho, alto)
+  return p.toDataURL('image/webp', 0.84)
+}
+/** Para cada músculo, un punto bien dentro de su zona visible a cada lado, en partes del ancho y del alto de la lámina. */
+async function puntosLamina(az: number) {
+  const { w, h } = LAMINA, paso = 8
+  const parte = (x: number, y: number): [number, number] => [(x - LAMINA.x) / LAMINA.ancho, (y - LAMINA.y) / LAMINA.alto]
+  posaLamina(az, [])
+  const celdas: { id: string; x: number; y: number }[] = []
+  for (let y = paso / 2; y < h; y += paso) for (let x = paso / 2; x < w; x += paso) {
+    const id = await piezaEn(escena, x, y, w, h)
+    if (id) celdas.push({ id: id.split('.')[0], x, y })
+  }
+  const puntos: Record<string, [number, number][]> = {}
+  for (const { id } of MUSCULOS) {
+    const mias = celdas.filter((c) => c.id === id)
+    const l = [mias.filter((c) => c.x < w / 2), mias.filter((c) => c.x >= w / 2)].flatMap((m) => {
+      let mejor: [number, number] | null = null, nota = 3
+      for (const c of m) {
+        // cuántas celdas suyas la rodean, con más peso las cercanas
+        const n = m.reduce((s, o) => s + Math.max(0, 1 - Math.hypot(o.x - c.x, o.y - c.y) / 48), 0)
+        if (n > nota) nota = n, mejor = parte(c.x, c.y)
+      }
+      return mejor ? [mejor] : []
+    })
+    // los profundos no se ven: se señala el sitio donde están
+    const v = l.length ? null : escena.ancla(id, az)?.project(escena.camera)
+    puntos[id] = v ? [parte(((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h)] : l
+  }
+  return puntos
+}
+Object.assign(window, { cartel, lamina, puntosLamina, cursos: MUSCULOS_DE, instante, medir, pintar, clips: Object.keys(CLIPS), revisar: (ids: string[]) => ids.map((i) => auditar(CLIPS[i], horno)), listo: true })

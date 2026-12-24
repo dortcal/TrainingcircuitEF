@@ -19,7 +19,7 @@
   display: flex; gap: 4px;
   a {
     position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 12px;
-    font-weight: 620; font-size: 0.98rem; text-decoration: none; border-radius: 8px;
+    font-weight: 620; font-size: 0.98rem; text-decoration: none; border-radius: 8px; white-space: nowrap;
     svg { display: none; }
     /* la página actual pisa una línea pintada */
     &::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 4px; background: var(--pista); border-radius: 1px; scale: 0 1; transform-origin: left; transition: scale 0.25s var(--sale); }
@@ -39,6 +39,8 @@
 }
 
 @media (max-width: 1120px) { .marca small { display: none; } .barra-nav a { padding-inline: 9px; &::after { left: 9px; right: 9px; } } }
+/* Seis pantallas y dos botones en una fila: por debajo de este ancho se aprieta todo un poco. */
+@media (max-width: 1100px) { .barra { gap: 12px; padding-inline: 16px; } .barra-nav { gap: 0; a { padding-inline: 7px; font-size: 0.92rem; &::after { left: 7px; right: 7px; } } } .barra-crear { padding-inline: 14px; } }
 @media (max-width: 420px) { .barra { gap: 12px; } .volver { padding-right: 12px; } .marca { gap: 9px; b { font-size: 1rem; } } }
 
 /* Con «Volver» en la barra, si falta sitio basta con el símbolo de la marca. */

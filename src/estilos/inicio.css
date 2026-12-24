@@ -1,5 +1,15 @@
 /* La franja de autoría se ve sin desplazar la página; en pantallas muy bajas queda debajo. */
-:root { --autoria: 4.6rem; }
+:root { --autoria: 4.6rem; --repasa: 3.6rem; }
+/* Entrada directa a los apuntes de cada curso. */
+.repasa {
+  flex: none; min-height: var(--repasa); padding: 4px var(--borde); display: flex; align-items: center; justify-content: center; gap: 4px clamp(16px, 3vw, 44px);
+  background: var(--pista-honda); color: var(--cal);
+  > a { display: flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; b { font-family: var(--rotulo); font-stretch: 112%; font-weight: 780; font-size: 1.05rem; } &:hover b { text-decoration: underline; text-underline-offset: 4px; } }
+  ul { display: flex; align-items: center; gap: 2px; font-weight: 600; }
+  li:last-child { padding-left: 6px; color: #dfe8ff; }
+  li a { display: grid; place-items: center; min-width: 48px; height: 48px; border-radius: 8px; text-decoration: none; font-family: var(--rotulo); font-stretch: 112%; font-weight: 800; font-size: 1.12rem; &:hover { background: var(--pista-alta); } }
+}
+@media (max-width: 820px) { .repasa ul { display: none; } }
 .autoria {
   flex: none; min-height: var(--autoria); padding: 10px var(--borde); display: flex; align-items: center; justify-content: center; gap: 10px 20px;
   background: var(--tinta); color: #dfe8ff; font-size: 0.92rem; line-height: 1.4;
@@ -9,7 +19,7 @@
 }
 /* La página decide dónde va cada cosa; la escena la pinta debajo, sobre la pista. */
 .portada {
-  position: relative; flex: 1; min-height: calc(100svh - var(--muelle) - var(--autoria) - env(safe-area-inset-bottom));
+  position: relative; flex: 1; min-height: calc(100svh - var(--muelle) - var(--autoria) - var(--repasa) - env(safe-area-inset-bottom));
   display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; isolation: isolate;
   grid-template-rows: calc(var(--barra) * 0.94) minmax(0, 1fr) auto minmax(0, 1.06fr) 16px; padding: 0 clamp(8px, 4vw, 90px);
   background: linear-gradient(#3a6bf0, var(--pista) 62%);

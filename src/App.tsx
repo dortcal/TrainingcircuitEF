@@ -15,6 +15,7 @@ const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina
   biblioteca: { titulo: 'Biblioteca', vista: lazy(() => import('./ui/paginas/Biblioteca')) },
   capacidades: { titulo: 'Capacidades físicas', vista: lazy(() => import('./ui/paginas/Capacidades')) },
   anatomia: { titulo: 'Anatomía muscular', vista: lazy(() => import('./ui/paginas/Anatomia')) },
+  apuntes: { titulo: 'Apuntes por cursos', vista: lazy(() => import('./ui/paginas/Apuntes')) },
   ejemplos: { titulo: 'Circuitos de ejemplo', vista: lazy(() => import('./ui/paginas/Ejemplos')) },
   circuitos: { titulo: 'Mis circuitos', vista: lazy(() => import('./ui/paginas/Circuitos')) },
   compartir: { titulo: 'Circuito compartido', vista: lazy(() => import('./ui/paginas/Compartido')) },

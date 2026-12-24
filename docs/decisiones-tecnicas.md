@@ -35,6 +35,7 @@ src/
     capacidades, etapas, materiales, musculos
     ejercicios/   Fichas, una lista por capacidad.
     circuitos/    Modelo, operaciones, cálculo de tiempos, colocación en pista, análisis, ejemplos y sesión.
+    teoria/       Apuntes: un archivo por curso, con temas hechos de bloques.
     evaluacion/   Contratos para las futuras rúbricas y referencias curriculares comprobadas.
   movimiento/     Animaciones descritas con posturas y el motor que las convierte en movimiento.
   escena/         Dibujo en 3D: figura, ropa, músculos, material deportivo, cámara y portada.
@@ -126,6 +127,8 @@ Los porcentajes de capacidades proceden de una regla sencilla: el 70 % del tiemp
 ## 8. Exportación
 
 El PDF se dibuja en el navegador con tipografías propias y texto seleccionable. Cada sección es un módulo independiente en `src/pdf`: portada, resumen, estaciones, preparación de la presentación y carteles. La sección de evaluación ya existe y aparecerá sola en cuanto haya rúbricas registradas.
+
+Los apuntes tienen su propio documento, `src/pdf/apuntes.ts`. La pantalla y el PDF leen los mismos datos, así que un texto se corrige una sola vez. Las láminas de músculos son imágenes fijas de `public/teoria`; los nombres y sus líneas se dibujan encima desde `src/dominio/teoria/lamina.ts`, y por eso se ven aunque el equipo no tenga 3D.
 
 ## 9. Sin conexión y actualizaciones
 

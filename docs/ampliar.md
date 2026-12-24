@@ -117,6 +117,12 @@ Solo si hace falta añadir o cambiar un campo que se guarda:
 3. No modificar nunca un paso ya publicado.
 4. Añadir a las pruebas un circuito guardado con la versión anterior.
 
+## Cambiar los apuntes
+
+Cada curso es un archivo de `src/dominio/teoria`, por ejemplo `eso-4.ts`. Un tema tiene título, idea principal, bloques y preguntas de repaso con su respuesta. Los bloques (texto, lista, términos, tabla, ejercicios, músculos, parejas, formatos y ritmos) están descritos en `tipos.ts`, y la pantalla y el PDF los dibujan solos.
+
+Los músculos de cada curso están en `comun.ts`. Si cambian, hay que regenerar las láminas. `npm test` avisa si falta una, si un ejercicio no corresponde a la etapa o si un texto lleva un signo que el PDF no sabe escribir.
+
 ## Cambiar el nombre
 
 El nombre provisional está en `src/marca.ts`, `index.html` y `public/app.webmanifest`.
@@ -128,5 +134,6 @@ Solo hace falta si cambian los originales.
 | Recurso | Orden |
 | --- | --- |
 | Iconos | `node herramientas/taller/iconos.mjs` |
+| Láminas de los apuntes | `node herramientas/taller/laminas.mjs`, con el servidor del taller en marcha |
 | Tipografías del PDF | `pip install fonttools brotli && python herramientas/fuentes/exportar.py` |
 | Figura en 3D | `python exportar.py <mpfb2> <BodyParts3D/model> <makehuman-data/proxies> <salida.bin>`, dentro de `herramientas/figura` |

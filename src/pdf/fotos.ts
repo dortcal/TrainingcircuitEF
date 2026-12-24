@@ -2,6 +2,7 @@
 import type { Circuito } from '../dominio/circuitos/tipos'
 import { cargaPiezas } from '../dominio/circuitos/calculo'
 import type { Ejercicio } from '../dominio/ejercicios'
+import type { MusculoId } from '../dominio/musculos'
 import { Estudio } from '../escena/estudio'
 import { Vista } from '../escena/vista'
 import type { Clip } from '../movimiento/clip'
@@ -98,6 +99,12 @@ export class Fotos {
     this.musculos.ajusta({ papeles: { principales: e.principales, secundarios: e.secundarios, estira: e.estira } })
     await this.musculos.muestra(CLIPS[e.id])
     return { url: this.revela(this.musculos, t, w, h, fondo, 14, { margen: 1.12 }), alias: `m-${e.id}-${w}` }
+  }
+  /** Quién tira y quién cede en un movimiento, con los mismos colores que en pantalla. */
+  async pareja(id: string, t: number, tiran: MusculoId[], ceden: MusculoId[], margen: number, fondo: string): Promise<Foto> {
+    this.musculos.ajusta({ papeles: { principales: tiran, secundarios: [], estira: ceden } })
+    await this.musculos.muestra(CLIPS[id])
+    return { url: this.revela(this.musculos, t, 420, 420, fondo, 0, { margen }), alias: `par-${id}-${tiran}` }
   }
   async carga(c: Circuito, az: number, w: number, h: number, fondo: string): Promise<Foto> {
     const pose: Clip = POSES.anatomica

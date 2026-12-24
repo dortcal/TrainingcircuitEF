@@ -87,6 +87,8 @@ const Aula = () => (
     <h3>Papeles para quien dirige</h3>
     <p>Repartirlos evita que una sola persona lo haga todo. Conviene rotarlos en cada sesión.</p>
     <ul className="acerca-lista">{PAPELES.map(([n, t]) => <li key={n}><b>{n}:</b> {t}</li>)}</ul>
+    <h3>Para estudiar y preparar pruebas</h3>
+    <p>Los <a className="enlace" href={a('apuntes')}>apuntes por cursos</a> explican la teoría de los circuitos, desde 3.º de Primaria hasta 4.º de ESO. Se leen en pantalla o se descargan en PDF, y cada tema termina con preguntas de repaso con respuesta. El reparto por cursos es una propuesta didáctica propia: el currículo se organiza por ciclos o por cursos según la etapa, y conviene ajustarla a la programación del centro.</p>
     <h3>Para evaluar</h3>
     <p>Esta versión no califica ni guarda datos del alumnado. Sí deja evidencias: el circuito, las razones que el equipo escribe en la revisión y sus observaciones finales, que se pueden guardar en PDF. El lugar para la autoevaluación, la coevaluación y la evaluación docente está preparado, a falta de rúbricas validadas por el profesorado.</p>
   </Apartado>
