@@ -19,6 +19,7 @@ const PAGINAS: Record<string, { titulo: string; vista: ComponentType<PropsPagina
   ejemplos: { titulo: 'Circuitos de ejemplo', vista: lazy(() => import('./ui/paginas/Ejemplos')) },
   circuitos: { titulo: 'Mis circuitos', vista: lazy(() => import('./ui/paginas/Circuitos')) },
   compartir: { titulo: 'Circuito compartido', vista: lazy(() => import('./ui/paginas/Compartido')) },
+  docente: { titulo: 'Zona docente', vista: lazy(() => import('./ui/paginas/Docente')) },
   acerca: { titulo: 'Para docentes', vista: lazy(() => import('./ui/paginas/Acerca')) },
   laboratorio: { titulo: 'Laboratorio de circuitos', vista: lazy(() => import('./ui/paginas/Laboratorio')) },
   sesion: { titulo: 'Dirigir la sesión', vista: lazy(() => import('./ui/paginas/Sesion')) },

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 1.3.0, 24 de diciembre de 2026: apuntes por cursos, en pantalla y en PDF. En <https://educadozc.es/trainingef/> está publicada la 1.2.0.
+Versión 1.4.0, 24 de diciembre de 2026: exámenes tipo test por cursos, corregidos con la cámara, y apuntes de teoría en pantalla y en PDF. En <https://educadozc.es/trainingef/> está publicada la 1.2.0.
 
 ## Terminado
 
@@ -12,6 +12,7 @@ Versión 1.3.0, 24 de diciembre de 2026: apuntes por cursos, en pantalla y en PD
 - [x] Análisis razonado, con propuestas que se aplican con un toque y espacio para justificar decisiones.
 - [x] 14 circuitos de ejemplo, que se usan tal cual o se copian.
 - [x] Apuntes de teoría para ocho cursos, de 3.º de Primaria a 4.º de ESO, con láminas rotuladas, preguntas de repaso y PDF.
+- [x] Zona docente con contraseña: exámenes tipo test por curso en dos modelos, hojas de respuestas, plantilla, corrección con la cámara o con fotos, notas y análisis por pregunta.
 - [x] Currículo de Educación Física de Canarias citado literalmente, de 2.º ciclo de Primaria a 4.º de ESO.
 - [x] Guardado automático, papelera, archivo, enlace y código QR.
 - [x] Presentación y dirección de la sesión con reloj, avisos y rotaciones.
@@ -27,6 +28,8 @@ Por orden de importancia.
 
 - [ ] **Revisión docente de las fichas.** Los contenidos están redactados con criterio técnico y fuentes generales, pero nadie de Educación Física los ha revisado uno a uno. Conviene hacerlo antes de usarlos con alumnado, empezando por seguridad, etapa recomendada y dosis.
 - [ ] **Revisión docente de los apuntes.** El reparto por cursos se ha contrastado con los Decretos 211/2022 y 30/2023, que no concretan qué músculos, tipos de circuito o descansos corresponden a cada curso: ese detalle es una propuesta propia.
+- [ ] **Revisión docente del banco de exámenes.** Son 303 preguntas escritas y las que salen de las láminas y los ejercicios. Proceden de los apuntes, así que dependen de su revisión.
+- [ ] **Corrección con hojas de verdad.** El lector se ha probado con más de cien imágenes simuladas a partir de los PDF (torcidas, curvadas, con sombra, a lápiz y a bolígrafo) y con una cámara simulada. Falta imprimir, marcar y pasar un grupo real antes de poner notas con él.
 - [ ] **Prueba en equipos reales del centro.** El 3D solo se ha probado con un procesador sin tarjeta gráfica. Falta ver la fluidez en una pizarra, una tableta y un portátil del aula.
 - [ ] **Enseñanzas mínimas estatales de ESO.** No se pudo leer el texto del Real Decreto 217/2022.
 - [ ] **Rúbricas** de autoevaluación, coevaluación y evaluación docente. La estructura y su sección en el PDF están preparadas; el contenido debe validarlo el profesorado.
@@ -34,7 +37,6 @@ Por orden de importancia.
 
 ## Ideas para más adelante
 
-- Generador de exámenes tipo test a partir de los apuntes de cada curso.
 - Prueba de tiempo de reacción y juego de ritmo dentro de la biblioteca.
 - Más ejercicios con alternativas en silla de ruedas, con animación propia.
 - Compartir circuitos dentro de un centro, con un espacio común. Exige servidor, cuentas y una decisión sobre protección de datos.
@@ -46,4 +48,7 @@ Por orden de importancia.
 - El mapa muscular y los porcentajes son estimaciones didácticas, no mediciones.
 - Tres modelos de músculos (dorsal ancho, recto abdominal y transverso) son didácticos y no proceden de un atlas anatómico.
 - Las adaptaciones para otras necesidades están escritas, pero no animadas.
+- Los exámenes y las notas también viven en el navegador. Safari puede borrar los datos de una web que lleva días sin abrirse: hay que guardar copia después de corregir.
+- La zona docente protege con cifrado, no con un servidor: aguanta tanto como la contraseña. Véase [Decisiones técnicas](decisiones-tecnicas.md#11-zona-docente-y-exámenes).
+- La hoja de respuestas admite hasta 40 preguntas y números de lista del 1 al 39.
 - Hace falta un navegador de finales de 2022 o posterior.

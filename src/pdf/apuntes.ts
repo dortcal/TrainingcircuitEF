@@ -1,5 +1,4 @@
 /** Los apuntes de un curso en papel: portada, temas, preguntas de repaso y, al final, las respuestas. */
-import { encode } from 'uqr'
 import { CAP } from '../dominio/capacidades'
 import { EJ } from '../dominio/ejercicios'
 import { MUS } from '../dominio/musculos'
@@ -10,6 +9,8 @@ import TIEMPOS from '../movimiento/carteles.json'
 import { lista } from '../nucleo/formato'
 import { cartel, type Foto, Fotos, SUELO_CARTEL } from './fotos'
 import { CAL, CLARO, Hoja, limpia, mezcla, NOCHE, PISTA, SUAVE, TINTA } from './hoja'
+import { lamina } from './lamina'
+import { qr } from './qr'
 
 const X = 16
 const W = 178
@@ -105,21 +106,8 @@ async function figuras(h: Hoja, b: De<'ejercicios'>) {
   })
 }
 
-/** El dibujo del cuerpo, sin fondo, listo para el papel. */
-async function lamina(url: string): Promise<Foto> {
-  const i = new Image()
-  i.src = url
-  await i.decode()
-  const l = document.createElement('canvas')
-  l.width = i.naturalWidth, l.height = i.naturalHeight
-  const x = l.getContext('2d')!
-  x.fillStyle = CLARO
-  x.fillRect(0, 0, l.width, l.height)
-  x.drawImage(i, 0, 0)
-  return { url: l.toDataURL('image/jpeg', 0.9), alias: url }
-}
 async function musculos(h: Hoja, b: De<'musculos'>) {
-  const caras = await Promise.all(CARAS.map(async (c) => ({ ...c, foto: await lamina(imagenDe(b.ids, c.id)!), l: rotulos(b.ids, c.id, 0.085) })))
+  const caras = await Promise.all(CARAS.map(async (c) => ({ ...c, foto: await lamina(imagenDe(b.ids, c.id)!, CLARO), l: rotulos(b.ids, c.id, 0.085) })))
   const alto = 97
   const ancho = alto * PROPORCION
   junto(h, () => {
@@ -198,13 +186,6 @@ function ritmos(h: Hoja, b: De<'ritmos'>) {
 }
 
 // ---------------------------------------------------------------- portada y cierre
-
-function qr(h: Hoja, t: string, x: number, y: number, lado: number) {
-  const { data, size } = encode(t, { border: 0, ecc: 'M' })
-  h.caja(x - 3, y - 3, lado + 6, lado + 6, '#ffffff', 1.5)
-  const m = lado / size
-  data.forEach((f, j) => f.forEach((v, i) => v && h.caja(x + i * m, y + j * m, m + 0.02, m + 0.02, NOCHE)))
-}
 
 async function portada(h: Hoja, c: Curso) {
   const suave = mezcla(PISTA, CAL, 0.78)

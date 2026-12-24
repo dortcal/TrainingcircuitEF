@@ -90,8 +90,9 @@ const Aula = () => (
     <ul className="acerca-lista">{PAPELES.map(([n, t]) => <li key={n}><b>{n}:</b> {t}</li>)}</ul>
     <h3>Para estudiar y preparar pruebas</h3>
     <p>Los <a className="enlace" href={a('apuntes')}>apuntes por cursos</a> explican la teoría de los circuitos, desde 3.º de Primaria hasta 4.º de ESO. Se leen en pantalla o se descargan en PDF, y cada tema termina con preguntas de repaso con respuesta. El reparto por cursos es una propuesta didáctica propia, contrastada con el currículo de Canarias. La norma no dice qué músculos, tipos de circuito o tiempos de descanso corresponden a cada curso, y en Primaria se organiza por ciclos: conviene ajustar ese detalle a la programación del centro.</p>
+    <p>La <a className="enlace" href={a('docente')}>zona docente</a> prepara exámenes tipo test con esos contenidos y los corrige con la cámara. Se abre con contraseña.</p>
     <h3>Para evaluar</h3>
-    <p>Esta versión no califica ni guarda datos del alumnado. Sí deja evidencias: el circuito, las razones que el equipo escribe en la revisión y sus observaciones finales, que se pueden guardar en PDF. El lugar para la autoevaluación, la coevaluación y la evaluación docente está preparado, a falta de rúbricas validadas por el profesorado.</p>
+    <p>Lo que usa el alumnado no califica ni guarda datos personales. Sí deja evidencias: el circuito, las razones que el equipo escribe en la revisión y sus observaciones finales, que se pueden guardar en PDF. El lugar para la autoevaluación, la coevaluación y la evaluación docente está preparado, a falta de rúbricas validadas por el profesorado.</p>
   </Apartado>
 )
 
@@ -192,6 +193,7 @@ const Privacidad = () => (
       <li>No hay cuentas, anuncios ni herramientas de seguimiento.</li>
       <li>Los circuitos se guardan solo en el navegador del dispositivo. Si se borran los datos del navegador, se pierden: conviene guardar una copia en un archivo desde <a className="enlace" href={a('circuitos')}>Mis circuitos</a>.</li>
       <li>Al compartir, el circuito viaja dentro del enlace o del código QR. No se sube a ningún servidor.</li>
+      <li>En la zona docente, las imágenes de la cámara se leen en el propio dispositivo y se descartan: no se guardan ni se envían. De cada hoja quedan el número de lista y las respuestas, cifrados y sin nombres.</li>
       <li>Para el nombre del equipo basta un nombre inventado. Es mejor no escribir apellidos ni otros datos personales.</li>
     </ul>
   </Apartado>

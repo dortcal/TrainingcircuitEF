@@ -6,7 +6,7 @@ import { Icono } from './iconos'
 const ADONDE: Record<string, string> = {
   '': 'al inicio', biblioteca: 'a la biblioteca', ejercicio: 'al ejercicio anterior', capacidades: 'a las capacidades', anatomia: 'a la anatomía',
   ejemplos: 'a los ejemplos', circuitos: 'a mis circuitos', compartir: 'al circuito compartido', acerca: 'a la página para docentes',
-  laboratorio: 'al laboratorio', sesion: 'a la sesión',
+  laboratorio: 'al laboratorio', sesion: 'a la sesión', docente: 'a la zona docente',
 }
 
 export function Volver({ soloIcono }: { soloIcono?: boolean }) {
