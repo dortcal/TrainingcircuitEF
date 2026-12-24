@@ -12,6 +12,8 @@ export interface ReferenciaCurricular {
   /** Identificador de la norma en `NORMAS`, que lleva la fuente y la fecha de consulta. */
   norma: string
   etapa: EtapaId
+  /** Curso, cuando la norma no se organiza por ciclos. */
+  curso?: string
   tipo: 'criterio' | 'saber'
   /** Código del criterio o bloque de saberes, tal como figura en la norma. */
   codigo: string

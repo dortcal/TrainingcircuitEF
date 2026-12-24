@@ -117,7 +117,7 @@ export const ESO_2: Curso = {
       ),
     },
     {
-      id: 'sesion', titulo: 'Calentamiento e intensidad',
+      id: 'sesion', titulo: 'Calentamiento, pulso y vuelta a la calma',
       idea: 'El calentamiento específico prepara justo lo que se va a hacer después.',
       bloques: [
         terminos('Dos partes',
@@ -125,10 +125,14 @@ export const ESO_2: Curso = {
           ['Específico', 'Usa los gestos y los músculos de la actividad que viene.']),
         lista('Qué consigue', 'Sube la temperatura de los músculos.', 'Aumenta poco a poco el pulso y la respiración.', 'Mejora la atención y la coordinación.', 'Prepara las articulaciones para moverse.'),
         pasos('Controla tu pulso', 'Tómalo en reposo.', 'Tómalo justo al terminar el esfuerzo: 15 segundos por 4.', 'Tómalo un minuto después. Si baja rápido, te recuperas bien.'),
+        terminos('Vuelta a la calma',
+          ['Qué se hace', 'De 5 a 10 minutos: caminar, respirar despacio y estirar con suavidad lo que más ha trabajado.'],
+          ['Qué consigue', 'El pulso y la respiración bajan poco a poco y evitas el mareo de parar de golpe.']),
         ojo('Dos personas con el mismo pulso pueden sentir esfuerzos distintos. Compara tus datos solo con los tuyos.'),
       ],
       repaso: repaso(
         ['Vas a hacer un circuito de saltos. Pon un ejemplo de calentamiento específico.', 'Saltos suaves y de poca altura, cuidando la caída.'],
+        ['¿Por qué no conviene parar de golpe después de un esfuerzo intenso?', 'Porque puedes marearte. Es mejor bajar el ritmo poco a poco.'],
         ['¿Para qué se toma el pulso un minuto después?', 'Para ver cómo te recuperas.'],
       ),
     },

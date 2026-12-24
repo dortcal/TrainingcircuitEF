@@ -109,7 +109,7 @@ export const ESO_1: Curso = {
       ),
     },
     {
-      id: 'sesion', titulo: 'Calentamiento, intensidad y postura',
+      id: 'sesion', titulo: 'Calentamiento, intensidad y vuelta a la calma',
       idea: 'Un buen calentamiento va de lo general a lo específico y de lo suave a lo intenso.',
       bloques: [
         pasos('Calentamiento general', 'Movilidad articular, de forma ordenada: de los tobillos al cuello o al revés.', 'Activación: carrera suave o juegos que suban el pulso poco a poco.', 'Estiramientos dinámicos, en movimiento.', 'Gestos parecidos a los de la parte principal.'),
@@ -117,12 +117,13 @@ export const ESO_1: Curso = {
           ['Suave', 'Hablas o cantas sin dificultad', 'De 1 a 4'],
           ['Moderada', 'Hablas, pero no podrías cantar', '5 o 6'],
           ['Vigorosa', 'Solo palabras sueltas', '7 u 8']),
+        pasos('Vuelta a la calma', 'Baja el ritmo poco a poco: trote suave y después caminar.', 'Respira de forma lenta y profunda.', 'Estira con suavidad los músculos que más han trabajado, sin dolor.'),
         lista('Postura al hacer fuerza', 'Pies firmes y repartiendo el peso.', 'Rodillas en la dirección de los pies.', 'Espalda en su posición natural y abdomen activo.', 'Respira: suelta el aire en la parte más difícil.'),
       ],
       repaso: repaso(
         ['¿Qué estiramientos convienen al calentar?', 'Los dinámicos, en movimiento.'],
+        ['¿Para qué sirve la vuelta a la calma?', 'Para pasar poco a poco del esfuerzo al reposo.'],
         ['Puedes hablar, pero no cantar. ¿Qué intensidad es?', 'Moderada.'],
-        ['¿Cuándo se suelta el aire al hacer fuerza?', 'En la parte más difícil del movimiento.'],
       ),
     },
   ],

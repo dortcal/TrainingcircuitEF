@@ -103,10 +103,12 @@ export const PRIMARIA_6: Curso = {
       bloques: [
         lista('Tres formas de medir el esfuerzo', 'El pulso: latidos en 15 segundos por 4.', 'La prueba del habla: si dices frases enteras, el esfuerzo es moderado.', 'La escala de 0 a 10: 0 es reposo y 10, lo máximo que puedas imaginar.'),
         lista('Partes de la sesión', 'Calentamiento: movilidad, actividad suave y gestos parecidos a los del circuito.', 'Parte principal: el circuito.', 'Vuelta a la calma: caminar, respirar y estirar.'),
+        pasos('Si alguien se hace daño', 'Para la actividad y aleja el peligro.', 'Avisa a una persona adulta.', 'Quédate cerca y no muevas a quien se ha caído.'),
         ojo('Dolor, mareo o falta de aire que no se pasa: para y avisa.'),
       ],
       repaso: repaso(
         ['¿Cuáles son las tres partes de una sesión?', 'Calentamiento, parte principal y vuelta a la calma.'],
+        ['Alguien se cae y le duele mucho el tobillo. ¿Qué haces?', 'Paro la actividad, aviso a una persona adulta y me quedo cerca sin moverle.'],
         ['Cuentas 35 latidos en 15 segundos. ¿Cuál es tu pulso?', '140 pulsaciones por minuto.'],
       ),
     },

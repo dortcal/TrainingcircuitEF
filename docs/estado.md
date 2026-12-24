@@ -12,6 +12,7 @@ Versión 1.3.0, 24 de diciembre de 2026: apuntes por cursos, en pantalla y en PD
 - [x] Análisis razonado, con propuestas que se aplican con un toque y espacio para justificar decisiones.
 - [x] 14 circuitos de ejemplo, que se usan tal cual o se copian.
 - [x] Apuntes de teoría para ocho cursos, de 3.º de Primaria a 4.º de ESO, con láminas rotuladas, preguntas de repaso y PDF.
+- [x] Currículo de Educación Física de Canarias citado literalmente, de 2.º ciclo de Primaria a 4.º de ESO.
 - [x] Guardado automático, papelera, archivo, enlace y código QR.
 - [x] Presentación y dirección de la sesión con reloj, avisos y rotaciones.
 - [x] PDF del circuito y carteles para la pista.
@@ -25,10 +26,9 @@ Versión 1.3.0, 24 de diciembre de 2026: apuntes por cursos, en pantalla y en PD
 Por orden de importancia.
 
 - [ ] **Revisión docente de las fichas.** Los contenidos están redactados con criterio técnico y fuentes generales, pero nadie de Educación Física los ha revisado uno a uno. Conviene hacerlo antes de usarlos con alumnado, empezando por seguridad, etapa recomendada y dosis.
-- [ ] **Revisión docente de los apuntes.** El reparto de contenidos por cursos es una propuesta propia. No se ha contrastado con el texto del currículo de Canarias ni con el de ESO, porque no se han podido leer.
+- [ ] **Revisión docente de los apuntes.** El reparto por cursos se ha contrastado con los Decretos 211/2022 y 30/2023, que no concretan qué músculos, tipos de circuito o descansos corresponden a cada curso: ese detalle es una propuesta propia.
 - [ ] **Prueba en equipos reales del centro.** El 3D solo se ha probado con un procesador sin tarjeta gráfica. Falta ver la fluidez en una pizarra, una tableta y un portátil del aula.
-- [ ] **Criterios de Educación Física de Canarias.** No se pudo leer el anexo de los Decretos 211/2022 y 30/2023. La aplicación cita solo las enseñanzas mínimas estatales de Primaria y dice qué falta.
-- [ ] **Criterios de ESO.** Tampoco se pudo leer el texto del Real Decreto 217/2022.
+- [ ] **Enseñanzas mínimas estatales de ESO.** No se pudo leer el texto del Real Decreto 217/2022.
 - [ ] **Rúbricas** de autoevaluación, coevaluación y evaluación docente. La estructura y su sección en el PDF están preparadas; el contenido debe validarlo el profesorado.
 - [ ] **Nombre definitivo.** Se cambia en tres archivos, indicados en [Ampliar los contenidos](ampliar.md).
 
