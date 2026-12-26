@@ -62,9 +62,9 @@ De la primera salen la dosis (de una a tres series de 6 a 10 repeticiones, dos d
 | Norma | Qué se ha comprobado |
 | --- | --- |
 | [Real Decreto 157/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296), Primaria | Texto de Educación Física leído. Es el que se cita en la aplicación. |
-| [Decreto 211/2022](https://www.gobiernodecanarias.org/boc/2022/231/001.html), Primaria en Canarias | Título y fecha. El anexo de Educación Física no se ha podido leer. |
+| [Decreto 211/2022](https://www.gobiernodecanarias.org/boc/2022/231/001.html), Primaria en Canarias | Criterios y saberes de Educación Física de 2.º y 3.er ciclo, citados literalmente. |
 | [Real Decreto 217/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975), ESO | Título y fecha. El texto de Educación Física no se ha podido leer. |
-| [Decreto 30/2023](https://www.gobiernodecanarias.org/boc/2023/058/001.html), ESO y Bachillerato en Canarias | Título y fecha. El anexo de Educación Física no se ha podido leer. |
+| [Decreto 30/2023](https://www.gobiernodecanarias.org/boc/2023/058/001.html), ESO y Bachillerato en Canarias | Criterios y saberes de Educación Física de los cuatro cursos de ESO, citados literalmente. |
 
 No se ha comprobado si estas normas han tenido modificaciones posteriores.
 

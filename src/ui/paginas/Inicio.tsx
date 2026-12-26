@@ -4,7 +4,9 @@ import { EJ } from '../../dominio/ejercicios'
 import type { Portada, Puesto } from '../../escena/portada'
 import { movimientoReducido } from '../../nucleo/medios'
 import { a, ve } from '../../nucleo/ruta'
+import { CURSOS } from '../../dominio/teoria'
 import { clase } from '../controles'
+import { Icono } from '../iconos'
 import { Autoria } from '../marco'
 
 interface Acceso { ruta: string; nombre: string; texto: string; ejercicio?: string; musculos?: boolean; az?: number; crear?: boolean }
@@ -100,6 +102,15 @@ export function Inicio() {
           ))}
         </nav>
       </div>
+      <nav className="repasa" aria-label="Apuntes por cursos">
+        <a href={a('apuntes')}><Icono nombre="apuntes" /><b>Apuntes por cursos</b></a>
+        {[true, false].map((primaria) => (
+          <ul key={String(primaria)} aria-label={primaria ? 'Primaria' : 'ESO'}>
+            {CURSOS.filter((c) => c.id.startsWith('primaria') === primaria).map((c) => <li key={c.id}><a href={a('apuntes', c.id)} aria-label={c.nombre}>{c.numero}</a></li>)}
+            <li aria-hidden>{primaria ? 'Primaria' : 'ESO'}</li>
+          </ul>
+        ))}
+      </nav>
       <Autoria />
     </>
   )

@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import type { PropsPagina } from '../../App'
 import { ETAPAS, type EtapaId } from '../../dominio/etapas'
 import { NORMA, NORMAS, REFERENCIAS } from '../../dominio/evaluacion/curriculo'
+import type { ReferenciaCurricular } from '../../dominio/evaluacion/tipos'
 import { AUTORIA, LICENCIA, NOMBRE, VERSION } from '../../marca'
 import { useAlmacen } from '../../nucleo/almacen'
 import { fecha } from '../../nucleo/formato'
@@ -87,33 +88,44 @@ const Aula = () => (
     <h3>Papeles para quien dirige</h3>
     <p>Repartirlos evita que una sola persona lo haga todo. Conviene rotarlos en cada sesión.</p>
     <ul className="acerca-lista">{PAPELES.map(([n, t]) => <li key={n}><b>{n}:</b> {t}</li>)}</ul>
+    <h3>Para estudiar y preparar pruebas</h3>
+    <p>Los <a className="enlace" href={a('apuntes')}>apuntes por cursos</a> explican la teoría de los circuitos, desde 3.º de Primaria hasta 4.º de ESO. Se leen en pantalla o se descargan en PDF, y cada tema termina con preguntas de repaso con respuesta. El reparto por cursos es una propuesta didáctica propia, contrastada con el currículo de Canarias. La norma no dice qué músculos, tipos de circuito o tiempos de descanso corresponden a cada curso, y en Primaria se organiza por ciclos: conviene ajustar ese detalle a la programación del centro.</p>
+    <p>La <a className="enlace" href={a('docente')}>zona docente</a> prepara exámenes tipo test con esos contenidos y los corrige con la cámara. Se abre con contraseña.</p>
     <h3>Para evaluar</h3>
-    <p>Esta versión no califica ni guarda datos del alumnado. Sí deja evidencias: el circuito, las razones que el equipo escribe en la revisión y sus observaciones finales, que se pueden guardar en PDF. El lugar para la autoevaluación, la coevaluación y la evaluación docente está preparado, a falta de rúbricas validadas por el profesorado.</p>
+    <p>Lo que usa el alumnado no califica ni guarda datos personales. Sí deja evidencias: el circuito, las razones que el equipo escribe en la revisión y sus observaciones finales, que se pueden guardar en PDF. El lugar para la autoevaluación, la coevaluación y la evaluación docente está preparado, a falta de rúbricas validadas por el profesorado.</p>
   </Apartado>
+)
+
+const Citas = ({ referencias }: { referencias: ReferenciaCurricular[] }) => (
+  <ul className="acerca-citas">
+    {referencias.map((r) => (
+      <li key={r.id}>
+        <h3>{r.tipo === 'criterio' ? `Criterio de evaluación ${r.codigo}` : `Saberes básicos, bloque ${r.codigo}`}{r.curso && ` (${r.curso})`}</h3>
+        <blockquote cite={NORMA.get(r.norma)!.url}>{r.textoLiteral}</blockquote>
+        <p><b>En la aplicación:</b> {r.evidencia}</p>
+      </li>
+    ))}
+  </ul>
 )
 
 function Curriculo() {
   const [etapa, setEtapa] = useState<EtapaId>('ciclo3')
   const referencias = REFERENCIAS.filter((r) => r.etapa === etapa)
   const normas = NORMAS.filter((n) => n.etapas.includes(etapa))
-  const leidas = [...new Set(referencias.map((r) => r.norma))].map((id) => NORMA.get(id)!)
+  const canarias = referencias.filter((r) => NORMA.get(r.norma)!.ambito === 'canarias')
+  const estatales = referencias.filter((r) => NORMA.get(r.norma)!.ambito === 'estatal')
   return (
     <Apartado id="curriculo">
       <Segmento etiqueta="Etapa" valor={etapa} opciones={ETAPAS.map((x) => ({ id: x.id, nombre: x.corto }))} alCambiar={setEtapa} className="acerca-etapas" />
-      {referencias.length > 0 ? (
-        <>
-          <p>Texto literal de las enseñanzas mínimas estatales de Educación Física, consultado en el Boletín Oficial del Estado el {fecha(leidas[0].consultado)}. Lo que se explica debajo de cada cita es interpretación pedagógica, no forma parte de la norma.</p>
-          <ul className="acerca-citas">
-            {referencias.map((r) => (
-              <li key={r.id}>
-                <h3>{r.tipo === 'criterio' ? `Criterio de evaluación ${r.codigo}` : `Saberes básicos, bloque ${r.codigo}`}</h3>
-                <blockquote cite={NORMA.get(r.norma)!.url}>{r.textoLiteral}</blockquote>
-                <p><b>En la aplicación:</b> {r.evidencia}</p>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : <p>Los criterios de Educación Física de ESO todavía no se citan aquí: no se ha podido leer su texto en la fuente oficial y no se ha querido escribir de memoria. Estas son las normas que los contienen.</p>}
+      <p>Texto literal del currículo de Educación Física de Canarias, consultado en el Boletín Oficial de Canarias el {fecha(NORMA.get(canarias[0].norma)!.consultado)}. Lo que se explica debajo de cada cita es interpretación pedagógica, no forma parte de la norma.</p>
+      <Citas referencias={canarias} />
+      {estatales.length > 0 && (
+        <details className="acerca-estatal">
+          <summary>Enseñanzas mínimas estatales</summary>
+          <p>Texto literal consultado en el Boletín Oficial del Estado el {fecha(NORMA.get(estatales[0].norma)!.consultado)}.</p>
+          <Citas referencias={estatales} />
+        </details>
+      )}
       <h3>Normas</h3>
       <ul className="acerca-normas">
         {normas.map((n) => (
@@ -121,9 +133,7 @@ function Curriculo() {
             <Fuera href={n.url}>{n.titulo}</Fuera>
             <span>{n.publicacion}. {n.leida
               ? `Texto de Educación Física leído el ${fecha(n.consultado)}.`
-              : n.ambito === 'canarias'
-                ? 'Concreta el currículo en Canarias con su propia redacción y numeración. Pendiente de verificar: sus criterios de Educación Física aún no se citan aquí.'
-                : 'Pendiente de verificar: sus criterios de Educación Física aún no se citan aquí.'}
+              : 'Pendiente de verificar: sus criterios de Educación Física aún no se citan aquí.'}
               {n.portal && <> <Fuera href={n.portal}>Currículo por áreas en el portal de la Consejería</Fuera></>}</span>
           </li>
         ))}
@@ -183,6 +193,7 @@ const Privacidad = () => (
       <li>No hay cuentas, anuncios ni herramientas de seguimiento.</li>
       <li>Los circuitos se guardan solo en el navegador del dispositivo. Si se borran los datos del navegador, se pierden: conviene guardar una copia en un archivo desde <a className="enlace" href={a('circuitos')}>Mis circuitos</a>.</li>
       <li>Al compartir, el circuito viaja dentro del enlace o del código QR. No se sube a ningún servidor.</li>
+      <li>En la zona docente, las imágenes de la cámara se leen en el propio dispositivo y se descartan: no se guardan ni se envían. De cada hoja quedan el número de lista y las respuestas, cifrados y sin nombres.</li>
       <li>Para el nombre del equipo basta un nombre inventado. Es mejor no escribir apellidos ni otros datos personales.</li>
     </ul>
   </Apartado>

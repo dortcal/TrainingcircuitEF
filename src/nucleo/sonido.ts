@@ -76,6 +76,10 @@ export const SENALES = {
   descanso: () => { silbato(0.16); silbato(0.3, 0.24) },
   /** A mitad de un ejercicio que se hace con los dos lados. */
   lado: () => { nota({ hz: 660, dura: 0.12 }); nota({ hz: 990, dura: 0.2, en: 0.15 }) },
+  /** Una hoja de respuestas leída: se puede pasar la siguiente sin mirar la pantalla. */
+  hoja: () => { nota({ hz: 880, dura: 0.08, volumen: 0.4 }); nota({ hz: 1320, dura: 0.12, en: 0.09, volumen: 0.4 }) },
+  /** Una hoja que hay que mirar. */
+  mira: () => nota({ hz: 330, dura: 0.22, volumen: 0.45 }),
   fin: () => { silbato(0.3); silbato(0.3, 0.42); silbato(0.95, 0.84) },
 }
 export type Senal = keyof typeof SENALES

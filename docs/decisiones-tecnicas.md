@@ -35,11 +35,14 @@ src/
     capacidades, etapas, materiales, musculos
     ejercicios/   Fichas, una lista por capacidad.
     circuitos/    Modelo, operaciones, cálculo de tiempos, colocación en pista, análisis, ejemplos y sesión.
+    teoria/       Apuntes: un archivo por curso, con temas hechos de bloques.
+    examenes/     Montaje de los modelos, notas, análisis y medidas de la hoja de respuestas.
     evaluacion/   Contratos para las futuras rúbricas y referencias curriculares comprobadas.
   movimiento/     Animaciones descritas con posturas y el motor que las convierte en movimiento.
   escena/         Dibujo en 3D: figura, ropa, músculos, material deportivo, cámara y portada.
   pdf/            Una sección por archivo.
-  persistencia/   Guardar, leer con migraciones, archivo y enlace.
+  lector/         Reconoce la hoja de respuestas en una imagen.
+  persistencia/   Guardar, leer con migraciones, archivo y enlace. Cifrado de la zona docente.
   estado/         Circuito abierto, lista, papelera, deshacer y rehacer.
   nucleo/         Utilidades: rutas, almacén, cronómetro, sonido, modo sin conexión.
   ui/             Pantallas y controles.
@@ -127,6 +130,8 @@ Los porcentajes de capacidades proceden de una regla sencilla: el 70 % del tiemp
 
 El PDF se dibuja en el navegador con tipografías propias y texto seleccionable. Cada sección es un módulo independiente en `src/pdf`: portada, resumen, estaciones, preparación de la presentación y carteles. La sección de evaluación ya existe y aparecerá sola en cuanto haya rúbricas registradas.
 
+Los apuntes tienen su propio documento, `src/pdf/apuntes.ts`. La pantalla y el PDF leen los mismos datos, así que un texto se corrige una sola vez. Las láminas de músculos son imágenes fijas de `public/teoria`; los nombres y sus líneas se dibujan encima desde `src/dominio/teoria/lamina.ts`, y por eso se ven aunque el equipo no tenga 3D.
+
 ## 9. Sin conexión y actualizaciones
 
 En la primera visita se guarda lo imprescindible; después, en segundo plano, las miniaturas y el PDF. En total son unos 5 MB. La pantalla **Para docentes** dice si el equipo ya está listo.
@@ -139,19 +144,47 @@ Una versión nueva no interrumpe nada: se avisa y se aplica cuando alguien lo de
 - No se recogen datos personales. El campo de equipo recomienda usar un nombre de grupo.
 - Todo lo que llega de fuera, sea archivo o enlace, se comprueba antes de usarse.
 
-## 11. Accesibilidad
+## 11. Zona docente y exámenes
+
+### Qué protege la contraseña
+
+La aplicación es un sitio estático de un repositorio público. Una contraseña comprobada en el navegador no protegería nada: cualquiera podría leer el código y saltársela. Por eso no hay comprobación, hay **cifrado**:
+
+- El banco de preguntas se publica cifrado con AES-256-GCM. La llave se obtiene de la contraseña con PBKDF2-SHA256 y 600 000 vueltas. Ni la contraseña ni un resumen suyo están en el código.
+- Dentro del banco va otra llave, fija, con la que se cifran los exámenes, las notas, las copias de seguridad y el enlace que lleva un examen al móvil. Así se puede cambiar la contraseña sin perder lo guardado.
+- La llave abierta solo vive en la memoria de la página. Al recargar, al pulsar «Cerrar la zona» o tras 20 minutos sin uso hay que volver a entrar.
+
+**Límite:** el archivo cifrado es público, de modo que alguien puede descargarlo y probar contraseñas en su equipo sin que nadie lo note. Las 600 000 vueltas lo hacen lento, pero la seguridad es la de la contraseña: larga, sin datos personales y sin usarla en otro sitio. Un acceso comprobado en un servidor evitaría ese ataque, a cambio de configurar el servidor y de no poder abrir la zona sin conexión.
+
+El código de las pantallas y del lector es público, como el resto. Lo reservado son las preguntas escritas, los exámenes y las notas.
+
+### La hoja se explica sola
+
+Una fila de 32 casillas dice el código del examen, el modelo, cuántas preguntas y opciones tiene y si es la plantilla, con 8 bits de control. Quien corrige no elige nada: pasa hojas de exámenes y modelos mezclados y cada nota va a su sitio. Si el dispositivo no conoce el examen, aprende las respuestas al enseñarle la plantilla.
+
+Al descargar el primer PDF las preguntas quedan fijas. Es la única forma de garantizar que lo impreso y lo que sabe la aplicación coinciden.
+
+### El lector
+
+Está escrito para esta hoja, sin bibliotecas de visión: son unos 8 kB en otro hilo (`src/lector`). Busca las cuatro dianas, deshace la perspectiva, compara el papel con sus dos testigos para corregir la curvatura y mide cada círculo respecto al papel que tiene al lado, lo que lo hace indiferente a las sombras.
+
+Una nota equivocada es peor que una hoja sin leer. Por eso exige dos lecturas iguales seguidas y, ante una marca floja, doble o mal borrada, se detiene y pregunta. Las hojas muy movidas o borrosas no se leen.
+
+La nota se guarda por número de lista. La aplicación no pide nombres.
+
+## 12. Accesibilidad
 
 - Los controles principales miden al menos 44 píxeles, y la letra crece en las pantallas grandes, más aún si son táctiles.
 - Todo lo que se arrastra se puede hacer también con botones y con teclado.
 - Foco visible, textos para lector de pantalla y contraste suficiente. La revisión automática con axe (WCAG 2.2 AA) no da avisos en ninguna pantalla, en ordenador ni en móvil.
 - La tipografía de lectura es Atkinson Hyperlegible Next, pensada para distinguir letras parecidas.
 
-## 12. Rigor
+## 13. Rigor
 
 - **Escolar, no adulto.** Sin cargas máximas ni programas de rendimiento. La fuerza máxima se explica como concepto, no se practica.
 - **Explicación separada de recomendación.** Las fichas de capacidades enseñan; las dosis se presentan como orientación por etapa.
 - **Sin normativa inventada.** Solo se muestran textos curriculares leídos en la fuente oficial, con su enlace, su fecha de consulta y su estado. Lo que no se pudo leer aparece como pendiente.
 
-## 13. Pruebas
+## 14. Pruebas
 
-`npm test` comprueba, entre otras cosas, que cada ejercicio tiene ficha completa y animación con el mismo identificador, que los ejemplos caben en su tiempo y su espacio, que el reloj no se desvía, que los circuitos sobreviven a guardar, exportar y compartir, y que ninguna referencia curricular marcada como verificada carece de fuente.
+`npm test` comprueba, entre otras cosas, que cada ejercicio tiene ficha completa y animación con el mismo identificador, que los ejemplos caben en su tiempo y su espacio, que el reloj no se desvía, que los circuitos sobreviven a guardar, exportar y compartir, que ninguna referencia curricular marcada como verificada carece de fuente, y que el lector entiende hojas de respuestas dibujadas de lado, tumbadas, en sombra o con marcas dudosas.

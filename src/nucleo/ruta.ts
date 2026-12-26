@@ -23,7 +23,7 @@ function lee(parada: Parada): Ruta {
 }
 
 /** Pantallas que siguen siendo la misma aunque cambie el resto de la dirección. */
-export const CONTINUAS = new Set(['laboratorio', 'anatomia', 'acerca'])
+export const CONTINUAS = new Set(['laboratorio', 'anatomia', 'acerca', 'apuntes'])
 
 let actual = lee(dePaso() ?? estrena())
 const oyentes = new Set<() => void>()

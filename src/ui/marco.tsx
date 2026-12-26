@@ -12,6 +12,7 @@ export const DESTINOS: Destino[] = [
   { ruta: a('biblioteca'), pagina: 'biblioteca', tambien: ['ejercicio'], nombre: 'Biblioteca', icono: 'biblioteca', texto: '244 ejercicios con animación' },
   { ruta: a('capacidades'), pagina: 'capacidades', nombre: 'Capacidades', icono: 'capacidades', texto: 'Fuerza, resistencia, velocidad…' },
   { ruta: a('anatomia'), pagina: 'anatomia', nombre: 'Anatomía', icono: 'anatomia', texto: 'Qué músculo hace qué' },
+  { ruta: a('apuntes'), pagina: 'apuntes', nombre: 'Apuntes', icono: 'apuntes', texto: 'Teoría por cursos, para repasar' },
   { ruta: a('ejemplos'), pagina: 'ejemplos', nombre: 'Ejemplos', icono: 'ejemplos', texto: 'Circuitos listos para cambiar' },
   { ruta: a('circuitos'), pagina: 'circuitos', nombre: 'Mis circuitos', icono: 'circuitos', texto: 'Los que has guardado' },
 ]
@@ -20,7 +21,7 @@ const CREAR = a('laboratorio', 'nuevo')
 const activa = (d: Destino, r: Ruta) => d.pagina === r.pagina || !!d.tambien?.includes(r.pagina)
 
 /** Pantallas que ocupan todo el alto sobre la pista: la barra se vuelve transparente. */
-const SOBRE_AZUL = new Set(['', 'anatomia', 'capacidades'])
+const SOBRE_AZUL = new Set(['', 'anatomia', 'capacidades', 'apuntes'])
 /** Con su propia barra: diseñar y dirigir una sesión piden toda la pantalla. */
 const LIMPIAS = new Set(['sesion', 'laboratorio'])
 
@@ -34,7 +35,8 @@ export function Marco({ ruta, children }: { ruta: Ruta; children: ReactNode }) {
       <Icono nombre={d.icono} /><span>{nombre}</span>
     </a>
   )
-  const [biblioteca, , , , circuitos] = DESTINOS
+  const [biblioteca] = DESTINOS
+  const circuitos = DESTINOS.at(-1)!
   return (
     <div className={clase('marco', azul && 'marco-azul sobre-azul')}>
       <a className="salta" href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Ir al contenido</a>

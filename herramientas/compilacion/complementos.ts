@@ -8,7 +8,7 @@ type Archivo = [ruta: string, huella: string]
 const huella = (dato: string | Uint8Array) => createHash('sha256').update(dato).digest('hex').slice(0, 10)
 
 /** Lo que no hace falta para empezar: se descarga después, sin retrasar la instalación. */
-const PUEDE_ESPERAR = /^(carteles|fuentes)\/|^licencias|-latin-ext-/
+const PUEDE_ESPERAR = /^(carteles|fuentes|docente)\/|^licencias|-latin-ext-/
 /** Letras que el español no usa: se piden solo si aparecen y hay conexión. */
 const SOBRA = /-vietnamese-/
 

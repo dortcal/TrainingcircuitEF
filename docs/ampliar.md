@@ -117,6 +117,36 @@ Solo si hace falta añadir o cambiar un campo que se guarda:
 3. No modificar nunca un paso ya publicado.
 4. Añadir a las pruebas un circuito guardado con la versión anterior.
 
+## Cambiar los apuntes
+
+Cada curso es un archivo de `src/dominio/teoria`, por ejemplo `eso-4.ts`. Un tema tiene título, idea principal, bloques y preguntas de repaso con su respuesta. Los bloques (texto, lista, términos, tabla, ejercicios, músculos, parejas, formatos y ritmos) están descritos en `tipos.ts`, y la pantalla y el PDF los dibujan solos.
+
+Los músculos de cada curso están en `comun.ts`. Si cambian, hay que regenerar las láminas. `npm test` avisa si falta una, si un ejercicio no corresponde a la etapa o si un texto lleva un signo que el PDF no sabe escribir.
+
+## Cambiar el banco de exámenes
+
+Las preguntas escritas están cifradas en `public/docente/banco.json`, porque el repositorio es público. Para cambiarlas se sacan a una carpeta de fuera del repositorio, se editan como texto y se vuelven a cerrar. La contraseña se pasa en una variable y no se guarda en ningún archivo:
+
+```bash
+CLAVE='…' node herramientas/examenes/banco.ts abre ../banco      # crea un .txt por curso
+node herramientas/examenes/banco.ts revisa ../banco              # comprueba opciones, temas y longitud
+CLAVE='…' node herramientas/examenes/banco.ts cierra ../banco    # vuelve a cifrar banco.json
+```
+
+Cada pregunta lleva su número, la respuesta correcta con `=` y las incorrectas con `-`. En 3.º y 4.º de Primaria son tres opciones; en el resto, cuatro. El número no debe reutilizarse para otra pregunta: los exámenes guardados la buscan por él.
+
+Para **cambiar la contraseña**, sacar el banco con la vieja y cerrarlo con la nueva:
+
+```bash
+CLAVE='nueva' CLAVE_ANTERIOR='vieja' node herramientas/examenes/banco.ts cierra ../banco
+```
+
+Los exámenes ya guardados en los dispositivos siguen abriéndose. El banco cifrado con la contraseña vieja queda en el historial del repositorio.
+
+Las preguntas con imagen se crean solas a partir de las láminas y de los ejercicios de cada curso (`src/dominio/examenes/figuras.ts`).
+
+La hoja de respuestas está descrita en milímetros en `src/dominio/examenes/hoja.ts`. El PDF y el lector usan esas medidas: si cambian, las hojas ya impresas dejan de leerse.
+
 ## Cambiar el nombre
 
 El nombre provisional está en `src/marca.ts`, `index.html` y `public/app.webmanifest`.
@@ -128,5 +158,6 @@ Solo hace falta si cambian los originales.
 | Recurso | Orden |
 | --- | --- |
 | Iconos | `node herramientas/taller/iconos.mjs` |
+| Láminas de los apuntes | `node herramientas/taller/laminas.mjs`, con el servidor del taller en marcha |
 | Tipografías del PDF | `pip install fonttools brotli && python herramientas/fuentes/exportar.py` |
 | Figura en 3D | `python exportar.py <mpfb2> <BodyParts3D/model> <makehuman-data/proxies> <salida.bin>`, dentro de `herramientas/figura` |

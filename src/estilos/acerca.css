@@ -28,5 +28,6 @@
   blockquote { margin: 0 0 8px; padding: 2px 0 2px 18px; border-left: 7px solid var(--pista); font-size: 1.1rem; line-height: 1.45; max-width: 66ch; }
   p { color: var(--tinta-media); }
 }
+.acerca-estatal { margin-top: 26px; summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; } summary::before { content: '+'; width: 1.4em; font-size: 1.3em; } &[open] summary::before { content: '−'; } }
 .acerca-normas { display: grid; gap: 16px; li { max-width: 72ch; } span { display: block; margin-top: 3px; color: var(--tinta-media); } }
 @media (max-width: 640px) { .acerca-etapas { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } }

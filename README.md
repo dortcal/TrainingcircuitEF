@@ -14,6 +14,8 @@ Funciona en el navegador, sin instalar nada, sin cuentas y sin conexión despué
 | **Ficha de ejercicio** | Animación con control de velocidad, fases y giro; músculos que trabajan más, que ayudan y que se estiran; técnica, errores, seguridad, variantes y adaptaciones. |
 | **Capacidades físicas** | Ocho capacidades explicadas para el alumnado, con sus tipos y ejemplos. |
 | **Anatomía muscular** | Figura en 3D que se gira y se toca. Cada músculo enseña dónde está, qué hace y en qué ejercicios trabaja. |
+| **Apuntes por cursos** | La teoría de los circuitos en ocho niveles, de 3.º de Primaria a 4.º de ESO, con preguntas de repaso y descarga en PDF. |
+| **Zona docente** | Con contraseña. Exámenes tipo test por curso en dos modelos, hojas de respuestas y corrección con la cámara. |
 | **Laboratorio** | Diseñar el circuito arrastrando ejercicios, colocarlo en la pista, revisarlo y presentarlo. Siete formatos de organización. |
 | **Circuitos de ejemplo** | 14 circuitos listos para usar o copiar, con las razones de su diseño y retos para cambiarlos. |
 | **Dirigir la sesión** | Reloj a pantalla completa con avisos, grupos, rotaciones y demostración de cada estación. |
@@ -48,6 +50,8 @@ Con GitHub Pages:
 1. En **Settings > Pages > Build and deployment > Source**, elegir **GitHub Actions**.
 2. En **Actions > Publicar**, pulsar **Run workflow**. A partir de ahí, cada cambio en `main` se comprueba y se publica solo.
 
+La corrección con la cámara necesita HTTPS y que el alojamiento no la bloquee. Si envía la cabecera `Permissions-Policy: camera=()`, hay que cambiarla por `camera=(self)` en la carpeta de la aplicación. Sin ese cambio se puede corregir con fotos.
+
 Quien ya la tenga abierta verá el aviso «Hay una versión nueva» y decidirá cuándo actualizar. Los circuitos guardados se conservan.
 
 Los enlaces y códigos QR para compartir usan la dirección de la propia página. Si la aplicación va dentro de otra cosa, como un paquete de eXeLearning, esa dirección no le sirve a nadie más. Hay dos salidas al construirla:
@@ -60,13 +64,13 @@ VITE_DIRECCION=no npm run build                                             # se
 ## Documentación
 
 - [Decisiones técnicas](docs/decisiones-tecnicas.md): por qué está hecha así.
-- [Ampliar los contenidos](docs/ampliar.md): añadir ejercicios, animaciones, ejemplos o rúbricas.
+- [Ampliar los contenidos](docs/ampliar.md): añadir ejercicios, animaciones, ejemplos, preguntas de examen o rúbricas.
 - [Estado del proyecto](docs/estado.md): qué está terminado, qué falta y qué límites tiene.
 - [Créditos y licencias](docs/creditos.md): autoría, licencia, modelos, tipografías, programas y fuentes consultadas.
 
 ## Privacidad
 
-Los circuitos se guardan en el propio navegador. No hay servidor, cuentas, publicidad ni seguimiento, y la versión publicada bloquea por diseño cualquier petición a otros sitios. En los equipos compartidos conviene usar nombres de equipo, no de personas.
+Los circuitos se guardan en el propio navegador. No hay servidor, cuentas, publicidad ni seguimiento, y la versión publicada bloquea por diseño cualquier petición a otros sitios. Los exámenes y sus notas se guardan cifrados, con número de lista y sin nombres, y las imágenes de la cámara no se guardan ni se envían. En los equipos compartidos conviene usar nombres de equipo, no de personas.
 
 ## Autoría y licencia
 
