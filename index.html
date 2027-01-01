@@ -9,6 +9,9 @@
     <link rel="manifest" href="./app.webmanifest" />
     <link rel="icon" href="./iconos/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./iconos/icono-180.png" />
+    <!-- Las figuras de la portada se piden a la vez que el programa, no después -->
+    <link rel="preload" as="image" type="image/webp" href="/src/recursos/portada-alta.webp" media="(max-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" type="image/webp" href="/src/recursos/portada-ancha.webp" media="not all and (max-aspect-ratio: 1/1)" />
     <style>
       html { background: #1f49c8; }
       noscript p { padding: 24px; color: #fff; font: 18px/1.5 system-ui, sans-serif; }

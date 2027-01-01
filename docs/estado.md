@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 1.4.0, 26 de diciembre de 2026: exámenes tipo test por cursos, corregidos con la cámara, y apuntes de teoría en pantalla y en PDF. Es la que está publicada en <https://educadozc.es/trainingef/>.
+Versión 1.4.1, 1 de enero de 2027: la portada muestra sus figuras desde el primer momento. La 1.4.0 (26 de diciembre de 2026) trajo los exámenes tipo test por cursos, corregidos con la cámara, y apuntes de teoría en pantalla y en PDF. La aplicación se publica en <https://educadozc.es/trainingef/>.
 
 ## Terminado
 

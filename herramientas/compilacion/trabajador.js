@@ -15,7 +15,8 @@ const CLAVES = new Map(TODOS.map((f) => [BASE + f[0], clave(f)]))
 
 /** Los nombres de `assets/` cambian con su contenido; los demás hay que contrastarlos con el servidor. */
 async function baja(cache, f) {
-  const r = await fetch(BASE + f[0], { cache: f[0].startsWith('assets/') ? 'default' : 'no-cache' })
+  // prioridad baja: lo que se está viendo en pantalla va primero
+  const r = await fetch(BASE + f[0], { priority: 'low', cache: f[0].startsWith('assets/') ? 'default' : 'no-cache' })
   if (!r.ok) throw new Error(`${f[0]}: ${r.status}`)
   await cache.put(clave(f), r)
 }
