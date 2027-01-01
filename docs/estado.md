@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Versión 1.4.1, 1 de enero de 2027: la portada muestra sus figuras desde el primer momento. La 1.4.0 (26 de diciembre de 2026) trajo los exámenes tipo test por cursos, corregidos con la cámara, y apuntes de teoría en pantalla y en PDF. La aplicación se publica en <https://educadozc.es/trainingef/>.
+Versión 1.5.0, 1 de enero de 2027: 100 ejercicios nuevos, hasta 344. La 1.4.1 (1 de enero de 2027) hizo que la portada mostrara sus figuras desde el primer momento. La 1.4.0 (26 de diciembre de 2026) trajo los exámenes tipo test por cursos, corregidos con la cámara, y apuntes de teoría en pantalla y en PDF. La aplicación se publica en <https://educadozc.es/trainingef/>.
 
 ## Terminado
 
 - [x] Investigación, elección de tecnologías y arquitectura modular.
 - [x] Identidad visual propia, portada animada y navegación para ratón, dedo y teclado.
-- [x] Biblioteca: 244 ejercicios en 8 capacidades, todos con ficha completa y animación en 3D. La segunda colección está en `src/dominio/ejercicios/originales` y la pliometría, en `src/dominio/ejercicios/pliometria.ts`.
+- [x] Biblioteca: 344 ejercicios en 8 capacidades, todos con ficha completa y animación en 3D. La segunda colección está en `src/dominio/ejercicios/originales` y la pliometría, en `src/dominio/ejercicios/pliometria.ts`; la tercera colección (1.5.0), en `src/dominio/ejercicios/tercera`.
 - [x] Anatomía: figura que se gira, se toca y enlaza cada músculo con sus ejercicios.
 - [x] Laboratorio: arrastrar estaciones, siete formatos, tiempos, material, plano de la pista y deshacer.
 - [x] Análisis razonado, con propuestas que se aplican con un toque y espacio para justificar decisiones.

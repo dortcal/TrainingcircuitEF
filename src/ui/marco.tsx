@@ -9,7 +9,7 @@ import { Volver } from './Volver'
 interface Destino { ruta: string; pagina: string; tambien?: string[]; nombre: string; icono: NombreIcono; texto?: string }
 
 export const DESTINOS: Destino[] = [
-  { ruta: a('biblioteca'), pagina: 'biblioteca', tambien: ['ejercicio'], nombre: 'Biblioteca', icono: 'biblioteca', texto: '244 ejercicios con animación' },
+  { ruta: a('biblioteca'), pagina: 'biblioteca', tambien: ['ejercicio'], nombre: 'Biblioteca', icono: 'biblioteca', texto: '344 ejercicios con animación' },
   { ruta: a('capacidades'), pagina: 'capacidades', nombre: 'Capacidades', icono: 'capacidades', texto: 'Fuerza, resistencia, velocidad…' },
   { ruta: a('anatomia'), pagina: 'anatomia', nombre: 'Anatomía', icono: 'anatomia', texto: 'Qué músculo hace qué' },
   { ruta: a('apuntes'), pagina: 'apuntes', nombre: 'Apuntes', icono: 'apuntes', texto: 'Teoría por cursos, para repasar' },

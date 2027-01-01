@@ -18,6 +18,14 @@ import { RESISTENCIA_ORIGINAL } from './originales/resistencia'
 import { VELOCIDAD_ORIGINAL } from './originales/velocidad'
 import { PLIOMETRIA } from './pliometria'
 import { RESISTENCIA } from './resistencia'
+import { AGILIDAD_TERCERA } from './tercera/agilidad'
+import { COORDINACION_TERCERA } from './tercera/coordinacion'
+import { EQUILIBRIO_TERCERA } from './tercera/equilibrio'
+import { FLEXIBILIDAD_TERCERA } from './tercera/flexibilidad'
+import { FUERZA_TERCERA } from './tercera/fuerza'
+import { MOVILIDAD_TERCERA } from './tercera/movilidad'
+import { RESISTENCIA_TERCERA } from './tercera/resistencia'
+import { VELOCIDAD_TERCERA } from './tercera/velocidad'
 import type { Ejercicio } from './tipos'
 import { VELOCIDAD } from './velocidad'
 
@@ -25,14 +33,14 @@ export type { Dosis, Ejercicio, MaterialNecesario, Nivel, Patron } from './tipos
 
 /** Para ampliar la biblioteca basta con añadir una ficha aquí y su animación en `movimiento/clips`. */
 export const EJERCICIOS: Ejercicio[] = [
-  ...VELOCIDAD, ...VELOCIDAD_ORIGINAL,
-  ...RESISTENCIA, ...RESISTENCIA_ORIGINAL,
-  ...FUERZA, ...PLIOMETRIA, ...FUERZA_ORIGINAL,
-  ...FLEXIBILIDAD, ...FLEXIBILIDAD_ORIGINAL,
-  ...MOVILIDAD, ...MOVILIDAD_ORIGINAL,
-  ...COORDINACION, ...COORDINACION_ORIGINAL,
-  ...AGILIDAD, ...AGILIDAD_ORIGINAL,
-  ...EQUILIBRIO, ...EQUILIBRIO_ORIGINAL,
+  ...VELOCIDAD, ...VELOCIDAD_ORIGINAL, ...VELOCIDAD_TERCERA,
+  ...RESISTENCIA, ...RESISTENCIA_ORIGINAL, ...RESISTENCIA_TERCERA,
+  ...FUERZA, ...PLIOMETRIA, ...FUERZA_ORIGINAL, ...FUERZA_TERCERA,
+  ...FLEXIBILIDAD, ...FLEXIBILIDAD_ORIGINAL, ...FLEXIBILIDAD_TERCERA,
+  ...MOVILIDAD, ...MOVILIDAD_ORIGINAL, ...MOVILIDAD_TERCERA,
+  ...COORDINACION, ...COORDINACION_ORIGINAL, ...COORDINACION_TERCERA,
+  ...AGILIDAD, ...AGILIDAD_ORIGINAL, ...AGILIDAD_TERCERA,
+  ...EQUILIBRIO, ...EQUILIBRIO_ORIGINAL, ...EQUILIBRIO_TERCERA,
 ]
 
 export const EJ: ReadonlyMap<string, Ejercicio> = new Map(EJERCICIOS.map((e) => [e.id, e]))

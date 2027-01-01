@@ -127,7 +127,10 @@ function espejoBrazo(b: Brazo | undefined): Brazo | undefined {
   if (esAntebrazo(b)) return { ...b, codoEn: ejeX(b.codoEn)!, antebrazo: ejeX(b.antebrazo)!, palma: ejeX(b.palma) }
   return b
 }
-/** La misma postura con izquierda y derecha intercambiadas. */
+/**
+ * La misma postura con izquierda y derecha intercambiadas. `pierna` y `brazo` describen el lado izquierdo
+ * y el derecho ya es su reflejo, así que la izquierda se conserva y solo se refleja para la derecha.
+ */
 export function espejo(p: Postura): Postura {
   const r: Postura = { ...p }
   if (p.sitio) r.sitio = { ...p.sitio, x: p.sitio.x === undefined ? undefined : -p.sitio.x, rumbo: p.sitio.rumbo === undefined ? undefined : -p.sitio.rumbo }
@@ -142,9 +145,9 @@ export function espejo(p: Postura): Postura {
   if (p.mira) r.mira = ejeX(p.mira)
   if (p.equilibrio) r.equilibrio = [-p.equilibrio[0], p.equilibrio[1]]
   if (p.apoyoEn) r.apoyoEn = p.apoyoEn === 'I' ? 'D' : 'I'
-  r.piernaI = espejoPierna(p.piernaD ?? p.pierna)
+  r.piernaI = p.piernaD ? espejoPierna(p.piernaD) : p.pierna
   r.piernaD = espejoPierna(p.piernaI ?? p.pierna)
-  r.brazoI = espejoBrazo(p.brazoD ?? p.brazo)
+  r.brazoI = p.brazoD ? espejoBrazo(p.brazoD) : p.brazo
   r.brazoD = espejoBrazo(p.brazoI ?? p.brazo)
   delete r.pierna
   delete r.brazo
