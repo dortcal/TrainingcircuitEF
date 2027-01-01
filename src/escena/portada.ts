@@ -59,21 +59,24 @@ export class Portada implements Dibujable {
   private h = 0
   private activa: number | null = null
   private quieta: boolean
+  private recorte: boolean
   private sucia = true
   private lista = false
   private mirada = { x: 0, y: 0, mx: 0, my: 0 }
   private viaje: { de: number; meta: THREE.Vector3; mira: THREE.Vector3; k: number; fin: () => void } | null = null
   private base = { pos: new THREE.Vector3(), mira: new THREE.Vector3() }
 
-  constructor(estudio: Estudio, lienzo: HTMLCanvasElement, puestos: Puesto[], opciones: { quieta?: boolean } = {}) {
+  constructor(estudio: Estudio, lienzo: HTMLCanvasElement, puestos: Puesto[], opciones: { quieta?: boolean; recorte?: boolean } = {}) {
     this.estudio = estudio
     this.lienzo = lienzo
     this.ctx = lienzo.getContext('2d')!
     this.quieta = !!opciones.quieta || estudio.motor.lento
+    // solo estaciones y sombras, sin fondo: así se generan las figuras fijas de la espera (herramientas/taller)
+    this.recorte = !!opciones.recorte
     const s = this.scene
     s.environment = estudio.motor.entorno
     s.environmentIntensity = 0.62
-    s.background = new THREE.Color(PISTA.fondo)
+    if (!this.recorte) s.background = new THREE.Color(PISTA.fondo)
     this.luz.castShadow = true
     this.luz.shadow.mapSize.setScalar(estudio.motor.lento ? 1024 : 2048)
     this.luz.shadow.bias = -0.0006
@@ -81,7 +84,7 @@ export class Portada implements Dibujable {
     this.luz.shadow.radius = 5
     s.add(this.luz, this.luz.target, this.contra)
 
-    this.suelo = new THREE.Mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), suelo())
+    this.suelo = new THREE.Mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), (this.recorte ? new THREE.ShadowMaterial({ color: '#0a1c6e', opacity: 0.5 }) : suelo()) as THREE.MeshStandardMaterial)
     this.suelo.receiveShadow = true
     s.add(this.suelo)
 
@@ -188,7 +191,7 @@ export class Portada implements Dibujable {
       e.grupo.updateMatrixWorld(true)
     })
 
-    this.trazaRecorrido(marcas)
+    if (!this.recorte) this.trazaRecorrido(marcas)
     this.pintaTitular(titular)
     this.ilumina()
     this.sucia = true

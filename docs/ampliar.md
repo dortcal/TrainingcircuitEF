@@ -83,6 +83,8 @@ node herramientas/taller/fotos.mjs hoja.png '[{"clip":"mi-ejercicio","n":6}]'
 node herramientas/taller/carteles.mjs mi-ejercicio          # crea la miniatura
 ```
 
+La biblioteca pide cada miniatura al acercarse a ella, así que añadir ejercicios no retrasa la entrada.
+
 Las cifras no bastan: hay que mirar la hoja de fotogramas y el movimiento a velocidad lenta, mejor con alguien de Educación Física al lado.
 
 ## Añadir un circuito de ejemplo

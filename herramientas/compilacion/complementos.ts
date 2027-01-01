@@ -8,7 +8,7 @@ type Archivo = [ruta: string, huella: string]
 const huella = (dato: string | Uint8Array) => createHash('sha256').update(dato).digest('hex').slice(0, 10)
 
 /** Lo que no hace falta para empezar: se descarga después, sin retrasar la instalación. */
-const PUEDE_ESPERAR = /^(carteles|fuentes|docente)\/|^licencias|-latin-ext-/
+const PUEDE_ESPERAR = /^(carteles|fuentes|docente|teoria)\/|^licencias|-latin-ext-/
 /** Letras que el español no usa: se piden solo si aparecen y hay conexión. */
 const SOBRA = /-vietnamese-/
 
@@ -28,7 +28,7 @@ export function sinConexion(): Plugin {
         if (!SOBRA.test(ruta)) (espera ? resto : esenciales).push([ruta === 'index.html' ? '' : ruta, huella(dato)])
       }
       for (const [ruta, f] of Object.entries(paquete)) {
-        if (f.type === 'chunk') anade(ruta, f.code, !!f.facadeModuleId?.includes('/src/pdf/'))
+        if (f.type === 'chunk') anade(ruta, f.code, f.moduleIds.some((m) => /\/src\/pdf\/|\/jspdf\//.test(m)))
         else anade(ruta, f.source)
       }
       for (const f of readdirSync(publica, { recursive: true, withFileTypes: true })) {
