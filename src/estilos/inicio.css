@@ -30,6 +30,18 @@
   }
   nav { display: contents; }
 }
+/*
+ * Figuras fijas de la espera, bajo el lienzo: se ven desde el primer momento y la escena las tapa al aparecer. Son
+ * seis recortes en columna de la propia escena (herramientas/taller/portada.mjs); la marca cae en el centro, al 72 % del alto.
+ */
+.portada-fijas {
+  position: absolute; inset: 0; z-index: -2;
+  i {
+    position: absolute; width: calc(var(--alto) * 2.4); height: calc(var(--alto) * 1.9); transform: translate(-50%, -72%);
+    background: url('../recursos/portada-ancha.webp') 0 calc(var(--i) * 20%) / 100% 600% no-repeat;
+  }
+  @media (max-aspect-ratio: 1/1) { i { background-image: url('../recursos/portada-alta.webp'); } }
+}
 /* El titular de la página se va antes de que aparezca el pintado en la pista: a la vez se leerían dobles. */
 .portada-viva {
   h1 { opacity: 0; transition: opacity 0.12s; }
@@ -43,7 +55,7 @@
 .acceso {
   display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; text-align: center; text-decoration: none; min-width: 0; color: var(--cal);
   border-radius: 14px; outline-offset: -6px;
-  .acceso-sitio { position: relative; width: 100%; img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; } }
+  .acceso-sitio { width: 100%; }
   b { font-family: var(--rotulo); font-stretch: 122%; font-weight: 830; font-size: clamp(1rem, 0.72rem + 0.86vw, 1.65rem); line-height: 1.05; letter-spacing: -0.015em; text-shadow: 0 1px 14px rgb(12 34 110 / 0.45); }
   > span:last-child { font-size: clamp(0.88rem, 0.8rem + 0.25vw, 1.1rem); line-height: 1.25; margin-top: 5px; color: #dfe8ff; text-shadow: 0 1px 10px rgb(12 34 110 / 0.5); }
 }

@@ -79,7 +79,7 @@ Cada animación es una lista corta de posturas («pies aquí, flexión de rodill
 
 Un control automático revisa cada animación: contacto con el suelo, apoyos que resbalan y límites de las articulaciones. No sustituye a mirarla.
 
-Las 244 animaciones ocupan unos 55 KB comprimidos. Se pueden corregir como texto, girar, ralentizar, congelar por fases y convertir en las imágenes del PDF.
+Las 344 animaciones ocupan unos 86 KB comprimidos. Se pueden corregir como texto, girar, ralentizar, congelar por fases y convertir en las imágenes del PDF.
 
 La misma figura tiene dos aspectos. En **Técnica** se ve a una persona con ropa deportiva. En **Músculos** aparece un modelo anatómico que se deforma con el mismo esqueleto. Los músculos se marcan en rojo si trabajan más, en ámbar si ayudan o sujetan y en azul claro si se estiran. Nunca dependen solo del color: siempre hay una lista con los nombres.
 
@@ -91,6 +91,7 @@ El modelo anatómico procede de BodyParts3D y está adaptado a la postura y las 
 - Solo se dibuja lo que se ve y ha cambiado.
 - Si el equipo no llega a los fotogramas necesarios, baja la resolución por su cuenta.
 - El cálculo del movimiento se hace en un hilo aparte.
+- La portada no espera al 3D (motor, figura y cálculo suman más de 1 MB). Enseña desde el principio las mismas figuras, quietas: dos imágenes de `src/recursos`, una para pantallas altas y otra para anchas, hechas con la propia escena y colocadas con las mismas medidas (`marcasDe`). La escena aparece encima. Si cambian los accesos de la portada, hay que repetirlas con `herramientas/taller/portada.mjs`.
 - Las miniaturas quietas son imágenes creadas con el mismo motor. La animación arranca justo desde ese instante.
 - Sin gráficos 3D, la aplicación funciona entera con esas imágenes, incluido el PDF.
 - Con la preferencia de movimiento reducido activada, nada se mueve hasta que se pulsa.
@@ -134,7 +135,7 @@ Los apuntes tienen su propio documento, `src/pdf/apuntes.ts`. La pantalla y el P
 
 ## 9. Sin conexión y actualizaciones
 
-En la primera visita se guarda lo imprescindible; después, en segundo plano, las miniaturas y el PDF. En total son unos 5 MB. La pantalla **Para docentes** dice si el equipo ya está listo.
+En la primera visita, la copia empieza cuando la primera pantalla ya se ve (`src/nucleo/arranque.ts`): antes competía con ella por la red y descargaba la figura dos veces. Primero se guarda lo imprescindible; después, en segundo plano y con prioridad baja, las miniaturas, las láminas de los apuntes y el PDF. En total son unos 5 MB. La pantalla **Para docentes** dice si el equipo ya está listo.
 
 Una versión nueva no interrumpe nada: se avisa y se aplica cuando alguien lo decide. Nunca durante una sesión. Solo se descargan los archivos que han cambiado.
 

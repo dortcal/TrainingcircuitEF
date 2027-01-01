@@ -1,5 +1,6 @@
 /** Copia de la aplicación en este dispositivo, para usarla en la cancha sin wifi. La guarda `herramientas/compilacion/trabajador.js`. */
 import { almacen } from './almacen'
+import { arranque } from './arranque'
 
 export interface Copia {
   /** `no`: el navegador no lo permite o es la versión de desarrollo. `parcial`: arranca, pero faltan miniaturas o el PDF. */
@@ -29,6 +30,8 @@ const ahorraDatos = () => !!(navigator as { connection?: { saveData?: boolean } 
  */
 export async function preparaCopia(hayVersion: (actualiza: () => void) => void) {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
+  // en la primera visita, antes que la copia va lo que se está viendo; después ya no hay prisa que respetar
+  if (!navigator.serviceWorker.controller) await arranque()
   const registro = await navigator.serviceWorker.register('./sw.js')
   const comprueba = () => {
     const nueva = registro.waiting
